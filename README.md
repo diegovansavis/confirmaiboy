@@ -173,6 +173,20 @@ confirma no próprio app, do mesmo jeito, baixando da fila.
 - **Localização** ligada para o acompanhamento de chegada.
 - Conta gratuita no próprio app (nome completo, e-mail e senha).
 
+## Sem vírus — confira você mesmo no VirusTotal 🛡️
+
+O APK do ConfirmAí, Boy! foi analisado no **VirusTotal** (o mesmo site usado
+para conferir arquivos de computador), onde dezenas de antivírus examinam o
+arquivo:
+
+- **Resultado da versão 1.3: 0/67** — nenhum dos 67 fornecedores de
+  segurança sinalizou o arquivo como malicioso.
+- **Relatório público:** https://www.virustotal.com/gui/file/f65b37a70737d3228d71091df537e079527561df5f4f5f59e432f3ad203c2eb1
+- **SHA-256 do APK 1.3:** `f65b37a70737d3228d71091df537e079527561df5f4f5f59e432f3ad203c2eb1`
+
+Qualquer pessoa pode abrir o relatório e conferir. A cada versão nova, o APK
+é enviado de novo ao VirusTotal e este link é atualizado.
+
 ## Instalação fora da Play Store — leia antes
 
 O ConfirmAí, Boy! ainda **não está na Play Store**: o APK é instalado direto
