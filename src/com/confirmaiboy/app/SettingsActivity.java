@@ -105,6 +105,11 @@ public class SettingsActivity extends Activity {
         });
         root.addView(save);
 
+        Button battery = new Button(this);
+        battery.setText("🔋 Liberar bateria sem restrições");
+        battery.setOnClickListener(v -> Battery.requestUnrestricted(this));
+        root.addView(battery);
+
         Button stopArrival = new Button(this);
         stopArrival.setText("Parar acompanhamento de chegada");
         stopArrival.setOnClickListener(v -> {
@@ -137,7 +142,10 @@ public class SettingsActivity extends Activity {
         status.setText((on
                 ? "✅ Automação ATIVADA — pode entregar!"
                 : "⚠️ Automação desligada — ative no botão abaixo.")
-                + (tracking ? "\n📍 Acompanhando sua entrega agora." : ""));
+                + (tracking ? "\n📍 Acompanhando sua entrega agora." : "")
+                + (Battery.isUnrestricted(this)
+                        ? "\n🔋 Bateria sem restrições: liberada."
+                        : "\n🔋 Bateria ainda restrita — toque em Liberar bateria abaixo."));
         status.setTextColor(on ? 0xFF7CFC00 : 0xFFFFD400);
     }
 

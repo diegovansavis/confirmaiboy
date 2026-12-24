@@ -187,6 +187,9 @@ public class MainActivity extends Activity {
 
         // Auto-update da parte nativa (silencioso se não houver versão nova).
         Updater.check(this);
+
+        // Uma vez só: oferece liberar a bateria sem restrições.
+        Battery.maybeAskOnce(this);
     }
 
     private void requestNeededPermissions() {

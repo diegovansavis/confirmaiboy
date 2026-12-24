@@ -3,6 +3,13 @@
 Toda alteração no aplicativo ganha uma versão nova (1.1, 1.2, 1.3...) e é
 descrita aqui e no GitHub, a pedido do Diego em 24/12/2026.
 
+## 1.3 — 24/12/2026
+- Bateria sem restrições em um toque: o Android não deixa ativar sozinho na
+  instalação, então na primeira abertura o app oferece liberar pelo diálogo
+  oficial do sistema (uma vez só, sem travar o uso). Botão permanente e
+  status na tela de automação. Evita o Android fechar o acompanhamento de
+  chegada no meio da rota.
+
 ## 1.2 — 24/12/2026
 - Acompanhamento de chegada: ao tocar em Maps, "Iniciar rota agora" ou
   "Abrir a melhor rota", o app acompanha a localização durante o caminho
