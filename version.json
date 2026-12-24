@@ -1,1 +1,6 @@
-{"versionCode": 1, "versionName": "1.0", "apkUrl": "https://confirmaiboy.diegovansaviscabal.workers.dev/ConfirmAiBoy.apk", "notes": "Primeira versão nativa: automação do localizador no iFood."}
+{
+  "versionCode": 2,
+  "versionName": "1.1",
+  "apkUrl": "https://confirmaiboy.diegovansaviscabal.workers.dev/ConfirmAiBoy.apk",
+  "notes": "Primeira versão nativa: automação do localizador no iFood."
+}

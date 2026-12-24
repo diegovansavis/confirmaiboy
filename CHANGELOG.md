@@ -3,6 +3,13 @@
 Toda alteração no aplicativo ganha uma versão nova (1.1, 1.2, 1.3...) e é
 descrita aqui e no GitHub, a pedido do Diego em 24/12/2026.
 
+## 1.1 — 24/12/2026
+- Ícone do aplicativo bem maior na tela inicial: círculo amarelo ocupando
+  quase todo o ícone (adaptive icon com fundo amarelo cheio), escrita preta
+  "confirma aí boy" grande e legível.
+- Cartão "Instalar no celular" removido dentro do app nativo (já publicado
+  na versão web que o app carrega).
+
 ## 1.0 — 24/12/2026
 - Primeira versão nativa Android (APK fora da Play Store).
 - App completo dentro do aplicativo: escanear comandas (iFood, WhatsApp,
