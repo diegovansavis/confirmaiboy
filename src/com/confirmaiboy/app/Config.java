@@ -14,12 +14,12 @@ public final class Config {
      * quer o projeto público, então nada de repositório público: o GitHub
      * dele é só backup privado opcional do código-fonte.
      * O arquivo version.json fica no mesmo endereço do app:
-     *   {"versionCode": 2, "versionName": "1.1", "apkUrl": "https://confirmaiboy.diegovansaviscabal.workers.dev/ConfirmAiBoy.apk", "notes": "..."}
+     *   {"versionCode": 3, "versionName": "1.2", "apkUrl": "https://confirmaiboy.diegovansaviscabal.workers.dev/ConfirmAiBoy.apk", "notes": "..."}
      */
     public static final String UPDATE_URL =
             "https://confirmaiboy.diegovansaviscabal.workers.dev/version.json";
 
     /** Versão instalada desta build (manter igual ao AndroidManifest). */
-    public static final int VERSION_CODE = 1;
-    public static final String VERSION_NAME = "1.0";
+    public static final int VERSION_CODE = 3;
+    public static final String VERSION_NAME = "1.2";
 }

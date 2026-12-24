@@ -38,6 +38,30 @@ public final class Prefs {
         return v;
     }
 
+    private static final String KEY_DEST_LAT = "dest_lat";
+    private static final String KEY_DEST_LON = "dest_lon";
+    private static final String KEY_DEST_LOCATOR = "dest_locator";
+    private static final String KEY_DEST_AT = "dest_at";
+
+    public static void setDestination(Context c, double lat, double lon, String locator) {
+        sp(c).edit()
+                .putLong(KEY_DEST_LAT, Double.doubleToRawLongBits(lat))
+                .putLong(KEY_DEST_LON, Double.doubleToRawLongBits(lon))
+                .putString(KEY_DEST_LOCATOR, locator)
+                .putLong(KEY_DEST_AT, System.currentTimeMillis())
+                .apply();
+    }
+
+    public static boolean hasDestination(Context c) {
+        long at = sp(c).getLong(KEY_DEST_AT, 0);
+        return at > 0 && System.currentTimeMillis() - at < 2L * 60 * 60 * 1000;
+    }
+
+    public static void clearDestination(Context c) {
+        sp(c).edit().remove(KEY_DEST_LAT).remove(KEY_DEST_LON)
+                .remove(KEY_DEST_LOCATOR).remove(KEY_DEST_AT).apply();
+    }
+
     public static void clearPendingLocator(Context c) {
         sp(c).edit().remove(KEY_LOCATOR).remove(KEY_LOCATOR_AT).apply();
     }

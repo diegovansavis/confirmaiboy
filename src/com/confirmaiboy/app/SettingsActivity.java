@@ -49,7 +49,15 @@ public class SettingsActivity extends Activity {
                 + "O localizador fica guardado e a página oficial do iFood abre.\n\n"
                 + "3. O aplicativo toca em \"Cheguei no local\" e preenche os 8 dígitos "
                 + "sozinho. Você só digita o código de 4 dígitos do cliente.\n\n"
-                + "O código do cliente nunca é guardado nem preenchido pelo app.\n");
+                + "O código do cliente nunca é guardado nem preenchido pelo app.\n\n"
+                + "Acompanhamento de chegada (novo): ao tocar em Maps ou em "
+                + "iniciar a rota no app, o ConfirmAí acompanha sua localização "
+                + "durante o caminho. Quando você chegar perto do cliente "
+                + "(uns 80 metros), ele vibra, abre a página do iFood e "
+                + "preenche o localizador sozinho — você só pede o código de "
+                + "4 dígitos ao cliente. Para funcionar, precisa da localização "
+                + "permitida e da automação acima ativada. Dá para parar o "
+                + "acompanhamento na notificação ou no botão abaixo.\n");
         root.addView(help);
 
         status = new TextView(this);
@@ -97,6 +105,15 @@ public class SettingsActivity extends Activity {
         });
         root.addView(save);
 
+        Button stopArrival = new Button(this);
+        stopArrival.setText("Parar acompanhamento de chegada");
+        stopArrival.setOnClickListener(v -> {
+            ArrivalService.stop(this);
+            Toast.makeText(this, "Acompanhamento parado.", Toast.LENGTH_SHORT).show();
+            refreshStatus();
+        });
+        root.addView(stopArrival);
+
         TextView version = new TextView(this);
         version.setTextColor(0xFFAAAAAA);
         version.setGravity(Gravity.CENTER);
@@ -116,9 +133,11 @@ public class SettingsActivity extends Activity {
 
     private void refreshStatus() {
         boolean on = isAccessibilityEnabled();
-        status.setText(on
+        boolean tracking = Prefs.hasDestination(this);
+        status.setText((on
                 ? "✅ Automação ATIVADA — pode entregar!"
-                : "⚠️ Automação desligada — ative no botão abaixo.");
+                : "⚠️ Automação desligada — ative no botão abaixo.")
+                + (tracking ? "\n📍 Acompanhando sua entrega agora." : ""));
         status.setTextColor(on ? 0xFF7CFC00 : 0xFFFFD400);
     }
 

@@ -48,6 +48,13 @@ public class MainActivity extends Activity {
             Prefs.setPendingLocator(MainActivity.this, locator);
         }
 
+        /** Ao iniciar a rota: vigia a chegada e abre a confirmação do iFood. */
+        @JavascriptInterface
+        public void setDestination(double lat, double lon, String locator) {
+            if (lat == 0 && lon == 0) return;
+            ArrivalService.start(MainActivity.this, lat, lon, locator);
+        }
+
         @JavascriptInterface
         public void openAutomationSettings() {
             runOnUiThread(() -> startActivity(new Intent(MainActivity.this, SettingsActivity.class)));

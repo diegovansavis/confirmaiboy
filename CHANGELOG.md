@@ -3,6 +3,15 @@
 Toda alteração no aplicativo ganha uma versão nova (1.1, 1.2, 1.3...) e é
 descrita aqui e no GitHub, a pedido do Diego em 24/12/2026.
 
+## 1.2 — 24/12/2026
+- Acompanhamento de chegada: ao tocar em Maps, "Iniciar rota agora" ou
+  "Abrir a melhor rota", o app acompanha a localização durante o caminho
+  (notificação discreta, com botão Parar). Ao chegar a uns 80 metros do
+  cliente, vibra, abre a página oficial do iFood e preenche o localizador
+  sozinho — o motoboy só pede o código de 4 dígitos ao cliente.
+- Precisa da localização permitida e da automação (acessibilidade) ativada.
+  O código do cliente nunca é preenchido nem guardado.
+
 ## 1.1 — 24/12/2026
 - Ícone do aplicativo bem maior na tela inicial: círculo amarelo ocupando
   quase todo o ícone (adaptive icon com fundo amarelo cheio), escrita preta
