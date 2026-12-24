@@ -178,9 +178,19 @@ confirma no próprio app, do mesmo jeito, baixando da fila.
 O ConfirmAí, Boy! ainda **não está na Play Store**: o APK é instalado direto
 pelo link de download. Por isso o Android faz duas perguntas na instalação:
 
-1. **"Instalar aplicativos desconhecidos"** — o Android pede para permitir a
-   instalação pelo navegador/arquivos de onde você abriu o APK. Permita; é uma
-   vez só.
+1. **"Instalar aplicativos desconhecidos"** — é uma **proteção do próprio
+   sistema Android** para aplicativos que vêm de fora da Play Store, e
+   **não tem como remover nem desligar** essa proteção: nenhum aplicativo
+   consegue fazer isso, é uma decisão que o Android guarda para o dono do
+   celular. Na instalação (e na primeira atualização automática) aparece uma
+   tela de aviso **"Perigo"**, explicando que instalar apps de fontes
+   desconhecidas é uma permissão sensível. Para liberar o ConfirmAí, Boy!:
+   - toque em **OK** na tela de aviso;
+   - ligue a opção **"Permitir desta fonte"**.
+   Isso é **uma vez só**: depois de liberado, fica liberado para sempre para
+   o ConfirmAí, Boy!, o aviso não aparece de novo e as atualizações
+   seguintes instalam direto, só com seu toque de confirmação. Se um dia o
+   aplicativo for publicado na Play Store, esse aviso some de vez.
 2. **Play Protect pode bloquear** — como o app usa acessibilidade (para
    preencher o localizador) e veio de fora da loja, o Play Protect pode dizer
    que o app é perigoso e travar a instalação. Não é vírus: é o Google não
