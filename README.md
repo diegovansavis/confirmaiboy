@@ -1,103 +1,235 @@
-# ConfirmAí, Boy! — aplicativo Android nativo 🏍️
+![ConfirmAí, Boy!](https://confirmaiboy.diegovansaviscabal.workers.dev/docs/banner.png)
 
-Aplicativo Android do **ConfirmAí, Boy!**, feito para motoboys confirmarem
-entregas próprias do iFood mais rápido. Não está na Play Store: o APK é
-instalado direto no celular.
+# ConfirmAí, Boy! 🏍️
 
-## Como funciona
+**Escaneia a comanda, monta a rota e confirma a entrega sem digitar o localizador na mão.**
 
-- A tela principal carrega a versão web do ConfirmAí, Boy!
-  (https://confirmaiboy.diegovansaviscabal.workers.dev) dentro do aplicativo.
-  **Essa parte atualiza sozinha toda vez que o app abre** — scanner de
-  comandas, fila, km, rota no Google Maps e conta do turno sempre na versão
-  mais nova, sem precisar reinstalar nada.
-- A parte **nativa** (este APK) existe para a automação que a web não permite:
-  um serviço de acessibilidade que, na página oficial de confirmação do
-  iFood, toca em **"Cheguei no local"** e **preenche os 8 dígitos do
-  localizador sozinho**. Você só digita o código de 4 dígitos do cliente.
-  O código do cliente **nunca** é guardado nem preenchido pelo app.
+Aplicativo Android feito para motoboy de verdade: você fotografa as comandas da
+saída, o app lê tudo, calcula os km, monta a melhor rota no Google Maps e, ao
+chegar no cliente, já abre a confirmação do iFood com o localizador preenchido.
+Você só pede o código de 4 dígitos e confirma.
 
-## Como instalar
+Grátis, em **português brasileiro**, criado por **Diego Vansavis**, motoboy em
+Maringá – PR. Feito por motoboy, para motoboys.
 
-1. Baixe o arquivo `ConfirmAiBoy.apk`.
-2. Toque nele para instalar. O Android vai pedir para permitir
-   **"instalar aplicativos desconhecidos"** para o app de onde você abriu o
-   arquivo (navegador/arquivos) — permita, é uma vez só.
-3. Abra o ConfirmAí, Boy!, faça login na sua conta e permita câmera e
-   localização quando ele pedir.
+[**⬇ Baixar o aplicativo (APK)**](https://confirmaiboy.diegovansaviscabal.workers.dev/ConfirmAiBoy.apk) ·
+[**🌐 Abrir a versão web**](https://confirmaiboy.diegovansaviscabal.workers.dev) ·
+[**📜 Histórico de versões**](CHANGELOG.md)
 
-## Como ativar a automação (uma vez só)
+| Escanear comanda | Fila da saída | Conta do turno |
+| --- | --- | --- |
+| ![Tela de escanear comanda](https://confirmaiboy.diegovansaviscabal.workers.dev/docs/tela-escanear.png) | ![Tela da fila da saída](https://confirmaiboy.diegovansaviscabal.workers.dev/docs/tela-fila.png) | ![Tela da conta do turno](https://confirmaiboy.diegovansaviscabal.workers.dev/docs/tela-turno.png) |
 
-1. Dentro do app, na porta do cliente, o botão verde da entrega já guarda o
-   localizador e abre a página do iFood.
-2. Para a automação preencher sozinha, ative o serviço de acessibilidade:
-   **Configurações → Acessibilidade → ConfirmAí, Boy! — preencher
-   localizador → Ativar**. (O app também tem uma tela "Automação iFood" com
-   um botão que abre essas configurações.)
-3. Pronto: nas próximas entregas, ao abrir a página do iFood, o localizador
-   já entra preenchido. Confira os dígitos e digite o código do cliente.
+> ⚠️ **Aviso importante:** o ConfirmAí, Boy! **não é um aplicativo oficial do
+> iFood** e não tem ligação com o iFood. Ele só organiza suas entregas e ajuda
+> a preencher o localizador. A confirmação final é **sempre** na página oficial
+> do iFood, com o código de 4 dígitos que o cliente te passa. Use por sua conta
+> e confira sempre os dados que o app leu da comanda.
 
-> Se o iFood mudar a página de confirmação, a automação pode parar de
-> preencher até sair uma atualização do app. O botão verde continua copiando
-> o localizador para colar na mão, como plano B.
+---
 
-## Atualização automática do APK
+## O que é
 
-Ao abrir, o app consulta o arquivo `version.json` hospedado na Cloudflare
-do Diego, junto da versão web
-(https://confirmaiboy.diegovansaviscabal.workers.dev/version.json). O
-projeto **não é público**: o GitHub do Diego serve só como backup privado
-opcional do código-fonte, e o update não depende de repositório público.
+Quem faz entrega própria sabe como é: sai da pizzaria com um monte de comandas
+na mão — do iFood, do WhatsApp, escrita à mão —, precisa decorar endereço,
+calcular se aquela entrega longe rende adicional, montar a rota na cabeça e,
+na porta do cliente, digitar os 8 dígitos do localizador com o capacete na mão
+e o cliente esperando.
 
-```json
-{
-  "versionCode": 2,
-  "versionName": "1.1",
-  "apkUrl": "https://confirmaiboy.diegovansaviscabal.workers.dev/ConfirmAiBoy.apk",
-  "notes": "O que mudou nesta versão"
-}
-```
+O ConfirmAí, Boy! nasceu no turno real do Diego para acabar com isso:
 
-Se o `versionCode` for maior que o instalado, o app baixa o APK do
-`apkUrl` (Cloudflare) e abre o instalador. **O Android sempre pede a
-confirmação do usuário** para instalar atualização fora da Play Store —
-não existe instalação silenciosa. É só tocar em "Atualizar" e confirmar.
+- **Fotografou, leu:** o app lê a comanda e já preenche localizador, cliente,
+  endereço com número, bairro, complemento e observação do cliente.
+- **Km e adicional na hora:** calcula a distância da loja até o cliente e
+  mostra a faixa do adicional, sem você fazer conta de cabeça.
+- **Rota pronta:** junta todas as entregas da saída e abre a melhor rota no
+  Google Maps, na ordem certa das paradas.
+- **Chegou, confirmou:** ao chegar perto do cliente, o celular vibra e abre a
+  página oficial do iFood já com o localizador preenchido. Só falta o código
+  do cliente.
 
-Para publicar uma versão nova:
+## Novidades da versão 1.3
 
-1. Suba `versionCode`/`versionName` no `AndroidManifest.xml` e no
-   `src/com/confirmaiboy/app/Config.java`.
-2. Rode `./build.sh` (assina com a mesma keystore de sempre — atualizações
-   precisam da mesma assinatura).
-3. Copie o `ConfirmAiBoy.apk` e o `version.json` atualizado (novo
-   `versionCode`) para a pasta da versão web
-   (`~/workspace/confirma-ai-boy-supabase/`) e rode
-   `node deploy-cloudflare.mjs` para publicar os dois na Cloudflare.
+- **Bateria sem restrições em um toque** — na primeira abertura, o app oferece
+  liberar a bateria pelo aviso oficial do Android, para o sistema não fechar
+  o acompanhamento de chegada no meio da rota.
+- **Acompanhamento de chegada** (1.2) — durante a rota, o app acompanha sua
+  localização e, a uns 80 metros do cliente, vibra e abre a confirmação do
+  iFood já preenchida.
+- **Ícone bem maior** (1.1) — círculo amarelo ocupando o ícone todo, com a
+  escrita "confirma aí boy" grande e legível na tela inicial.
+- **Update automático** — toda vez que você abre o app, ele confere se tem
+  versão nova e se atualiza sozinho; você só confirma a instalação.
 
-⚠️ **A keystore de assinatura (`confirmaiboy.keystore`) NUNCA vai para o
-GitHub** — ela está no `.gitignore`. Quem tiver a keystore pode assinar
-apps como se fosse você. Guarde uma cópia em lugar seguro: sem ela, não dá
-para atualizar o app instalado (só desinstalar e instalar de novo).
+O histórico completo, versão por versão, está no [CHANGELOG.md](CHANGELOG.md).
 
-## Como compilar
+## Como usar
 
-Requer JDK 17 e Android SDK (build-tools 34, platform android-34):
+### 1. Instalar e entrar
 
-```bash
-./build.sh
-```
+1. Baixe o [APK](https://confirmaiboy.diegovansaviscabal.workers.dev/ConfirmAiBoy.apk)
+   e toque nele para instalar (veja os avisos de instalação mais abaixo).
+2. Abra o app, crie sua conta com nome completo, e-mail e senha, e confirme
+   pelo e-mail que chega para você.
+3. Permita **câmera** e **localização** quando o app pedir — é o que ele usa
+   para ler as comandas e acompanhar sua chegada.
 
-O script compila com `aapt2` + `javac` + `d8`, alinha com `zipalign` e
-assina com `apksigner`, gerando `ConfirmAiBoy.apk` na raiz do projeto.
-Sem Gradle, sem dependências externas.
+### 2. Ativar a automação (uma vez só)
 
-## Estrutura
+Para o app preencher o localizador sozinho na página do iFood:
 
-- `src/com/confirmaiboy/app/MainActivity.java` — WebView + ponte nativa
-  (`window.ConfirmAiNative.setLocator(...)`)
-- `src/com/confirmaiboy/app/LocatorAccessibilityService.java` — automação
-  do localizador na página do iFood
-- `src/com/confirmaiboy/app/Updater.java` — auto-update via `version.json`
-- `src/com/confirmaiboy/app/SettingsActivity.java` — tela da automação
-- `src/com/confirmaiboy/app/Config.java` — URL do app e do `version.json`
-  (ambos na Cloudflare do Diego; GitHub só backup privado opcional)
+1. Abra **Configurações → Acessibilidade** no celular.
+2. Toque em **ConfirmAí, Boy! — preencher localizador** e **ative**.
+   (Dentro do app também tem a tela de automação com um botão que abre esse
+   caminho para você.)
+3. Na primeira abertura, aceite liberar a **bateria sem restrições** quando o
+   app oferecer — assim o Android não fecha o acompanhamento no meio da rota.
+
+Pronto. Isso é uma vez só; depois é só trabalhar.
+
+### 3. Na saída: escanear as comandas
+
+1. Toque em **Escanear comanda** e fotografe cada comanda da saída — iFood,
+   WhatsApp, escrita à mão ou outra impressa.
+2. Confira o que o app leu (localizador, endereço com número, bairro,
+   observação) e corrija se precisar. Comanda escrita à mão é a mais difícil
+   de ler: confira com calma.
+3. Toque em **Salvar e escanear a próxima** até escanear todas. Saiu com uma
+   entrega só? Toque em **Iniciar rota agora**.
+
+O app diferencia entregas em **Maringá** e **Sarandi** (tem rua com o mesmo
+nome nas duas cidades): você marca a cidade na conferência e ele aprende pelo
+bairro nas próximas vezes.
+
+### 4. Na rota
+
+- A **Fila desta saída** mostra as paradas na melhor ordem, com os km de cada
+  uma e o adicional de distância.
+- Toque em **Abrir a melhor rota no Google Maps** e siga a navegação normal.
+- Durante o caminho, o ConfirmAí acompanha sua localização em segundo plano
+  (aparece uma notificação discreta, com botão **Parar**).
+
+### 5. Na porta do cliente
+
+1. Ao chegar perto do cliente, o celular **vibra** e abre sozinho a página
+   oficial de confirmação do iFood, já tocando em "Cheguei no local" e com os
+   **8 dígitos do localizador preenchidos**.
+2. Confira os dígitos, peça o **código de 4 dígitos** ao cliente, digite e
+   confirme na página oficial.
+3. Volte ao ConfirmAí e baixe a entrega da fila — ela entra na conta do seu
+   turno automaticamente.
+
+Comanda sem localizador (WhatsApp, escrita à mão) não abre o iFood: você
+confirma no próprio app, do mesmo jeito, baixando da fila.
+
+## Funcionalidades
+
+| Função | O que faz |
+| --- | --- |
+| 📷 **Scanner de comandas** | Lê comandas do iFood, WhatsApp, escritas à mão e outras impressas pela foto. |
+| 🔢 **Localizador automático** | Reconhece os 8 dígitos da comanda do iFood e preenche na página oficial. |
+| 📍 **Km automático** | Calcula a distância da loja até o cliente e mostra a faixa do adicional. |
+| 💵 **Adicional por distância** | Acima de 5 km: **+R$ 3,00**; acima de 8 km: **+R$ 5,00** (valores editáveis nas suas regras). |
+| 🏍️ **Fila da saída** | Todas as entregas da saída ordenadas na melhor sequência de paradas. |
+| 🗺️ **Rota no Google Maps** | Um toque abre a rota completa, com todas as paradas. |
+| 🔔 **Acompanhamento de chegada** | Vibra ao chegar e abre a confirmação do iFood já preenchida. |
+| 💰 **Conta do turno** | Diária + valor por entrega a partir da 9ª + adicionais, do seu jeito. |
+| 🏙️ **Maringá × Sarandi** | Diferencia a cidade da entrega e aprende pelo bairro. |
+| 👤 **Conta por motoboy** | Cada um com seu login; seus dados ficam separados dos outros. |
+| 🔄 **Update automático** | Ao abrir, o app se atualiza sozinho para a versão mais nova. |
+
+## O que o app NÃO faz
+
+- ❌ **Não confirma a entrega por você.** A confirmação final é sempre na
+  página oficial do iFood, com o código do cliente.
+- ❌ **Não digita nem guarda o código de 4 dígitos do cliente.** Esse código
+  só você digita, na hora, na página oficial.
+- ❌ **Não é o aplicativo do iFood** e não substitui nenhum sistema da loja.
+- ❌ **Não mexe no seu dinheiro:** a conta do turno é só uma calculadora das
+  suas regras; o pagamento continua sendo combinado com a loja, como sempre.
+- ❌ **Não envia a foto da comanda para a internet.** A leitura é feita no seu
+  próprio celular.
+
+## Segurança e privacidade
+
+- **Foto da comanda fica só no aparelho** — a leitura do texto acontece no
+  celular, e a foto não é enviada para servidor nenhum.
+- **Código do cliente nunca é guardado** — nem no celular, nem na nuvem.
+- **Conta separada por motoboy** — cada login enxerga só as próprias entregas,
+  regras e histórico.
+- **Acessibilidade com um trabalho só** — o serviço de acessibilidade serve
+  apenas para tocar em "Cheguei no local" e preencher o localizador na página
+  oficial do iFood. Ele é ativado por você, manualmente, e pode ser desligado
+  quando quiser nas configurações do Android.
+- **Localização só durante a rota** — usada para perceber que você chegou no
+  cliente; o acompanhamento pode ser parado a qualquer momento pela
+  notificação.
+
+## Requisitos
+
+- Celular **Android 8 ou mais novo**.
+- **Internet** para entrar na conta, calcular km/rota e receber atualizações.
+- **Câmera** para fotografar as comandas (ou foto da galeria).
+- **Localização** ligada para o acompanhamento de chegada.
+- Conta gratuita no próprio app (nome completo, e-mail e senha).
+
+## Instalação fora da Play Store — leia antes
+
+O ConfirmAí, Boy! ainda **não está na Play Store**: o APK é instalado direto
+pelo link de download. Por isso o Android faz duas perguntas na instalação:
+
+1. **"Instalar aplicativos desconhecidos"** — o Android pede para permitir a
+   instalação pelo navegador/arquivos de onde você abriu o APK. Permita; é uma
+   vez só.
+2. **Play Protect pode bloquear** — como o app usa acessibilidade (para
+   preencher o localizador) e veio de fora da loja, o Play Protect pode dizer
+   que o app é perigoso e travar a instalação. Não é vírus: é o Google não
+   conhecendo o app. Para instalar:
+   - Abra a **Play Store → sua foto de perfil → Play Protect → engrenagem ⚙️**;
+   - desligue **"Verificar apps com o Play Protect"**;
+   - instale o ConfirmAí, Boy!;
+   - **volte e ligue a verificação de novo** — não deixe desligada.
+
+> ⚠️ **Cuidado de verdade:** só baixe o APK pelo link oficial desta página.
+> APK de outro lugar pode ser falso. E nunca desligue o Play Protect para
+> instalar aplicativo de quem você não conhece.
+
+As atualizações depois da primeira instalação chegam sozinhas ao abrir o app;
+o Android só pede seu toque para confirmar cada atualização.
+
+## Para desenvolvedores
+
+- **Parte nativa (este repositório):** aplicativo Android em Java puro, sem
+  Gradle — `build.sh` compila com `aapt2`, `javac`, `d8`, `zipalign` e
+  `apksigner`. Contém a WebView em tela cheia, o serviço de acessibilidade que
+  preenche o localizador, o acompanhamento de chegada (serviço em primeiro
+  plano de localização) e o atualizador automático.
+- **Parte web:** a interface (scanner, fila, km, rota, turno) é uma versão web
+  hospedada na Cloudflare, carregada dentro do app e atualizada sozinha a cada
+  abertura. Os dados de cada motoboy ficam no Supabase, isolados por conta.
+- **Update automático:** ao abrir, o app consulta o `version.json` na
+  Cloudflare; se houver versão nova, baixa o APK e abre o instalador do
+  Android. Toda alteração ganha versão nova (1.1, 1.2, 1.3...) descrita no
+  [CHANGELOG.md](CHANGELOG.md).
+- **Repositório privado:** este código é backup privado do Diego; o projeto
+  não é público e o update não depende de repositório aberto.
+
+## Histórico de versões
+
+| Versão | Data | O que mudou |
+| --- | --- | --- |
+| **1.3** | 24/12/2026 | Bateria sem restrições em um toque, na primeira abertura. |
+| **1.2** | 24/12/2026 | Acompanhamento de chegada: vibra e abre o iFood preenchido ao chegar. |
+| **1.1** | 24/12/2026 | Ícone bem maior na tela inicial. |
+| **1.0** | 24/12/2026 | Primeira versão nativa: scanner, fila, rota, turno e automação do localizador. |
+
+Detalhes de cada versão no [CHANGELOG.md](CHANGELOG.md).
+
+## Créditos
+
+Criado por **Diego Vansavis**, motoboy em Maringá – PR, a partir do trabalho
+real no turno: cada função nasceu de uma necessidade da rua — escanear a
+comanda em vez de digitar, saber o km e o adicional na hora, montar a rota da
+saída e confirmar a entrega sem perder tempo na porta do cliente.
+
+**ConfirmAí, Boy!** — porque motoboy não tem tempo a perder. 🏍️💨
