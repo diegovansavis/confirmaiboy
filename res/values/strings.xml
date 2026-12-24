@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">ConfirmAí, Boy!</string>
+    <string name="accessibility_description">Preenche automaticamente o localizador de 8 dígitos na página oficial de confirmação de entrega do iFood. Nunca preenche o código de 4 dígitos do cliente.</string>
+</resources>

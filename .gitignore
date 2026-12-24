@@ -1,0 +1,23 @@
+# NUNCA publicar a keystore de assinatura
+*.keystore
+*.jks
+keystore.properties
+
+# Build
+build/
+*.apk
+*.aab
+*.dex
+*.class
+
+# Segredos e ambiente
+.env
+.env.*
+local.properties
+
+# IDE / sistema
+.idea/
+*.iml
+.DS_Store
+.keystore-pass
+*.idsig

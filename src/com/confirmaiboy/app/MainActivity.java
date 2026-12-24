@@ -1,0 +1,235 @@
+package com.confirmaiboy.app;
+
+import android.Manifest;
+import android.app.Activity;
+import android.content.Intent;
+import android.content.pm.PackageManager;
+import android.net.Uri;
+import android.os.Build;
+import android.os.Bundle;
+import android.provider.MediaStore;
+import android.view.ViewGroup;
+import android.webkit.CookieManager;
+import android.webkit.GeolocationPermissions;
+import android.webkit.JavascriptInterface;
+import android.webkit.PermissionRequest;
+import android.webkit.ValueCallback;
+import android.webkit.WebChromeClient;
+import android.webkit.WebResourceRequest;
+import android.webkit.WebSettings;
+import android.webkit.WebView;
+import android.webkit.WebViewClient;
+import android.widget.Toast;
+
+import java.io.File;
+import java.io.IOException;
+import java.text.SimpleDateFormat;
+import java.util.ArrayList;
+import java.util.Date;
+import java.util.List;
+import java.util.Locale;
+
+/**
+ * Tela principal: WebView em tela cheia com a versão web do ConfirmAí, Boy!
+ * (que já atualiza sozinha), ponte nativa para o localizador e checagem de
+ * atualização do APK ao abrir.
+ */
+public class MainActivity extends Activity {
+    private WebView webView;
+    private ValueCallback<Uri[]> fileCallback;
+    private Uri cameraPhotoUri;
+    private static final int REQ_FILE = 1001;
+    private static final int REQ_PERMS = 1002;
+
+    /** Ponte chamada pela página web: window.ConfirmAiNative.setLocator("12345678") */
+    public class NativeBridge {
+        @JavascriptInterface
+        public void setLocator(String locator) {
+            Prefs.setPendingLocator(MainActivity.this, locator);
+        }
+
+        @JavascriptInterface
+        public void openAutomationSettings() {
+            runOnUiThread(() -> startActivity(new Intent(MainActivity.this, SettingsActivity.class)));
+        }
+
+        @JavascriptInterface
+        public String appVersion() {
+            return Config.VERSION_NAME;
+        }
+    }
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        requestNeededPermissions();
+
+        webView = new WebView(this);
+        webView.setLayoutParams(new ViewGroup.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
+        setContentView(webView);
+
+        WebSettings s = webView.getSettings();
+        s.setJavaScriptEnabled(true);
+        s.setDomStorageEnabled(true);
+        s.setDatabaseEnabled(true);
+        s.setGeolocationEnabled(true);
+        s.setMediaPlaybackRequiresUserGesture(false);
+        s.setAllowFileAccess(true);
+        s.setLoadWithOverviewMode(true);
+        s.setUseWideViewPort(true);
+        s.setCacheMode(WebSettings.LOAD_DEFAULT);
+
+        CookieManager cm = CookieManager.getInstance();
+        cm.setAcceptCookie(true);
+        cm.setAcceptThirdPartyCookies(webView, true);
+
+        webView.addJavascriptInterface(new NativeBridge(), "ConfirmAiNative");
+
+        webView.setWebViewClient(new WebViewClient() {
+            @Override
+            public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest request) {
+                return handleUrl(request.getUrl());
+            }
+
+            @Override
+            @SuppressWarnings("deprecation")
+            public boolean shouldOverrideUrlLoading(WebView view, String url) {
+                return handleUrl(Uri.parse(url));
+            }
+
+            private boolean handleUrl(Uri uri) {
+                String host = uri.getHost() == null ? "" : uri.getHost();
+                String scheme = uri.getScheme() == null ? "" : uri.getScheme();
+                boolean ours = host.endsWith("diegovansaviscabal.workers.dev")
+                        || host.endsWith("supabase.co");
+                if (ours && (scheme.equals("https") || scheme.equals("http"))) {
+                    return false; // fica dentro do app
+                }
+                // Google Maps, iFood, tel:, geo:, intent: etc. abrem fora.
+                try {
+                    Intent i = new Intent(Intent.ACTION_VIEW, uri);
+                    startActivity(i);
+                } catch (Exception e) {
+                    Toast.makeText(MainActivity.this,
+                            "Não consegui abrir esse link.", Toast.LENGTH_SHORT).show();
+                }
+                return true;
+            }
+        });
+
+        webView.setWebChromeClient(new WebChromeClient() {
+            @Override
+            public void onPermissionRequest(PermissionRequest request) {
+                // Câmera/microfone da página (scanner de comanda).
+                runOnUiThread(() -> request.grant(request.getResources()));
+            }
+
+            @Override
+            public void onGeolocationPermissionsShowPrompt(
+                    String origin, GeolocationPermissions.Callback callback) {
+                callback.invoke(origin, true, false);
+            }
+
+            @Override
+            public boolean onShowFileChooser(WebView view, ValueCallback<Uri[]> callback,
+                                             FileChooserParams params) {
+                if (fileCallback != null) fileCallback.onReceiveValue(null);
+                fileCallback = callback;
+
+                List<Intent> extras = new ArrayList<>();
+                // Câmera (foto nova da comanda)
+                try {
+                    File dir = new File(getCacheDir(), "photos");
+                    if (!dir.exists()) dir.mkdirs();
+                    String name = "comanda-" + new SimpleDateFormat("yyyyMMdd-HHmmss", Locale.US)
+                            .format(new Date()) + ".jpg";
+                    File photo = new File(dir, name);
+                    cameraPhotoUri = ApkFileProvider.uriForFile(MainActivity.this, photo);
+                    Intent cam = new Intent(MediaStore.ACTION_IMAGE_CAPTURE);
+                    cam.putExtra(MediaStore.EXTRA_OUTPUT, cameraPhotoUri);
+                    cam.addFlags(Intent.FLAG_GRANT_WRITE_URI_PERMISSION
+                            | Intent.FLAG_GRANT_READ_URI_PERMISSION);
+                    extras.add(cam);
+                } catch (Exception ignored) {
+                    cameraPhotoUri = null;
+                }
+
+                Intent gallery = new Intent(Intent.ACTION_GET_CONTENT);
+                gallery.addCategory(Intent.CATEGORY_OPENABLE);
+                gallery.setType("image/*");
+
+                Intent chooser = Intent.createChooser(gallery, "Foto da comanda");
+                chooser.putExtra(Intent.EXTRA_INITIAL_INTENTS,
+                        extras.toArray(new Intent[0]));
+                try {
+                    startActivityForResult(chooser, REQ_FILE);
+                } catch (Exception e) {
+                    fileCallback = null;
+                    return false;
+                }
+                return true;
+            }
+        });
+
+        if (savedInstanceState != null) {
+            webView.restoreState(savedInstanceState);
+        } else {
+            webView.loadUrl(Config.APP_URL);
+        }
+
+        // Auto-update da parte nativa (silencioso se não houver versão nova).
+        Updater.check(this);
+    }
+
+    private void requestNeededPermissions() {
+        List<String> perms = new ArrayList<>();
+        if (checkSelfPermission(Manifest.permission.CAMERA) != PackageManager.PERMISSION_GRANTED)
+            perms.add(Manifest.permission.CAMERA);
+        if (checkSelfPermission(Manifest.permission.ACCESS_FINE_LOCATION) != PackageManager.PERMISSION_GRANTED)
+            perms.add(Manifest.permission.ACCESS_FINE_LOCATION);
+        if (Build.VERSION.SDK_INT >= 33
+                && checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED)
+            perms.add(Manifest.permission.POST_NOTIFICATIONS);
+        if (!perms.isEmpty())
+            requestPermissions(perms.toArray(new String[0]), REQ_PERMS);
+    }
+
+    @Override
+    protected void onActivityResult(int requestCode, int resultCode, Intent data) {
+        super.onActivityResult(requestCode, resultCode, data);
+        if (requestCode != REQ_FILE || fileCallback == null) return;
+        Uri[] result = null;
+        if (resultCode == RESULT_OK) {
+            if (data != null && data.getData() != null) {
+                result = new Uri[]{data.getData()};
+            } else if (cameraPhotoUri != null) {
+                result = new Uri[]{cameraPhotoUri};
+            }
+        }
+        fileCallback.onReceiveValue(result);
+        fileCallback = null;
+        cameraPhotoUri = null;
+    }
+
+    @Override
+    protected void onSaveInstanceState(Bundle outState) {
+        super.onSaveInstanceState(outState);
+        webView.saveState(outState);
+    }
+
+    @Override
+    protected void onPause() {
+        super.onPause();
+        CookieManager.getInstance().flush();
+    }
+
+    @Override
+    public void onBackPressed() {
+        if (webView != null && webView.canGoBack()) {
+            webView.goBack();
+        } else {
+            super.onBackPressed();
+        }
+    }
+}
