@@ -4,10 +4,12 @@
 
 **Escaneia a comanda, monta a rota e confirma a entrega sem digitar o localizador na mão.**
 
-Aplicativo Android feito para motoboy de verdade: você fotografa as comandas da
-saída, o app lê tudo, calcula os km, monta a melhor rota no Google Maps e, ao
-chegar no cliente, já abre a confirmação do iFood com o localizador preenchido.
-Você só pede o código de 4 dígitos e confirma.
+Aplicativo Android feito para motoboy de verdade: você aponta a câmera para as
+comandas da saída, o app lê tudo, calcula os km, monta a melhor rota no Google
+Maps e, ao chegar no cliente, já abre a confirmação do iFood com o localizador
+preenchido. Você só pede o código de 4 dígitos e confirma. Se o cliente não
+souber o código ou não atender, um toque avisa o restaurante pelo WhatsApp e a
+rota não trava.
 
 Grátis, em **português brasileiro**, criado por **Diego Vansavis**, motoboy em
 Maringá – PR. Feito por motoboy, para motoboys.
@@ -33,146 +35,220 @@ Quem faz entrega própria sabe como é: sai da pizzaria com um monte de comandas
 na mão — do iFood, do WhatsApp, escrita à mão —, precisa decorar endereço,
 calcular se aquela entrega longe rende adicional, montar a rota na cabeça e,
 na porta do cliente, digitar os 8 dígitos do localizador com o capacete na mão
-e o cliente esperando.
+e o cliente esperando. E ainda tem o cliente que não sabe o código, o que não
+atende, a chuva e a capinha do celular.
 
-O ConfirmAí, Boy! nasceu no turno real do Diego para acabar com isso:
+O ConfirmAí, Boy! nasceu no turno real do Diego para acabar com isso. O
+princípio do app é um só: **agilidade nas entregas, não perder muito tempo** —
+poucos toques, pouca leitura, botões grandes e o app guiando sozinho. Funciona
+em qualquer lugar com entrega própria: pizzaria, frango frito, marmitaria,
+lanchonete, esfirraria — de dia e de noite.
 
-- **Fotografou, leu:** o app lê a comanda e já preenche localizador e
-  endereço com número e bairro. Nome do cliente, complemento e observação
-  podem ficar guardados internamente, mas não ocupam a tela.
-- **Km e adicional na hora:** calcula a distância da loja até o cliente e
-  mostra a faixa do adicional, sem você fazer conta de cabeça.
-- **Rota pronta:** junta todas as entregas da saída e abre a melhor rota no
-  Google Maps, na ordem certa das paradas.
-- **Chegou, confirmou:** ao chegar perto do cliente, o celular vibra, toca e
-  avisa "Chegou! Toque para confirmar". Tocar na notificação abre a página
-  oficial do iFood já com o localizador preenchido — você só digita o código
-  de 4 dígitos do cliente e confirma. Depois o app percebe a conclusão,
-  baixa a entrega da fila sozinho, fecha o confirmador e já acompanha a
-  próxima entrega.
+## Versão atual: 1.15
 
-## Versão atual: 1.12
+A versão atual reúne tudo o que o app faz hoje:
 
-- **Cliente não sabe o código**: primeiro o botão dourado **Enviar
-  para o restaurante verificar com o cliente** (na simulação, na fila
-  e na tela de chegada) abre o **WhatsApp do restaurante** com a
-  mensagem pronta pedindo para a loja verificar/conseguir o código
-  com quem fez o pedido — e a tela **fica aguardando**, sem baixar a
-  entrega. Quando a loja conseguir, você digita os 4 dígitos e
-  confirma normal. Se mesmo assim não conseguir, o botão grande
-  **vermelho, texto branco**, **Cliente não sabe o código** (de
-  baixo) fecha tudo: baixa como **sem código do cliente** (não
-  confirmada no iFood), avisa o restaurante e segue para a próxima —
-  nada para digitar na chuva. O número da loja é opcional em
-  **Turno → Minhas regras**; sem número, abre para escolher o
-  contato.
+- **Escaneia qualquer comanda** — iFood, WhatsApp, escrita à mão e outras
+  impressas — por **leitura ao vivo** (só apontar a câmera) ou por foto, com
+  seletor de lente **0.6 | 1x | 2** e **IA de reforço** para comanda difícil.
+- **CEP da comanda na tela** e **rua corrigida pelo CEP**: tendo CEP válido,
+  rua, bairro e cidade vêm certinhos, sem apagar número da casa nem
+  localizador.
+- **Localizador dos dois lugares** da comanda do iFood, capturado de qualquer
+  frame da leitura, tolerando erro de leitura.
+- **Km e adicional automáticos**, **fila mista** (iFood, WhatsApp e manual na
+  mesma saída) e **melhor rota no Google Maps**.
+- **Chamada de chegada** com som em looping e vibração, **com ou sem
+  localizador**, por cima da tela bloqueada; tocar em confirmar corta o som
+  na hora.
+- **Confirmação no iFood** com o localizador já preenchido: o boy só digita os
+  4 dígitos do cliente; depois o app baixa a entrega da fila sozinho e já
+  acompanha a próxima.
+- **Cliente não sabe o código**: botão para o restaurante verificar com o
+  cliente (tela aguardando), botão vermelho para fechar tudo e botão para
+  seguir para a próxima entrega — sempre com mensagem pronta no WhatsApp da
+  loja.
+- **Cliente não atende**: um toque manda ao restaurante nome, endereço e o
+  relato das tentativas (ligou, buzinou, campainha, interfone).
+- **Conta do turno** com as regras de cada boy, **conta nova vazia**,
+  **tutorial guiado** na primeira entrada, **simulações** com e sem
+  localizador e **visual executivo** grafite com amarelo-ouro.
 
-- **Localizador de qualquer frame**: a leitura captura o código 4+4 com
-  espaço ("Localizador: 7562 8691") e o ID junto ("ID: 75628691"),
-  tolerando erro de OCR, sem confundir com 0800, CEP ou telefone. Se o
-  endereço fechar antes do código, o app procura mais uns 2s antes de
-  fechar a leitura.
+## Funcionalidades em detalhe
 
-- **CEP da comanda na tela**: a tela de conferir mostra o **CEP** que o
-  app pegou da comanda, para conferir se é o mesmo. O campo é editável:
-  corrigindo o CEP, rua, bairro e cidade são buscados de novo, sem
-  apagar o número da casa nem o localizador. CEP vazio não trava nada —
-  comanda manual ou do WhatsApp pode não ter CEP.
+### 📷 Escanear comandas
 
-- **Apagar entrega confirmada**: na aba **Turno**, cada entrega de
-  **Confirmadas hoje** tem o botão **Apagar esta entrega** (com
-  confirmação) — sai do sistema e o total do turno recalcula na hora.
-  Bom para apagar teste ou confirmação errada. Ao virar o dia, a
-  lista limpa sozinha: cada dia mostra só as confirmadas daquele dia.
-
-- **Tutorial guiado na primeira entrada**: ao entrar pela primeira vez,
-  o app mostra o caminho inteiro passo a passo — automação, escanear,
-  fila, rota, confirmação na chegada e turno — com frase curta e botão
-  grande, igual ao AgendaFio. Fechou ou concluiu, não aparece de novo
-  (dá para rever em **Mais → Tutorial do app**).
-
-- **Botões em ordem, explicando o que fazem**: na tela de escanear, os
-  botões viraram **1 Salvar e escanear a próxima**, **2 Salvar e ver a
-  fila** e **3 Iniciar rota agora**, cada um com uma frase curta do que
-  acontece ao tocar — cores executivas, sem verde e amarelo berrantes.
-
-- **Novo visual executivo**: grafite profundo com amarelo-ouro só na
-  ação, cabeçalho escuro com fio dourado, cartões limpos e números
-  (km e turno) em destaque — cara de app sério, sem perder a agilidade.
-
-- **Arrastar para trocar de aba**: arraste para a esquerda ou para a
-  direita para alternar entre **Escanear, Fila, Turno e Mais**, sem
-  precisar tocar nos ícones da barra inferior — eles continuam
-  funcionando do mesmo jeito. O gesto não atrapalha a rolagem da tela,
-  os campos, a câmera nem as sugestões de rua.
-
-- **Voz mais natural e animada**: a chamada "Confirma aí, boy!" ganhou
-  voz nova, menos robótica, em entonação de chamada — som próprio do
-  app, sem copiar áudio do iFood.
-
-- **Looping corta ao tocar em confirmar**: tocar em "Confirmar agora"
-  na notificação ou na tela de chegada corta o áudio na hora — ele não
-  continua tocando enquanto você digita os 4 dígitos.
-
-- **Som de chamada próprio**: na chegada, uma voz fala "Confirma aí,
-  boy! Confirma aí, boy!" em looping — estilo chamada, som próprio do
-  app — até você tocar em confirmar.
-
-- **Chegou tocando em looping, igual ao AgendaFio**: ao chegar no
-  cliente, a notificação toca sem parar (voz "Confirma aí, boy!"),
-  com vibração e tela de chegada por cima da tela bloqueada, até você
-  tocar em "Confirmar agora" — aí o som corta na hora.
-  Na simulação funciona do mesmo jeito, com as telas falsas.
-
-- **Simulação corrigida**: o aviso de confirmação concluída (da
-  simulação e da entrega real) não falha mais nem repete erro no log;
-  a entrega de teste baixa sozinha ao fim da simulação, e a automação
-  ignora as telas da simulação para nunca mexer na fila real.
-
-- **Simulação da confirmação**: na aba Mais, o botão "Testar confirmação
-  (simulação)" gera uma entrega de teste, dispara a notificação de
-  chegada e abre telas falsas do confirmador (com faixa SIMULAÇÃO) para
-  ver o ciclo inteiro — localizador preenchido sozinho, só digitar os
-  4 dígitos de teste — sem abrir o iFood de verdade nem mexer na fila.
-- **Fluxo todo automático até baixar da fila**: ao chegar, notificação
-  com vibração e toque; tocar abre o iFood e preenche o localizador. O
-  boy só digita o código de 4 dígitos e confirma — o app percebe a
-  confirmação concluída (sem nunca ler o código do cliente), baixa a
-  entrega da fila sozinho, fecha o confirmador, volta ao ConfirmAí e já
-  acompanha a próxima entrega com localizador. Comanda sem localizador
-  passa direto, confirmando no próprio app.
-- **Ativação da automação bem mais fácil**: um passo por vez, botão
-  gigante e progresso claro ("Passo 1 de 2" / "Só falta ligar a
-  chave"). O app detecta se as "configurações restritas" já foram
-  liberadas e pula o passo 1; ao voltar de cada tela, avança sozinho.
-  O botão abre direto a tela certa, sem tela intermediária, e o aviso
-  da fila abre direto o próximo passo. Quem pular continua usando o
-  app colando o localizador na mão. É uma vez só: depois o app
-  preenche o localizador sozinho na porta do cliente.
-- **Sem botão de calcular km na fila**: o km calcula tudo
-  automaticamente ao escanear, ao abrir a fila e ao corrigir o endereço;
-  se o mapa falhar, o app tenta de novo sozinho.
-- **Fila mais limpa**: o cartão de cada entrega mostra só parada,
-  localizador, endereço, km e botões. Saíram da tela o nome do cliente,
-  o tipo/complemento (ex.: “Casa”) e a observação, com seus ícones —
-  o resto já está na comanda e não precisa ocupar a tela do motoboy.
-- **Leitura ao vivo e foto**: aponte a câmera para a comanda e o app lê o
-  endereço sozinho; o botão de foto continua como alternativa. Funciona com
-  comandas do iFood, WhatsApp, escritas à mão e de outros sistemas.
-- **Seletor de lente 0.6 | 1x | 2**: igual ao app de câmera do celular, com
-  a escolha lembrada no aparelho. O padrão é a câmera principal 1x; quem
+- **Leitura ao vivo:** aponte a câmera para a comanda e o app preenche tudo
+  sozinho, sem tirar foto. O botão de foto continua como alternativa.
+- Lê comandas do **iFood, WhatsApp, escritas à mão** e de outros sistemas.
+  Código do iFood **não é obrigatório**: comanda sem localizador entra na
+  fila, calcula km e monta rota do mesmo jeito.
+- **Seletor de lente 0.6 | 1x | 2**, igual ao app de câmera do celular, com a
+  escolha lembrada no aparelho. O padrão é a câmera principal 1x; quem
   precisa da lente aberta usa a 0.6x.
-- **IA de reforço para comanda difícil**: a leitura local vem primeiro; se
-  ela não fechar rua e número, a IA ajuda a ler a comanda e preencher o
-  endereço para conferência.
-- **Endereço rápido**: busca de CEP, sugestões instantâneas de ruas de
-  Maringá e Sarandi e campo de número separado.
-- **Km automático**: endereço e número preenchidos calculam a distância e
-  o adicional sozinhos, sem botão de calcular.
-- **Conta nova vazia**: cada motoboy cria a conta e preenche as próprias
-  regras do turno, sem herdar dados de outra pessoa.
-- **Interface moderna e ícone legível**: visual amarelo e preto, botões
-  grandes para usar com pressa e escrita “confirma aí boy” bem visível.
+- **IA de reforço para comanda difícil:** a leitura local vem primeiro, grátis
+  e no aparelho. Só se ela não fechar rua e número é que a IA ajuda a ler a
+  comanda — com aviso na tela e botão para cancelar e digitar na mão. A foto
+  reduzida sai do aparelho só para essa leitura e não fica guardada.
+- O **nome do cliente** é capturado e guardado internamente (ele entra na
+  mensagem de "cliente não atende"), mas **não ocupa a tela**: na tela vai só
+  endereço com número, km e mapa — o resto já está na comanda.
+- Digitação manual continua disponível, com **sugestões de rua instantâneas**
+  de uma base local com milhares de ruas de **Maringá e Sarandi** (que se
+  atualiza sozinha uma vez por dia) e **campo separado para o número da
+  casa**.
+
+### 📮 CEP e endereço certinho
+
+- A tela de conferir mostra o **campo "CEP da comanda"**, com o CEP que o app
+  pegou, para o boy conferir se é o mesmo da comanda.
+- O campo é **editável e não obrigatório**: comanda manual ou do WhatsApp pode
+  não ter CEP, e CEP vazio não trava salvar, fila, km nem rota.
+- **CEP válido manda no endereço:** escaneado, lido pela IA ou digitado, o app
+  busca no ViaCEP e preenche/corrige **rua, bairro e cidade** automaticamente,
+  com selo avisando que a rua veio pelo CEP — **sem apagar o número da casa
+  nem o localizador**, e o km recalcula sozinho.
+- Campo **"Cidade da entrega"** (Maringá/Sarandi), porque tem rua com o mesmo
+  nome nas duas cidades; o app aprende pelo bairro nas próximas vezes.
+
+### 🔢 Localizador dos dois lugares
+
+- Na comanda do iFood o localizador aparece em dois lugares — **"Localizador:
+  1234 5678"** (com espaço no meio) e **"ID: 12345678"** (junto, ao lado do
+  0800) — e o app pega de **qualquer um dos dois**.
+- O código é capturado de **qualquer frame** da leitura ao vivo ou da foto:
+  frame parcial guarda o que leu, e comanda do iFood sem o código segura uns
+  2 segundos procurando antes de fechar a leitura.
+- Tolera erro comum de leitura perto do rótulo (letra lida no lugar de
+  número) e **não confunde** com 0800, CEP, telefone, data/hora, valores nem
+  com o código de 4 dígitos do cliente.
+- Localizador **digitado na mão** (comanda apagada, câmera não leu) entra na
+  fila igual ao lido pela câmera, com botão de confirmar e chamada de
+  chegada.
+- Nova comanda sem código **limpa o campo**, para nunca carregar o localizador
+  da entrega anterior.
+
+### 📍 Km, adicional, fila e rota
+
+- **Km automático e rápido:** rua e número preenchidos calculam sozinhos, sem
+  botão de calcular. Mostra a distância **da loja** (que vale para o
+  adicional e fica salva) e **de onde você está**.
+- **Faixas de adicional** configuráveis nas suas regras (ex.: até 5 km sem
+  adicional; acima de 5 km, +R$ 3,00; acima de 8 km, +R$ 5,00).
+- **Fila da saída** com todas as comandas escaneadas, paradas na **melhor
+  ordem**, km por trecho e total, e botão grande para abrir a **melhor rota
+  no Google Maps** com todas as paradas.
+- **Fila mista de verdade:** iFood, WhatsApp e manual misturados na mesma
+  saída. O acompanhamento passa direto pelas entregas sem localizador e chama
+  em cada entrega com localizador, na ordem da rota — confirmou uma, já mira
+  na próxima.
+- Botões da tela de escanear **em ordem, explicando o que fazem**: **1 Salvar
+  e escanear a próxima**, **2 Salvar e ver a fila** e **3 Iniciar rota
+  agora**, cada um com uma frase curta.
+- Endereço incompleto fica destacado para correção **sem travar** as outras
+  entregas; se o mapa não achar o endereço, o km antigo sai da tela e o app
+  avisa para conferir rua, número e cidade.
+
+### 🔔 Chegada e confirmação
+
+- Ao iniciar a rota, o app acompanha sua localização. Perto do destino, dispara
+  a **chamada de chegada**: notificação fixa com **voz própria "Confirma aí,
+  boy!" em looping**, vibração e **tela de chegada por cima da tela
+  bloqueada**, com o endereço completo visível.
+- **Tocar em confirmar corta o som e a vibração na hora** — nada fica tocando
+  enquanto você digita os 4 dígitos. Tocar na notificação também corta o som
+  e deixa a janela na tela.
+- **Entrega com localizador (iFood):** tocar em **Confirmar agora** abre a
+  página oficial do iFood, toca em "Cheguei no local" e **preenche os 8
+  dígitos sozinho**, sem tela intermediária. O boy só digita o **código de 4
+  dígitos do cliente** e confirma — dá para fazer com o celular no suporte da
+  moto, sem tirar da capinha na chuva.
+- Depois que o boy confirma, o app **percebe a conclusão** (sem nunca ler,
+  guardar ou preencher o código de 4 dígitos), **baixa a entrega da fila
+  sozinho**, fecha o confirmador, volta ao ConfirmAí e já acompanha a
+  próxima entrega.
+- **Entrega sem localizador (WhatsApp/manual)** também dispara a chamada de
+  chegada, com janela própria: **"✅ Entreguei — confirmar"** fecha, baixa e
+  vai para a próxima; **"📞 Não consegui falar com o cliente"** manda a
+  mensagem pronta ao restaurante.
+- A automação do localizador é ativada **uma vez só**, com um passo por vez,
+  botão gigante e progresso claro ("Passo 1 de 2" / "Só falta ligar a
+  chave"). Quem não quiser ativar continua usando o app colando o localizador
+  na mão.
+
+### ⚠️ Problemas na porta do cliente
+
+Cliente sem código e cliente que não atende não travam mais a rota. Tudo em
+**botão grande, um toque só** — nada para digitar na chuva:
+
+- **📲 Enviar para o restaurante verificar com o cliente** (botão dourado, na
+  fila, na tela de chegada e na simulação): abre o **WhatsApp do restaurante**
+  com mensagem pronta pedindo para a loja verificar/conseguir o código com
+  quem fez o pedido — a loja pode tentar falar com o cliente pelo chat do
+  iFood. A tela **fica aguardando**, sem baixar a entrega; quando a loja
+  conseguir o código, o boy digita os 4 dígitos e confirma normal.
+- **⚠️ Cliente não sabe o código** (botão grande **vermelho, texto branco**):
+  se mesmo assim não conseguir, fecha tudo — baixa a entrega como **sem
+  código do cliente** (entregue, mas **não confirmada no iFood**), corta o
+  looping, avisa o restaurante pelo WhatsApp com mensagem pronta e **libera a
+  rota** para a próxima entrega. A entrega entra na conta do turno com selo
+  de "sem código do cliente".
+- **➡️ Seguir para a próxima entrega**: se nem o restaurante conseguir o
+  código, envia outra mensagem pronta ao dono avisando que não conseguiu e
+  está indo para a próxima, sem travar o acompanhamento da próxima entrega.
+- **📞 Cheguei, cliente não atende** (na fila e na janela de chegada, para
+  iFood, WhatsApp e comanda manual): um toque abre o WhatsApp do restaurante
+  com **nome do cliente, endereço com número, bairro, cidade, localizador se
+  houver** e o relato completo — o boy já ligou, buzinou várias vezes, tocou
+  a campainha e chamou no interfone, e ninguém atendeu nem saiu para receber.
+  Com nome e endereço na mensagem, a loja acha o pedido e tenta falar com o
+  cliente. A entrega **não baixa**: dá para aguardar, seguir para a próxima
+  sem travar a rota e voltar nela depois.
+- O **número de WhatsApp do restaurante** é opcional, em **Turno → Minhas
+  regras**; sem número, o app abre para escolher o contato. As mensagens são
+  links de WhatsApp com texto pronto: o boy só toca em enviar.
+
+### 💰 Turno e conta
+
+- **Conta do turno** calculada pelas suas regras: diária, valor por entrega a
+  partir de certa quantidade, adicionais por distância, dias e horários de
+  trabalho, folga e lembrete do dia do Pix.
+- **Conta nova nasce vazia:** quem cria a conta preenche as próprias regras,
+  sem herdar dados de outra pessoa. Cada motoboy tem login próprio e dados
+  isolados dos outros.
+- **Apagar entrega confirmada:** em **Confirmadas hoje**, cada entrega tem
+  botão de apagar (com confirmação) — sai do sistema e o total do turno
+  recalcula na hora. Bom para apagar teste ou confirmação errada.
+- **Virada do dia:** ao chegar o outro dia, as confirmadas do dia anterior
+  somem e a lista mostra só as daquele dia; o total recomeça.
+- Os valores que aparecem na comanda **não são tratados como ganho do boy** —
+  a conta do turno é só o pagamento combinado com a loja.
+
+### 🧪 Tutorial, simulações e visual
+
+- **Tutorial guiado na primeira entrada:** ao entrar pela primeira vez, o app
+  mostra o caminho inteiro passo a passo — automação, escanear, salvar, fila
+  e rota, chegada e confirmação, turno e simulação — com frase curta, botão
+  grande e a tela de verdade destacada atrás. Fechou ou concluiu, não aparece
+  de novo (dá para rever em **Mais → Tutorial do app**).
+- **Simulação com localizador:** gera uma entrega de teste, dispara a chamada
+  de chegada e abre telas falsas do confirmador (com faixa **SIMULAÇÃO**) para
+  ver o ciclo inteiro — localizador preenchido sozinho, só digitar os 4
+  dígitos de teste — incluindo os botões de cliente sem código. Sem abrir o
+  iFood de verdade e sem mexer na fila real.
+- **Simulação sem localizador:** testa a chamada de chegada de entrega
+  manual/WhatsApp, o "Entreguei — confirmar" e o "Não consegui falar com o
+  cliente", sem entrega real.
+- **Visual executivo:** grafite profundo com amarelo-ouro só na ação, no km e
+  no estado ativo; cabeçalho escuro com fio dourado, cartões limpos, números
+  em destaque e barra inferior sólida e estável.
+- **Arrastar para trocar de aba:** arraste para a esquerda ou direita para
+  alternar entre **Escanear, Fila, Turno e Mais**, com transição leve; os
+  ícones da barra continuam funcionando, e o gesto não atrapalha rolagem,
+  campos nem câmera.
+- **Teclado sem cobrir o campo**, sessão que não cai ao atualizar e **log de
+  erros** dentro do app, com botões de copiar e compartilhar (sem dados de
+  clientes nem códigos).
 
 ## Como usar
 
@@ -184,85 +260,74 @@ O ConfirmAí, Boy! nasceu no turno real do Diego para acabar com isso:
    pelo e-mail que chega para você.
 3. Permita **câmera** e **localização** quando o app pedir — é o que ele usa
    para ler as comandas e acompanhar sua chegada.
+4. Na primeira entrada, siga o **tutorial guiado** — ele mostra o caminho
+   inteiro em poucos passos.
 
 ### 2. Ativar a automação (uma vez só)
 
-Na primeira abertura o app mostra **um passo por vez**, com botão
-gigante. É só seguir:
+Na primeira abertura o app mostra **um passo por vez**, com botão gigante. É
+só seguir:
 
-1. Se aparecer **"Passo 1 de 2"**: toque em **Abrir e liberar** e, na
-   tela que abrir, toque nos **⋮ → Permitir configurações restritas**.
-   Volte ao app — ele avança sozinho. (Se a trava já estiver liberada,
-   o app percebe e pula este passo.)
-2. Toque em **Ligar agora** e **ligue a chave do ConfirmAí**. Se cair
-   na lista geral (comum no POCO/Xiaomi), role até **Apps baixados →
-   ConfirmAí, Boy! — preencher localizador**. ⚠️ **Não ative o "Menu
-   de acessibilidade"** — ele é do Android, não é o ConfirmAí.
-3. Na primeira abertura, aceite liberar a **bateria sem restrições**
-   quando o app oferecer — assim o Android não fecha o acompanhamento
-   no meio da rota.
+1. Se aparecer **"Passo 1 de 2"**: toque em **Abrir e liberar** e, na tela
+   que abrir, toque nos **⋮ → Permitir configurações restritas**. Volte ao
+   app — ele avança sozinho. (Se a trava já estiver liberada, o app percebe e
+   pula este passo.)
+2. Toque em **Ligar agora** e **ligue a chave do ConfirmAí**. Se cair na
+   lista geral (comum no POCO/Xiaomi), role até **Apps baixados → ConfirmAí,
+   Boy! — preencher localizador**. ⚠️ **Não ative o "Menu de
+   acessibilidade"** — ele é do Android, não é o ConfirmAí.
+3. Na primeira abertura, aceite liberar a **bateria sem restrições** quando o
+   app oferecer — assim o Android não fecha o acompanhamento no meio da rota.
 
-Pronto. Isso é uma vez só; depois é só trabalhar. Quem não quiser
-ativar continua usando o app normalmente, colando o localizador na mão.
+Pronto. Isso é uma vez só; depois é só trabalhar. Quem não quiser ativar
+continua usando o app normalmente, colando o localizador na mão.
 
 ### 3. Na saída: escanear as comandas
 
-1. Toque em **Escanear comanda** e fotografe cada comanda da saída — iFood,
-   WhatsApp, escrita à mão ou outra impressa.
-2. Confira o que o app leu (localizador, endereço com número e bairro)
-   e corrija se precisar. Comanda escrita à mão é a mais difícil
-   de ler: confira com calma.
-3. Toque em **Salvar e escanear a próxima** até escanear todas. Saiu com uma
-   entrega só? Toque em **Iniciar rota agora**.
-
-O app diferencia entregas em **Maringá** e **Sarandi** (tem rua com o mesmo
-nome nas duas cidades): você marca a cidade na conferência e ele aprende pelo
-bairro nas próximas vezes.
+1. Toque em **Escanear comanda** e aponte a câmera para cada comanda da saída
+   — iFood, WhatsApp, escrita à mão ou outra impressa. A leitura ao vivo
+   preenche sozinha; o botão de foto é a alternativa.
+2. Confira o que o app leu: **localizador, endereço com número, bairro, cidade
+   e CEP**. Com CEP válido, a rua já vem corrigida pelo CEP. Corrija o que
+   precisar — comanda escrita à mão é a mais difícil de ler, confira com
+   calma.
+3. Toque em **1 Salvar e escanear a próxima** até escanear todas; depois
+   **2 Salvar e ver a fila**. Saiu com uma entrega só? **3 Iniciar rota
+   agora**.
 
 ### 4. Na rota
 
 - A **Fila desta saída** mostra as paradas na melhor ordem, com os km de cada
-  uma e o adicional de distância.
+  uma e o adicional de distância — iFood, WhatsApp e manual misturados.
 - Toque em **Abrir a melhor rota no Google Maps** e siga a navegação normal.
 - Durante o caminho, o ConfirmAí acompanha sua localização em segundo plano
   (aparece uma notificação discreta, com botão **Parar**).
 
 ### 5. Na porta do cliente
 
-1. Ao chegar perto do cliente, o celular **vibra** e abre sozinho a página
-   oficial de confirmação do iFood, já tocando em "Cheguei no local" e com os
-   **8 dígitos do localizador preenchidos**.
-2. Confira os dígitos, peça o **código de 4 dígitos** ao cliente, digite e
-   confirme na página oficial.
-3. Volte ao ConfirmAí e baixe a entrega da fila — ela entra na conta do seu
-   turno automaticamente.
-4. **Cliente não sabe o código?** Peça para conferir no app de quem pediu.
-   Se não der, toque no botão dourado **Enviar para o restaurante
-   verificar com o cliente**: o WhatsApp da loja abre com a mensagem
-   pronta e a tela fica aguardando, sem baixar a entrega. Quando a loja
-   conseguir o código, digite os 4 dígitos e confirme normal. Se mesmo
-   assim não conseguir, o botão vermelho **Cliente não sabe o código**
-   fecha tudo: a entrega baixa sem confirmar no iFood, avisa o
-   restaurante e você segue para a próxima.
+1. Ao chegar perto do cliente, a **chamada de chegada** toca em looping e
+   vibra, mesmo com a tela bloqueada.
+2. **Entrega do iFood:** toque em **Confirmar agora** — o som corta na hora,
+   a página oficial do iFood abre já com os **8 dígitos do localizador
+   preenchidos**. Confira, peça o **código de 4 dígitos** ao cliente, digite e
+   confirme na página oficial. O app baixa a entrega da fila sozinho e já
+   acompanha a próxima.
+3. **Entrega sem localizador:** toque em **✅ Entreguei — confirmar** e siga
+   para a próxima.
+4. **Cliente não sabe o código?** Peça para conferir no app de quem pediu
+   (geralmente são os últimos 4 dígitos do celular cadastrado, se não foi
+   alterado). Se não der, toque em **📲 Enviar para o restaurante verificar
+   com o cliente** e aguarde a loja conseguir o código. Se mesmo assim não
+   conseguir, toque no botão vermelho **⚠️ Cliente não sabe o código** ou em
+   **➡️ Seguir para a próxima entrega** — a rota é liberada e o restaurante é
+   avisado pelo WhatsApp.
+5. **Cliente não atende?** Depois de ligar, buzinar, tocar a campainha e
+   chamar no interfone, toque em **📞 Cheguei, cliente não atende**: a
+   mensagem pronta vai para o restaurante com nome, endereço e o relato das
+   tentativas, para a loja tentar falar com o cliente.
 
-Comanda sem localizador (WhatsApp, escrita à mão) não abre o iFood: você
-confirma no próprio app, do mesmo jeito, baixando da fila.
-
-## Funcionalidades
-
-| Função | O que faz |
-| --- | --- |
-| 📷 **Scanner de comandas** | Lê comandas do iFood, WhatsApp, escritas à mão e outras impressas pela foto. |
-| 🔢 **Localizador automático** | Reconhece os 8 dígitos da comanda do iFood e preenche na página oficial. |
-| 📍 **Km automático** | Calcula a distância da loja até o cliente e mostra a faixa do adicional. |
-| 💵 **Adicional por distância** | Acima de 5 km: **+R$ 3,00**; acima de 8 km: **+R$ 5,00** (valores editáveis nas suas regras). |
-| 🏍️ **Fila da saída** | Todas as entregas da saída ordenadas na melhor sequência de paradas. |
-| 🗺️ **Rota no Google Maps** | Um toque abre a rota completa, com todas as paradas. |
-| 🔔 **Acompanhamento de chegada** | Vibra ao chegar e abre a confirmação do iFood já preenchida. |
-| 💰 **Conta do turno** | Diária + valor por entrega a partir da 9ª + adicionais, do seu jeito. |
-| 🏙️ **Maringá × Sarandi** | Diferencia a cidade da entrega e aprende pelo bairro. |
-| 👤 **Conta por motoboy** | Cada um com seu login; seus dados ficam separados dos outros. |
-| 🔄 **Update automático** | Ao abrir, o app se atualiza sozinho para a versão mais nova. |
+Antes do primeiro turno, vale testar tudo nas **simulações** em **Mais** —
+com e sem localizador, sem entrega real.
 
 ## O que o app NÃO faz
 
@@ -276,15 +341,18 @@ confirma no próprio app, do mesmo jeito, baixando da fila.
 - ❌ **Não guarda a foto da comanda em servidor.** A leitura normal é local;
   só no reforço de IA a foto reduzida sai do aparelho para leitura e não fica
   guardada.
+- ❌ **Não usa o som oficial do iFood.** A chamada "Confirma aí, boy!" é um som
+  próprio do app.
 
 ## Segurança e privacidade
 
 - **Foto da comanda não fica guardada em servidor** — a leitura normal
   acontece no celular. Só se a leitura local não fechar o endereço é que a
   foto reduzida vai para a IA de reforço, sem ficar guardada.
-- **Código do cliente nunca é guardado** — nem no celular, nem na nuvem.
+- **Código do cliente nunca é guardado** — nem no celular, nem na nuvem. O app
+  só percebe que a confirmação foi concluída depois que o boy confirma.
 - **Conta separada por motoboy** — cada login enxerga só as próprias entregas,
-  regras e histórico.
+  regras e histórico; conta nova nasce vazia, sem dados de outra pessoa.
 - **Acessibilidade com um trabalho só** — o serviço de acessibilidade serve
   apenas para tocar em "Cheguei no local" e preencher o localizador na página
   oficial do iFood. Ele é ativado por você, manualmente, e pode ser desligado
@@ -292,6 +360,8 @@ confirma no próprio app, do mesmo jeito, baixando da fila.
 - **Localização só durante a rota** — usada para perceber que você chegou no
   cliente; o acompanhamento pode ser parado a qualquer momento pela
   notificação.
+- **Log de erros sem dado sensível** — números longos são apagados do log; ele
+  só é compartilhado se o boy quiser.
 
 ## Requisitos
 
@@ -316,9 +386,9 @@ pelo link de download. Por isso o Android faz duas perguntas na instalação:
    - toque em **OK** na tela de aviso;
    - ligue a opção **"Permitir desta fonte"**.
    Isso é **uma vez só**: depois de liberado, fica liberado para sempre para
-   o ConfirmAí, Boy!, o aviso não aparece de novo e as atualizações
-   seguintes instalam direto, só com seu toque de confirmação. Se um dia o
-   aplicativo for publicado na Play Store, esse aviso some de vez.
+   o ConfirmAí, Boy!, o aviso não aparece de novo e as atualizações seguintes
+   instalam direto, só com seu toque de confirmação. Se um dia o aplicativo
+   for publicado na Play Store, esse aviso some de vez.
 2. **Play Protect pode bloquear** — como o app usa acessibilidade (para
    preencher o localizador) e veio de fora da loja, o Play Protect pode dizer
    que o app é perigoso e travar a instalação. Não é vírus: é o Google não
@@ -339,24 +409,26 @@ o Android só pede seu toque para confirmar cada atualização.
 
 - **Parte nativa (este repositório):** aplicativo Android em Java puro, sem
   Gradle — `build.sh` compila com `aapt2`, `javac`, `d8`, `zipalign` e
-  `apksigner`. Contém a WebView em tela cheia, o serviço de acessibilidade que
-  preenche o localizador, o acompanhamento de chegada (serviço em primeiro
-  plano de localização) e o atualizador automático.
+  `apksigner`. Contém a WebView em tela cheia, a câmera nativa com seletor de
+  lente, o serviço de acessibilidade que preenche o localizador, o
+  acompanhamento de chegada (serviço em primeiro plano de localização, chamada
+  em looping e janela por cima da tela bloqueada) e o atualizador automático.
 - **Parte web:** a interface (scanner, fila, km, rota, turno) é uma versão web
   hospedada na Cloudflare, carregada dentro do app e atualizada sozinha a cada
-  abertura. Os dados de cada motoboy ficam no Supabase, isolados por conta.
+  abertura. Os dados de cada motoboy ficam no Supabase, isolados por conta. O
+  reforço de IA de leitura roda no Worker da Cloudflare, exigindo login.
 - **Update automático:** ao abrir, o app consulta o `version.json` na
   Cloudflare; se houver versão nova, baixa o APK e abre o instalador do
-  Android. A versão atual é a **2.6**.
-- **Repositório público:** o código nativo fica aberto para consulta; o
-  update do aplicativo continua vindo da Cloudflare.
+  Android. A versão atual é a **1.15**.
+- **Repositório público:** o código nativo fica aberto para consulta; o update
+  do aplicativo continua vindo da Cloudflare.
 
 ## Créditos
 
 O ConfirmAí, Boy! foi criado pelo **Diego Vansavis**, motoboy em Maringá – PR,
 junto com a **IA Muse** (Meta AI), a partir do trabalho real no turno: cada
-função nasceu de uma necessidade da rua — escanear a
-comanda em vez de digitar, saber o km e o adicional na hora, montar a rota da
-saída e confirmar a entrega sem perder tempo na porta do cliente.
+função nasceu de uma necessidade da rua — escanear a comanda em vez de digitar,
+saber o km e o adicional na hora, montar a rota da saída e confirmar a entrega
+sem perder tempo na porta do cliente.
 
 **ConfirmAí, Boy!** — porque motoboy não tem tempo a perder. 🏍️💨
