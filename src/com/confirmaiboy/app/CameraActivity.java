@@ -73,7 +73,8 @@ public class CameraActivity extends Activity implements TextureView.SurfaceTextu
         String openId;       // câmera para abrir (lógica ou física avulsa)
         String physicalId;   // física dentro da lógica (null se não for o caso)
         float zoom;          // zoom ratio pedido (0 = não mexer)
-        float focal;         // menor distância focal conhecida (mm)
+        float focal;         // distância focal da lente (mm)
+        boolean ultrawide;   // lente aberta (0.6x) — a boa no POCO do Diego
         boolean flash;
         String label;
     }
@@ -103,6 +104,7 @@ public class CameraActivity extends Activity implements TextureView.SurfaceTextu
     public static CameraActivity instance;
     private ImageReader liveReader;
     private long lastLiveMs = 0;
+    private int loggedPlanIndex = -1;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -224,6 +226,16 @@ public class CameraActivity extends Activity implements TextureView.SurfaceTextu
         return min;
     }
 
+    /** Focal da lente principal: numa lógica multi-lente, a mais perto de 5mm. */
+    private float mainFocal(CameraCharacteristics c) {
+        float[] f = c.get(CameraCharacteristics.LENS_INFO_AVAILABLE_FOCAL_LENGTHS);
+        if (f == null || f.length == 0) return Float.MAX_VALUE;
+        if (f.length == 1) return f[0];
+        float best = f[0];
+        for (float v : f) if (Math.abs(v - 5f) < Math.abs(best - 5f)) best = v;
+        return best;
+    }
+
     private boolean hasFlash(CameraCharacteristics c) {
         Boolean f = c.get(CameraCharacteristics.FLASH_INFO_AVAILABLE);
         return f != null && f;
@@ -280,7 +292,8 @@ public class CameraActivity extends Activity implements TextureView.SurfaceTextu
 
             Plan p = new Plan();
             p.openId = id;
-            p.focal = minFocal(c);
+            p.focal = mainFocal(c);
+            p.ultrawide = p.focal <= 3.2f;
             p.flash = hasFlash(c);
             p.label = "camera " + id + " focal " + p.focal;
             plain.add(p);
@@ -292,12 +305,24 @@ public class CameraActivity extends Activity implements TextureView.SurfaceTextu
         Collections.sort(plain, byFocal);
 
         List<Plan> out = new ArrayList<>();
-        // A física de menor focal só entra na frente se for mesmo mais aberta
-        // que a principal avulsa (senão é a própria principal).
-        float plainMin = plain.isEmpty() ? Float.MAX_VALUE : plain.get(0).focal;
-        for (Plan p : physical) if (p.focal < plainMin) out.add(p);
+        /* Ultrawide física sempre na frente: focal curta (<=3,2mm) é lente
+           aberta de verdade. Antes ela era descartada quando a focal mínima
+           da câmera lógica já era a da ultrawide, e abria a principal — que
+           no POCO X7 do Diego está ruim/deslocada pela vibração da moto. */
+        for (Plan p : physical) {
+            if (p.focal <= 3.2f) { p.ultrawide = true; out.add(p); }
+        }
+        for (Plan p : logicalZoom) p.ultrawide = true;
         out.addAll(logicalZoom);
+        // Física bem mais aberta que a principal também vem antes dela.
+        float mainRef = plain.isEmpty() ? Float.MAX_VALUE : plain.get(0).focal;
+        for (Plan p : physical) {
+            if (!out.contains(p) && p.focal < mainRef * 0.85f) {
+                p.ultrawide = true; out.add(p);
+            }
+        }
         out.addAll(plain);
+        for (Plan p : physical) if (!out.contains(p)) out.add(p);
         // Sem duplicar a mesma abertura.
         List<Plan> dedup = new ArrayList<>();
         for (Plan p : out) {
@@ -372,7 +397,7 @@ public class CameraActivity extends Activity implements TextureView.SurfaceTextu
                 }
             }, handler);
 
-            Size liveSize = chooseSize(map.getOutputSizes(ImageFormat.YUV_420_888), 1600, 1200);
+            Size liveSize = chooseSize(map.getOutputSizes(ImageFormat.YUV_420_888), 1280, 960);
             liveReader = ImageReader.newInstance(liveSize.getWidth(), liveSize.getHeight(),
                     ImageFormat.YUV_420_888, 2);
             liveReader.setOnImageAvailableListener(r -> {
@@ -488,6 +513,24 @@ public class CameraActivity extends Activity implements TextureView.SurfaceTextu
             previewBuilder.addTarget(liveReader.getSurface());
             applyCommon(previewBuilder);
             session.setRepeatingRequest(previewBuilder.build(), null, handler);
+            if (loggedPlanIndex != planIndex) {
+                loggedPlanIndex = planIndex;
+                String focal = String.format(java.util.Locale.US, "%.1f", plan.focal)
+                        .replace('.', ',');
+                String msg = "lente aberta: id="
+                        + (plan.physicalId != null ? plan.physicalId : plan.openId)
+                        + " focal=" + focal + "mm"
+                        + (plan.zoom > 0 ? " zoom=" + plan.zoom : "")
+                        + (plan.ultrawide ? " (ultrawide)" : " (principal)");
+                if (MainActivity.instance != null)
+                    MainActivity.instance.logToPage("camera-nativa", msg);
+                final boolean wide = plan.ultrawide;
+                runOnUiThread(() -> {
+                    if (hint != null) hint.setText(wide
+                            ? "Aponte para a comanda — leio sozinho 📷 · lente aberta"
+                            : "Aponte para a comanda — leio sozinho 📷 (ou toque em Tirar foto)");
+                });
+            }
         } catch (Exception e) {
             tryNextPlan();
         }
@@ -675,7 +718,7 @@ public class CameraActivity extends Activity implements TextureView.SurfaceTextu
                 if (rotated != bmp) bmp.recycle();
                 bmp = rotated;
             }
-            int maxDim = 1600;
+            int maxDim = 1280; // frame menor = OCR ao vivo mais rápido
             if (Math.max(bmp.getWidth(), bmp.getHeight()) > maxDim) {
                 float scale = (float) maxDim / Math.max(bmp.getWidth(), bmp.getHeight());
                 Bitmap scaled = Bitmap.createScaledBitmap(bmp,

@@ -1,1 +1,1 @@
-{"versionCode": 9, "versionName": "1.8", "apkUrl": "https://confirmaiboy.diegovansaviscabal.workers.dev/ConfirmAiBoy.apk", "notes": "Leitura ao vivo mais rápida e com retorno na tela: moldura guia, status da leitura sobre a câmera e log das tentativas que não leem."}
+{"versionCode": 10, "versionName": "1.9", "apkUrl": "https://confirmaiboy.diegovansaviscabal.workers.dev/ConfirmAiBoy.apk", "notes": "Reconhece rua em mais formatos de comanda (sem prefixo, prefixo com erro de leitura, número separado) e garante a lente ultrawide aberta ao escanear."}

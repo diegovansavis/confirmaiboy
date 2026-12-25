@@ -291,6 +291,17 @@ public class MainActivity extends Activity {
         }).start();
     }
 
+    /** Registra no log de erros do app (local, na página). */
+    public void logToPage(String where, String msg) {
+        String safe = String.valueOf(msg).replace("\\", "\\\\").replace("'", "\\'");
+        runOnUiThread(() -> {
+            if (webView != null)
+                webView.evaluateJavascript(
+                        "window.onNativeLog&&window.onNativeLog('" + where + "','" + safe + "')",
+                        null);
+        });
+    }
+
     /** Frame reduzido da câmera para leitura ao vivo na página (OCR local). */
     public void deliverLiveFrame(String base64Jpeg) {
         runOnUiThread(() -> {

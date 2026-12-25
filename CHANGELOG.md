@@ -3,6 +3,26 @@
 Toda alteração no aplicativo ganha uma versão nova (1.1, 1.2, 1.3...) e é
 descrita aqui e no GitHub, a pedido do Diego em 24/12/2026.
 
+## 1.9 — 24/12/2026
+- Reconhece rua em mais formatos de comanda: o log do teste real mostrou o
+  OCR lendo bastante texto, mas o reconhecedor não fechava rua e número.
+  Agora aceita endereço sem prefixo ("Pioneiro Genir Galli, 294"), prefixo
+  com erro de leitura (Ruo, Ruaa, Rva, R. colado, Avda, Avenido), número
+  depois de nº/num, número em linha separada antes ou depois do bairro e
+  rua com nome de data ("Rua 7 de Setembro, 294"). Telefone, CEP, itens,
+  preços e localizador não são confundidos com número da casa.
+- Lente ultrawide garantida ao escanear: numa câmera lógica multi-lente, a
+  física ultrawide podia ser descartada e abria a principal — que no POCO
+  X7 do Diego está ruim/deslocada pela vibração da moto. Agora a ultrawide
+  física (focal curta) é sempre a primeira escolha, a tela mostra de forma
+  discreta "lente aberta" e o log de erros registra qual lente abriu
+  (id, distância focal, zoom) a cada abertura da câmera.
+- Log de depuração: quando lê texto mas não fecha o endereço, o log local
+  do aparelho guarda as linhas candidatas lidas, para diagnosticar o
+  formato real da comanda. Nada disso sobe para servidor.
+- Leitura ao vivo mais rápida: recorte da região da moldura guia e frames
+  menores (1280px), sem ampliar imagem.
+
 ## 1.8 — 24/12/2026
 - Leitura ao vivo mais rápida e com retorno na tela: ao apontar a câmera
   para a comanda, agora aparece moldura guia e status sobre a imagem
