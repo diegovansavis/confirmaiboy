@@ -51,7 +51,18 @@ O ConfirmAí, Boy! nasceu no turno real do Diego para acabar com isso:
   baixa a entrega da fila sozinho, fecha o confirmador e já acompanha a
   próxima entrega.
 
-## Versão atual: 1.3
+## Versão atual: 1.4
+
+- **Tutorial guiado na primeira entrada**: ao entrar pela primeira vez,
+  o app mostra o caminho inteiro passo a passo — automação, escanear,
+  fila, rota, confirmação na chegada e turno — com frase curta e botão
+  grande, igual ao AgendaFio. Fechou ou concluiu, não aparece de novo
+  (dá para rever em **Mais → Tutorial do app**).
+
+- **Botões em ordem, explicando o que fazem**: na tela de escanear, os
+  botões viraram **1 Salvar e escanear a próxima**, **2 Salvar e ver a
+  fila** e **3 Iniciar rota agora**, cada um com uma frase curta do que
+  acontece ao tocar — cores executivas, sem verde e amarelo berrantes.
 
 - **Novo visual executivo**: grafite profundo com amarelo-ouro só na
   ação, cabeçalho escuro com fio dourado, cartões limpos e números
