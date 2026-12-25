@@ -51,8 +51,13 @@ O ConfirmAí, Boy! nasceu no turno real do Diego para acabar com isso:
   baixa a entrega da fila sozinho, fecha o confirmador e já acompanha a
   próxima entrega.
 
-## Versão atual: 2.9
+## Versão atual: 2.10
 
+- **Simulação da confirmação**: na aba Mais, o botão "Testar confirmação
+  (simulação)" gera uma entrega de teste, dispara a notificação de
+  chegada e abre telas falsas do confirmador (com faixa SIMULAÇÃO) para
+  ver o ciclo inteiro — localizador preenchido sozinho, só digitar os
+  4 dígitos de teste — sem abrir o iFood de verdade nem mexer na fila.
 - **Fluxo todo automático até baixar da fila**: ao chegar, notificação
   com vibração e toque; tocar abre o iFood e preenche o localizador. O
   boy só digita o código de 4 dígitos e confirma — o app percebe a
