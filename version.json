@@ -1,1 +1,1 @@
-{"versionCode": 10, "versionName": "1.9", "apkUrl": "https://confirmaiboy.diegovansaviscabal.workers.dev/ConfirmAiBoy.apk", "notes": "Reconhece rua em mais formatos de comanda (sem prefixo, prefixo com erro de leitura, número separado) e garante a lente ultrawide aberta ao escanear."}
+{"versionCode": 11, "versionName": "1.10", "apkUrl": "https://confirmaiboy.diegovansaviscabal.workers.dev/ConfirmAiBoy.apk", "notes": "Busca de CEP completa rua, bairro e cidade a partir do CEP da comanda — mesmo se a leitura da rua falhar, é só conferir o número."}

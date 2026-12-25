@@ -48,6 +48,16 @@ O ConfirmAí, Boy! nasceu no turno real do Diego para acabar com isso:
   página oficial do iFood já com o localizador preenchido. Só falta o código
   do cliente.
 
+## Novidades da versão 1.10
+
+- **Busca de CEP completa o endereço** — a comanda tem CEP? O aplicativo
+  consulta o CEP (ViaCEP, base dos Correios) e completa rua, bairro e
+  cidade sozinho. Mesmo se a leitura da rua falhar, CEP + número fecham o
+  endereço e já jogam na rota — é só conferir o número da casa.
+- **Selo na tela** — quando algo veio da busca, aparece "📮 rua/bairro pelo
+  CEP" para conferir. Só o CEP é consultado (nada do cliente sai do
+  aparelho nessa busca) e, sem internet, vale o que foi lido da comanda.
+
 ## Novidades da versão 1.9
 
 - **Reconhece rua em mais formatos de comanda** — endereço sem "Rua" na
@@ -294,6 +304,7 @@ o Android só pede seu toque para confirmar cada atualização.
 
 | Versão | Data | O que mudou |
 | --- | --- | --- |
+| **1.10** | 24/12/2026 | Busca de CEP completa rua, bairro e cidade. |
 | **1.9** | 24/12/2026 | Reconhece rua em mais formatos de comanda e garante a lente ultrawide. |
 | **1.8** | 24/12/2026 | Leitura ao vivo mais rápida e com retorno na tela. |
 | **1.7** | 24/12/2026 | Corrige o pedido de atualização repetido. |

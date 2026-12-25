@@ -3,6 +3,21 @@
 Toda alteração no aplicativo ganha uma versão nova (1.1, 1.2, 1.3...) e é
 descrita aqui e no GitHub, a pedido do Diego em 24/12/2026.
 
+## 1.10 — 24/12/2026
+- Busca de CEP: quase toda comanda impressa tem CEP, e agora o aplicativo
+  usa o CEP lido para completar rua, bairro e cidade pela busca gratuita
+  ViaCEP (base dos Correios, sem chave). Mesmo se a leitura da rua falhar,
+  CEP + número da casa fecham o endereço — o motoboy só confere o número.
+  Vale na foto e na leitura ao vivo (CEP reconhecido + número já fecha).
+- Detecta CEP com rótulo, com hífen, sem hífen perto da cidade e quebrado
+  em linhas ("87035-" / "602"). Localizador do iFood e telefone não são
+  confundidos com CEP. Número e complemento são sempre os da comanda; se a
+  rua lida divergir muito da rua do CEP, vale a do CEP.
+- Na tela aparece o selo "📮 rua/bairro pelo CEP — confira o número da
+  casa" quando algo veio da busca. Só o CEP sai do aparelho nessa consulta
+  (nada de nome, endereço ou código do cliente), com cache no aparelho;
+  sem internet ou CEP não encontrado, segue com o que foi lido, sem travar.
+
 ## 1.9 — 24/12/2026
 - Reconhece rua em mais formatos de comanda: o log do teste real mostrou o
   OCR lendo bastante texto, mas o reconhecedor não fechava rua e número.
