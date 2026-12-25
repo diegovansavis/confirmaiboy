@@ -9,6 +9,7 @@ import android.graphics.Color;
 import android.graphics.ImageFormat;
 import android.graphics.Matrix;
 import android.graphics.RectF;
+import android.graphics.drawable.GradientDrawable;
 import android.graphics.YuvImage;
 import android.util.Base64;
 import android.graphics.SurfaceTexture;
@@ -81,6 +82,7 @@ public class CameraActivity extends Activity implements TextureView.SurfaceTextu
     private Button snapBtn;
     private Button flashBtn;
     private TextView hint;
+    private TextView status;
     private HandlerThread thread;
     private Handler handler;
     private CameraDevice camera;
@@ -141,6 +143,35 @@ public class CameraActivity extends Activity implements TextureView.SurfaceTextu
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
         hintLp.gravity = Gravity.TOP;
         root.addView(hint, hintLp);
+
+        // Moldura guia para enquadrar a comanda.
+        View frame = new View(this);
+        GradientDrawable gd = new GradientDrawable();
+        gd.setColor(Color.TRANSPARENT);
+        gd.setStroke(6, 0xFFFFD400);
+        gd.setCornerRadius(36f);
+        frame.setBackground(gd);
+        FrameLayout.LayoutParams frameLp = new FrameLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT);
+        frameLp.setMargins(48, 240, 48, 300);
+        root.addView(frame, frameLp);
+
+        // Status da leitura ao vivo, vindo da página (OCR).
+        status = new TextView(this);
+        status.setText("Procurando endereço… enquadre a comanda na moldura");
+        status.setTextColor(Color.BLACK);
+        status.setTextSize(17);
+        status.setGravity(Gravity.CENTER);
+        status.setPadding(28, 20, 28, 20);
+        GradientDrawable sd = new GradientDrawable();
+        sd.setColor(0xE6FFD400);
+        sd.setCornerRadius(28f);
+        status.setBackground(sd);
+        FrameLayout.LayoutParams statusLp = new FrameLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        statusLp.gravity = Gravity.BOTTOM;
+        statusLp.setMargins(32, 0, 32, 190);
+        root.addView(status, statusLp);
 
         LinearLayout bar = new LinearLayout(this);
         bar.setOrientation(LinearLayout.HORIZONTAL);
@@ -341,7 +372,7 @@ public class CameraActivity extends Activity implements TextureView.SurfaceTextu
                 }
             }, handler);
 
-            Size liveSize = chooseSize(map.getOutputSizes(ImageFormat.YUV_420_888), 1280, 960);
+            Size liveSize = chooseSize(map.getOutputSizes(ImageFormat.YUV_420_888), 1600, 1200);
             liveReader = ImageReader.newInstance(liveSize.getWidth(), liveSize.getHeight(),
                     ImageFormat.YUV_420_888, 2);
             liveReader.setOnImageAvailableListener(r -> {
@@ -567,6 +598,17 @@ public class CameraActivity extends Activity implements TextureView.SurfaceTextu
     }
 
 
+    /** Status da leitura ao vivo mostrado sobre o preview. */
+    public void setLiveStatus(String msg) {
+        runOnUiThread(() -> {
+            if (status != null && msg != null) status.setText(msg);
+            if (msg != null && msg.contains("Tirar foto") && snapBtn != null) {
+                snapBtn.setText("📸 Tirar foto agora");
+                snapBtn.setTextSize(22);
+            }
+        });
+    }
+
     /** Fecha a câmera porque a leitura ao vivo já reconheceu o endereço. */
     public void finishLive() {
         runOnUiThread(() -> {
@@ -579,21 +621,45 @@ public class CameraActivity extends Activity implements TextureView.SurfaceTextu
         });
     }
 
+    /** YUV_420_888 -> NV21 respeitando rowStride e pixelStride de cada plano. */
+    private byte[] yuv420ToNv21(Image image) {
+        int w = image.getWidth(), h = image.getHeight();
+        byte[] nv21 = new byte[w * h * 3 / 2];
+        Image.Plane[] planes = image.getPlanes();
+        // Plano Y
+        ByteBuffer yBuf = planes[0].getBuffer();
+        int yRow = planes[0].getRowStride(), yPix = planes[0].getPixelStride();
+        int pos = 0;
+        for (int row = 0; row < h; row++) {
+            if (yPix == 1) {
+                yBuf.position(row * yRow);
+                yBuf.get(nv21, pos, w);
+                pos += w;
+            } else {
+                for (int col = 0; col < w; col++) nv21[pos++] = yBuf.get(row * yRow + col * yPix);
+            }
+        }
+        // Planos U/V intercalados como VU (NV21)
+        ByteBuffer uBuf = planes[1].getBuffer();
+        ByteBuffer vBuf = planes[2].getBuffer();
+        int uRow = planes[1].getRowStride(), uPix = planes[1].getPixelStride();
+        int vRow = planes[2].getRowStride(), vPix = planes[2].getPixelStride();
+        for (int row = 0; row < h / 2; row++) {
+            for (int col = 0; col < w / 2; col++) {
+                nv21[pos++] = vBuf.get(row * vRow + col * vPix);
+                nv21[pos++] = uBuf.get(row * uRow + col * uPix);
+            }
+        }
+        return nv21;
+    }
+
     private void maybeSendLiveFrame(Image image) {
         long now = System.currentTimeMillis();
-        if (finished || capturing || now - lastLiveMs < 1200) return;
+        if (finished || capturing || now - lastLiveMs < 800) return;
         lastLiveMs = now;
         try {
             int w = image.getWidth(), h = image.getHeight();
-            Image.Plane[] planes = image.getPlanes();
-            ByteBuffer yBuf = planes[0].getBuffer();
-            ByteBuffer uBuf = planes[1].getBuffer();
-            ByteBuffer vBuf = planes[2].getBuffer();
-            int ySize = yBuf.remaining(), uSize = uBuf.remaining(), vSize = vBuf.remaining();
-            byte[] nv21 = new byte[ySize + uSize + vSize];
-            yBuf.get(nv21, 0, ySize);
-            vBuf.get(nv21, ySize, vSize);
-            uBuf.get(nv21, ySize + vSize, uSize);
+            byte[] nv21 = yuv420ToNv21(image);
             YuvImage yuv = new YuvImage(nv21, ImageFormat.NV21, w, h, null);
             ByteArrayOutputStream jpeg = new ByteArrayOutputStream();
             yuv.compressToJpeg(new android.graphics.Rect(0, 0, w, h), 70, jpeg);
@@ -609,7 +675,7 @@ public class CameraActivity extends Activity implements TextureView.SurfaceTextu
                 if (rotated != bmp) bmp.recycle();
                 bmp = rotated;
             }
-            int maxDim = 1100;
+            int maxDim = 1600;
             if (Math.max(bmp.getWidth(), bmp.getHeight()) > maxDim) {
                 float scale = (float) maxDim / Math.max(bmp.getWidth(), bmp.getHeight());
                 Bitmap scaled = Bitmap.createScaledBitmap(bmp,
@@ -619,7 +685,7 @@ public class CameraActivity extends Activity implements TextureView.SurfaceTextu
                 bmp = scaled;
             }
             ByteArrayOutputStream out = new ByteArrayOutputStream();
-            bmp.compress(Bitmap.CompressFormat.JPEG, 72, out);
+            bmp.compress(Bitmap.CompressFormat.JPEG, 80, out);
             bmp.recycle();
             String b64 = Base64.encodeToString(out.toByteArray(), Base64.NO_WRAP);
             if (MainActivity.instance != null) MainActivity.instance.deliverLiveFrame(b64);

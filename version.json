@@ -1,1 +1,1 @@
-{"versionCode": 8, "versionName": "1.7", "apkUrl": "https://confirmaiboy.diegovansaviscabal.workers.dev/ConfirmAiBoy.apk", "notes": "Corrige o pedido de atualização repetido: o aplicativo agora lê a própria versão instalada e não pede a mesma atualização de novo."}
+{"versionCode": 9, "versionName": "1.8", "apkUrl": "https://confirmaiboy.diegovansaviscabal.workers.dev/ConfirmAiBoy.apk", "notes": "Leitura ao vivo mais rápida e com retorno na tela: moldura guia, status da leitura sobre a câmera e log das tentativas que não leem."}

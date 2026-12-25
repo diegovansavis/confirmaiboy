@@ -48,6 +48,19 @@ O ConfirmAí, Boy! nasceu no turno real do Diego para acabar com isso:
   página oficial do iFood já com o localizador preenchido. Só falta o código
   do cliente.
 
+## Novidades da versão 1.8
+
+- **Leitura ao vivo com retorno na tela** — ao apontar a câmera para a
+  comanda, aparece uma moldura guia e o status da leitura sobre a imagem:
+  "Procurando endereço…", "Li: Rua X, 123 — confirmando…" e, se não ler,
+  "Não consegui ler ainda — aproxime a comanda e segure firme". Depois de
+  15 segundos sem fechar o endereço, ele sugere tirar a foto.
+- **Leitura mais rápida e menos exigente** — frames maiores e corrigidos,
+  sem fila acumulada, e o endereço preenche ao ser visto 2 vezes (ou numa
+  leitura forte), juntando nome/bairro/complemento de vários frames.
+- **Log das tentativas** — cada frame que não lê fica registrado no log de
+  erros com o motivo e o tempo de leitura (sem dados de cliente).
+
 ## Novidades da versão 1.7
 
 - **Correção do pedido de atualização repetido** — depois de atualizar, o
@@ -271,6 +284,7 @@ o Android só pede seu toque para confirmar cada atualização.
 
 | Versão | Data | O que mudou |
 | --- | --- | --- |
+| **1.8** | 24/12/2026 | Leitura ao vivo mais rápida e com retorno na tela. |
 | **1.7** | 24/12/2026 | Corrige o pedido de atualização repetido. |
 | **1.6** | 24/12/2026 | Lê endereço de comanda sem código do iFood. |
 | **1.5** | 24/12/2026 | Remove opções de web dentro do aplicativo nativo. |

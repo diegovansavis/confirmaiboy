@@ -109,6 +109,12 @@ public class MainActivity extends Activity {
             });
         }
 
+        /** Status da leitura ao vivo para mostrar sobre a câmera. */
+        @JavascriptInterface
+        public void liveStatus(String msg) {
+            if (CameraActivity.instance != null) CameraActivity.instance.setLiveStatus(msg);
+        }
+
         @JavascriptInterface
         public String appVersion() {
             return Config.installedVersionName(MainActivity.this);

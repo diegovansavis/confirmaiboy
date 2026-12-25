@@ -3,6 +3,24 @@
 Toda alteração no aplicativo ganha uma versão nova (1.1, 1.2, 1.3...) e é
 descrita aqui e no GitHub, a pedido do Diego em 24/12/2026.
 
+## 1.8 — 24/12/2026
+- Leitura ao vivo mais rápida e com retorno na tela: ao apontar a câmera
+  para a comanda, agora aparece moldura guia e status sobre a imagem
+  ("Procurando endereço…", "Li: Rua X, 123 — confirmando…", "Não consegui
+  ler ainda — aproxime a comanda e segure firme"). Se em 15 segundos não
+  fechar o endereço, sugere tirar a foto, sem travar.
+- Correção da conversão dos frames da câmera: os planos de imagem eram
+  montados sem respeitar o espaçamento interno (stride) do aparelho, o que
+  podia corromper o frame e impedir a leitura. Frames maiores (1600px),
+  foco contínuo e descarte de frame novo enquanto o OCR processa o
+  anterior (sem fila acumulada).
+- Aceite mais esperto: não exige mais duas leituras idênticas perfeitas —
+  o mesmo rua+número visto 2 vezes, ou 1 leitura forte, já preenche;
+  nome/bairro/complemento são mesclados do melhor de cada frame.
+- Log visível das tentativas: cada frame que não lê entra no log de erros
+  com o motivo simples e o tempo do OCR (sem dados de cliente), para
+  diagnosticar onde trava.
+
 ## 1.7 — 24/12/2026
 - Corrige o pedido de atualização repetido: depois de atualizar para a 1.6,
   o app pedia a mesma atualização de novo, em loop. A causa era uma
