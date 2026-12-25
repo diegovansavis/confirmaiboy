@@ -193,10 +193,10 @@ O APK do ConfirmAí, Boy! foi analisado no **VirusTotal** (o mesmo site usado
 para conferir arquivos de computador), onde dezenas de antivírus examinam o
 arquivo:
 
-- **Resultado da versão 1.4: 0/67** — nenhum dos 67 fornecedores de
+- **Resultado da versão 1.5: 0/67** — nenhum dos 67 fornecedores de
   segurança sinalizou o arquivo como malicioso.
-- **Relatório público:** https://www.virustotal.com/gui/file/1d75ad4e1e809a92cb128a6bcd930f2691fb96d682ffd76133f8b0b09e7e285d
-- **SHA-256 do APK 1.4:** `1d75ad4e1e809a92cb128a6bcd930f2691fb96d682ffd76133f8b0b09e7e285d`
+- **Relatório público:** https://www.virustotal.com/gui/file/b83d35fad12c69a718810487e74651b328ad048d66502479520a5fdb6f8826a1
+- **SHA-256 do APK 1.5:** `b83d35fad12c69a718810487e74651b328ad048d66502479520a5fdb6f8826a1`
 
 Qualquer pessoa pode abrir o relatório e conferir. A cada versão nova, o APK
 é enviado de novo ao VirusTotal e este link é atualizado.
