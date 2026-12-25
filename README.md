@@ -58,7 +58,7 @@ O ConfirmAí, Boy! nasceu no turno real do Diego para acabar com isso:
   app — até você confirmar os 4 dígitos.
 
 - **Chegou tocando em looping, igual ao AgendaFio**: ao chegar no
-  cliente, a notificação toca o mesmo som (`mensagempush`) sem parar,
+  cliente, a notificação toca sem parar (voz "Confirma aí, boy!"),
   com vibração e tela de chegada por cima da tela bloqueada, até você
   confirmar os 4 dígitos — confirmou e baixou da fila, para na hora.
   Na simulação funciona do mesmo jeito, com as telas falsas.
