@@ -51,7 +51,7 @@ O ConfirmAí, Boy! nasceu no turno real do Diego para acabar com isso:
   baixa a entrega da fila sozinho, fecha o confirmador e já acompanha a
   próxima entrega.
 
-## Versão atual: 2.18
+## Versão atual: 1.0
 
 - **Arrastar para trocar de aba**: arraste para a esquerda ou para a
   direita para alternar entre **Escanear, Fila, Turno e Mais**, sem
