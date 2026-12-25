@@ -7,6 +7,9 @@ import android.content.pm.PackageManager;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
+import android.os.VibrationEffect;
+import android.os.Vibrator;
+import android.content.Context;
 import android.provider.MediaStore;
 import android.view.ViewGroup;
 import android.webkit.CookieManager;
@@ -38,6 +41,7 @@ import java.util.Locale;
  * atualização do APK ao abrir.
  */
 public class MainActivity extends Activity {
+    public static MainActivity instance;
     private WebView webView;
     private ValueCallback<Uri[]> fileCallback;
     private Uri cameraPhotoUri;
@@ -88,6 +92,23 @@ public class MainActivity extends Activity {
             });
         }
 
+        /** Leitura ao vivo reconheceu o endereço: vibra e fecha a câmera. */
+        @JavascriptInterface
+        public void liveScanDone() {
+            runOnUiThread(() -> {
+                try {
+                    Vibrator v = (Vibrator) getSystemService(Context.VIBRATOR_SERVICE);
+                    if (v != null) {
+                        if (Build.VERSION.SDK_INT >= 26)
+                            v.vibrate(VibrationEffect.createOneShot(180, VibrationEffect.DEFAULT_AMPLITUDE));
+                        else v.vibrate(180);
+                    }
+                } catch (Exception ignored) {
+                }
+                if (CameraActivity.instance != null) CameraActivity.instance.finishLive();
+            });
+        }
+
         @JavascriptInterface
         public String appVersion() {
             return Config.VERSION_NAME;
@@ -97,6 +118,7 @@ public class MainActivity extends Activity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        instance = this;
         requestNeededPermissions();
 
         webView = new WebView(this);
@@ -261,6 +283,16 @@ public class MainActivity extends Activity {
                         "Não consegui entregar a foto para leitura. Use a foto da galeria."));
             }
         }).start();
+    }
+
+    /** Frame reduzido da câmera para leitura ao vivo na página (OCR local). */
+    public void deliverLiveFrame(String base64Jpeg) {
+        runOnUiThread(() -> {
+            if (webView != null)
+                webView.evaluateJavascript(
+                        "window.onLiveFrame&&window.onLiveFrame('data:image/jpeg;base64,"
+                                + base64Jpeg + "')", null);
+        });
     }
 
     @Override

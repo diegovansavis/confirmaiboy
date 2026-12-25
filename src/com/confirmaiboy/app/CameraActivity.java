@@ -9,6 +9,8 @@ import android.graphics.Color;
 import android.graphics.ImageFormat;
 import android.graphics.Matrix;
 import android.graphics.RectF;
+import android.graphics.YuvImage;
+import android.util.Base64;
 import android.graphics.SurfaceTexture;
 import android.hardware.camera2.CameraAccessException;
 import android.hardware.camera2.CameraCaptureSession;
@@ -39,6 +41,7 @@ import android.widget.LinearLayout;
 import android.widget.TextView;
 import android.widget.Toast;
 
+import java.io.ByteArrayOutputStream;
 import java.io.File;
 import java.io.FileOutputStream;
 import java.nio.ByteBuffer;
@@ -93,10 +96,16 @@ public class CameraActivity extends Activity implements TextureView.SurfaceTextu
     private boolean torchOn = false;
     private boolean capturing = false;
     private boolean finished = false;
+    // Leitura ao vivo: frames reduzidos do preview vão para a página (OCR
+    // local) a cada ~1,2s; ao reconhecer endereço estável, ela manda fechar.
+    public static CameraActivity instance;
+    private ImageReader liveReader;
+    private long lastLiveMs = 0;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        instance = this;
         buildUi();
         thread = new HandlerThread("camera");
         thread.start();
@@ -123,7 +132,7 @@ public class CameraActivity extends Activity implements TextureView.SurfaceTextu
         root.addView(preview);
 
         hint = new TextView(this);
-        hint.setText("Enquadre a comanda inteira e tire a foto");
+        hint.setText("Aponte para a comanda — leio sozinho 📷 (ou toque em Tirar foto)");
         hint.setTextColor(Color.WHITE);
         hint.setTextSize(16);
         hint.setGravity(Gravity.CENTER);
@@ -332,6 +341,20 @@ public class CameraActivity extends Activity implements TextureView.SurfaceTextu
                 }
             }, handler);
 
+            Size liveSize = chooseSize(map.getOutputSizes(ImageFormat.YUV_420_888), 1280, 960);
+            liveReader = ImageReader.newInstance(liveSize.getWidth(), liveSize.getHeight(),
+                    ImageFormat.YUV_420_888, 2);
+            liveReader.setOnImageAvailableListener(r -> {
+                Image image = null;
+                try {
+                    image = r.acquireLatestImage();
+                    if (image != null) maybeSendLiveFrame(image);
+                } catch (Exception ignored) {
+                } finally {
+                    if (image != null) image.close();
+                }
+            }, handler);
+
             flashBtn.setVisibility(p.flash ? View.VISIBLE : View.GONE);
             configureTransform(preview.getWidth(), preview.getHeight());
 
@@ -385,7 +408,7 @@ public class CameraActivity extends Activity implements TextureView.SurfaceTextu
             SurfaceTexture st = preview.getSurfaceTexture();
             st.setDefaultBufferSize(previewSize.getWidth(), previewSize.getHeight());
             Surface previewSurface = new Surface(st);
-            List<Surface> surfaces = Arrays.asList(previewSurface, reader.getSurface());
+            List<Surface> surfaces = Arrays.asList(previewSurface, reader.getSurface(), liveReader.getSurface());
 
             CameraCaptureSession.StateCallback cb = new CameraCaptureSession.StateCallback() {
                 @Override
@@ -431,6 +454,7 @@ public class CameraActivity extends Activity implements TextureView.SurfaceTextu
         try {
             previewBuilder = camera.createCaptureRequest(CameraDevice.TEMPLATE_PREVIEW);
             previewBuilder.addTarget(previewSurface);
+            previewBuilder.addTarget(liveReader.getSurface());
             applyCommon(previewBuilder);
             session.setRepeatingRequest(previewBuilder.build(), null, handler);
         } catch (Exception e) {
@@ -542,6 +566,67 @@ public class CameraActivity extends Activity implements TextureView.SurfaceTextu
         });
     }
 
+
+    /** Fecha a câmera porque a leitura ao vivo já reconheceu o endereço. */
+    public void finishLive() {
+        runOnUiThread(() -> {
+            if (finished) return;
+            finished = true;
+            Intent data = new Intent();
+            data.putExtra(EXTRA_CANCELLED, true);
+            setResult(RESULT_CANCELED, data);
+            finish();
+        });
+    }
+
+    private void maybeSendLiveFrame(Image image) {
+        long now = System.currentTimeMillis();
+        if (finished || capturing || now - lastLiveMs < 1200) return;
+        lastLiveMs = now;
+        try {
+            int w = image.getWidth(), h = image.getHeight();
+            Image.Plane[] planes = image.getPlanes();
+            ByteBuffer yBuf = planes[0].getBuffer();
+            ByteBuffer uBuf = planes[1].getBuffer();
+            ByteBuffer vBuf = planes[2].getBuffer();
+            int ySize = yBuf.remaining(), uSize = uBuf.remaining(), vSize = vBuf.remaining();
+            byte[] nv21 = new byte[ySize + uSize + vSize];
+            yBuf.get(nv21, 0, ySize);
+            vBuf.get(nv21, ySize, vSize);
+            uBuf.get(nv21, ySize + vSize, uSize);
+            YuvImage yuv = new YuvImage(nv21, ImageFormat.NV21, w, h, null);
+            ByteArrayOutputStream jpeg = new ByteArrayOutputStream();
+            yuv.compressToJpeg(new android.graphics.Rect(0, 0, w, h), 70, jpeg);
+            Bitmap bmp = BitmapFactory.decodeByteArray(jpeg.toByteArray(), 0, jpeg.size());
+            if (bmp == null) return;
+            int rotation = getWindowManager().getDefaultDisplay().getRotation();
+            int[] degrees = {0, 90, 180, 270};
+            int turn = (sensorOrientation - degrees[rotation] + 360) % 360;
+            if (turn != 0) {
+                Matrix m = new Matrix();
+                m.postRotate(turn);
+                Bitmap rotated = Bitmap.createBitmap(bmp, 0, 0, bmp.getWidth(), bmp.getHeight(), m, true);
+                if (rotated != bmp) bmp.recycle();
+                bmp = rotated;
+            }
+            int maxDim = 1100;
+            if (Math.max(bmp.getWidth(), bmp.getHeight()) > maxDim) {
+                float scale = (float) maxDim / Math.max(bmp.getWidth(), bmp.getHeight());
+                Bitmap scaled = Bitmap.createScaledBitmap(bmp,
+                        Math.round(bmp.getWidth() * scale),
+                        Math.round(bmp.getHeight() * scale), true);
+                if (scaled != bmp) bmp.recycle();
+                bmp = scaled;
+            }
+            ByteArrayOutputStream out = new ByteArrayOutputStream();
+            bmp.compress(Bitmap.CompressFormat.JPEG, 72, out);
+            bmp.recycle();
+            String b64 = Base64.encodeToString(out.toByteArray(), Base64.NO_WRAP);
+            if (MainActivity.instance != null) MainActivity.instance.deliverLiveFrame(b64);
+        } catch (Exception ignored) {
+        }
+    }
+
     private void configureTransform(int viewWidth, int viewHeight) {
         if (preview == null || previewSize == null || viewWidth == 0 || viewHeight == 0) return;
         int rotation = getWindowManager().getDefaultDisplay().getRotation();
@@ -574,6 +659,7 @@ public class CameraActivity extends Activity implements TextureView.SurfaceTextu
         }
         try {
             if (reader != null) { reader.close(); reader = null; }
+            if (liveReader != null) { liveReader.close(); liveReader = null; }
         } catch (Exception ignored) {
         }
         previewBuilder = null;
@@ -617,6 +703,7 @@ public class CameraActivity extends Activity implements TextureView.SurfaceTextu
 
     @Override
     protected void onDestroy() {
+        if (instance == this) instance = null;
         closeCamera();
         if (thread != null) thread.quitSafely();
         super.onDestroy();

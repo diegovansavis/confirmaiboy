@@ -54,6 +54,8 @@ O ConfirmAí, Boy! nasceu no turno real do Diego para acabar com isso:
   WhatsApp e de outros sistemas, sem localizador, têm nome, endereço com
   número, bairro, cidade e complemento lidos da foto e já entram na fila e
   na rota do Google Maps, sem digitar endereço na mão.
+- **Leitura ao vivo:** aponte a câmera para a comanda e o app preenche tudo
+  sozinho, sem tirar foto (o botão de foto continua lá).
 
 ## Novidades da versão 1.5
 

@@ -10,6 +10,11 @@ descrita aqui e no GitHub, a pedido do Diego em 24/12/2026.
   várias linhas e CEP no fim. Telefone do cliente não é confundido com
   localizador. Sem código, a entrega salva na fila, calcula o km e entra
   na rota do Google Maps normalmente, confirmando no próprio app.
+- Leitura ao vivo: só apontar a câmera para a comanda que o app lê sozinho
+  (frames reduzidos do preview, OCR no aparelho a cada ~1,2s) e, ao
+  reconhecer o endereço completo de forma estável, vibra, fecha a câmera e
+  preenche os campos — sem precisar tirar foto. O botão de tirar foto
+  continua como alternativa.
 
 ## 1.5 — 24/12/2026
 - Removidas as opções de web dentro do aplicativo nativo, a pedido do
