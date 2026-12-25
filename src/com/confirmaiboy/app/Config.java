@@ -21,5 +21,5 @@ public final class Config {
 
     /** Versão instalada desta build (manter igual ao AndroidManifest). */
     public static final int VERSION_CODE = 6;
-    public static final String VERSION_NAME = "1.5";
+    public static final String VERSION_NAME = "1.6";
 }

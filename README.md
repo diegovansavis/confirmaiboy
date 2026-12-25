@@ -48,6 +48,13 @@ O ConfirmAí, Boy! nasceu no turno real do Diego para acabar com isso:
   página oficial do iFood já com o localizador preenchido. Só falta o código
   do cliente.
 
+## Novidades da versão 1.6
+
+- **Comanda sem código do iFood também preenche sozinha:** pedidos do
+  WhatsApp e de outros sistemas, sem localizador, têm nome, endereço com
+  número, bairro, cidade e complemento lidos da foto e já entram na fila e
+  na rota do Google Maps, sem digitar endereço na mão.
+
 ## Novidades da versão 1.5
 
 - **Sem opções de web dentro do aplicativo** — agora que é aplicativo
@@ -256,6 +263,7 @@ o Android só pede seu toque para confirmar cada atualização.
 
 | Versão | Data | O que mudou |
 | --- | --- | --- |
+| **1.6** | 24/12/2026 | Lê endereço de comanda sem código do iFood. |
 | **1.5** | 24/12/2026 | Remove opções de web dentro do aplicativo nativo. |
 | **1.4** | 24/12/2026 | Câmera nativa com lente ultrawide automática ao escanear. |
 | **1.3** | 24/12/2026 | Bateria sem restrições em um toque, na primeira abertura. |

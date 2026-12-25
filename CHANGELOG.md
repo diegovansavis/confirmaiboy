@@ -3,6 +3,14 @@
 Toda alteração no aplicativo ganha uma versão nova (1.1, 1.2, 1.3...) e é
 descrita aqui e no GitHub, a pedido do Diego em 24/12/2026.
 
+## 1.6 — 24/12/2026
+- Leitura de comanda sem código do iFood: comandas de WhatsApp e outros
+  sistemas, sem localizador, agora preenchem nome, endereço com número,
+  bairro, cidade e complemento sozinhos — mesmo com o endereço quebrado em
+  várias linhas e CEP no fim. Telefone do cliente não é confundido com
+  localizador. Sem código, a entrega salva na fila, calcula o km e entra
+  na rota do Google Maps normalmente, confirmando no próprio app.
+
 ## 1.5 — 24/12/2026
 - Removidas as opções de web dentro do aplicativo nativo, a pedido do
   Diego: agora que é aplicativo, não precisa delas. Saíram da tela do app:
