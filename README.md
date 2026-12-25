@@ -51,7 +51,7 @@ O ConfirmAí, Boy! nasceu no turno real do Diego para acabar com isso:
   baixa a entrega da fila sozinho, fecha o confirmador e já acompanha a
   próxima entrega.
 
-## Versão atual: 1.4
+## Versão atual: 1.5
 
 - **Tutorial guiado na primeira entrada**: ao entrar pela primeira vez,
   o app mostra o caminho inteiro passo a passo — automação, escanear,
