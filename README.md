@@ -51,7 +51,22 @@ O ConfirmAí, Boy! nasceu no turno real do Diego para acabar com isso:
   baixa a entrega da fila sozinho, fecha o confirmador e já acompanha a
   próxima entrega.
 
-## Versão atual: 2.10
+## Versão atual: 2.13
+
+- **Som de chamada próprio**: na chegada, uma voz fala "Confirma aí,
+  boy! Confirma aí, boy!" em looping — estilo chamada, som próprio do
+  app — até você confirmar os 4 dígitos.
+
+- **Chegou tocando em looping, igual ao AgendaFio**: ao chegar no
+  cliente, a notificação toca o mesmo som (`mensagempush`) sem parar,
+  com vibração e tela de chegada por cima da tela bloqueada, até você
+  confirmar os 4 dígitos — confirmou e baixou da fila, para na hora.
+  Na simulação funciona do mesmo jeito, com as telas falsas.
+
+- **Simulação corrigida**: o aviso de confirmação concluída (da
+  simulação e da entrega real) não falha mais nem repete erro no log;
+  a entrega de teste baixa sozinha ao fim da simulação, e a automação
+  ignora as telas da simulação para nunca mexer na fila real.
 
 - **Simulação da confirmação**: na aba Mais, o botão "Testar confirmação
   (simulação)" gera uma entrega de teste, dispara a notificação de
