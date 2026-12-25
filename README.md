@@ -51,16 +51,24 @@ O ConfirmAí, Boy! nasceu no turno real do Diego para acabar com isso:
   baixa a entrega da fila sozinho, fecha o confirmador e já acompanha a
   próxima entrega.
 
-## Versão atual: 2.13
+## Versão atual: 2.15
+
+- **Voz mais natural e animada**: a chamada "Confirma aí, boy!" ganhou
+  voz nova, menos robótica, em entonação de chamada — som próprio do
+  app, sem copiar áudio do iFood.
+
+- **Looping corta ao tocar em confirmar**: tocar em "Confirmar agora"
+  na notificação ou na tela de chegada corta o áudio na hora — ele não
+  continua tocando enquanto você digita os 4 dígitos.
 
 - **Som de chamada próprio**: na chegada, uma voz fala "Confirma aí,
   boy! Confirma aí, boy!" em looping — estilo chamada, som próprio do
-  app — até você confirmar os 4 dígitos.
+  app — até você tocar em confirmar.
 
 - **Chegou tocando em looping, igual ao AgendaFio**: ao chegar no
   cliente, a notificação toca sem parar (voz "Confirma aí, boy!"),
   com vibração e tela de chegada por cima da tela bloqueada, até você
-  confirmar os 4 dígitos — confirmou e baixou da fila, para na hora.
+  tocar em "Confirmar agora" — aí o som corta na hora.
   Na simulação funciona do mesmo jeito, com as telas falsas.
 
 - **Simulação corrigida**: o aviso de confirmação concluída (da
