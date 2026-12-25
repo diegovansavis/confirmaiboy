@@ -44,12 +44,22 @@ O ConfirmAí, Boy! nasceu no turno real do Diego para acabar com isso:
   mostra a faixa do adicional, sem você fazer conta de cabeça.
 - **Rota pronta:** junta todas as entregas da saída e abre a melhor rota no
   Google Maps, na ordem certa das paradas.
-- **Chegou, confirmou:** ao chegar perto do cliente, o celular vibra e abre a
-  página oficial do iFood já com o localizador preenchido. Só falta o código
-  do cliente.
+- **Chegou, confirmou:** ao chegar perto do cliente, o celular vibra, toca e
+  avisa "Chegou! Toque para confirmar". Tocar na notificação abre a página
+  oficial do iFood já com o localizador preenchido — você só digita o código
+  de 4 dígitos do cliente e confirma. Depois o app percebe a conclusão,
+  baixa a entrega da fila sozinho, fecha o confirmador e já acompanha a
+  próxima entrega.
 
-## Versão atual: 2.7
+## Versão atual: 2.9
 
+- **Fluxo todo automático até baixar da fila**: ao chegar, notificação
+  com vibração e toque; tocar abre o iFood e preenche o localizador. O
+  boy só digita o código de 4 dígitos e confirma — o app percebe a
+  confirmação concluída (sem nunca ler o código do cliente), baixa a
+  entrega da fila sozinho, fecha o confirmador, volta ao ConfirmAí e já
+  acompanha a próxima entrega com localizador. Comanda sem localizador
+  passa direto, confirmando no próprio app.
 - **Ativação da automação bem mais fácil**: um passo por vez, botão
   gigante e progresso claro ("Passo 1 de 2" / "Só falta ligar a
   chave"). O app detecta se as "configurações restritas" já foram
