@@ -3,6 +3,16 @@
 Toda alteração no aplicativo ganha uma versão nova (1.1, 1.2, 1.3...) e é
 descrita aqui e no GitHub, a pedido do Diego em 24/12/2026.
 
+## 1.13 — 25/12/2026
+- Sugestões de rua na frente: a lista agora flutua sobre a tela, colada
+  embaixo do campo da rua, sem empurrar número e bairro para baixo. É só
+  tocar na rua para completar automático e pular para o número.
+- Busca instantânea: base local com mais de 6 mil ruas de Maringá e
+  Sarandi (OpenStreetMap) guardada no aparelho. A sugestão aparece a cada
+  letra, a partir de 2 letras, sem esperar a internet e ignorando acentos
+  e o "rua/avenida" do começo. A busca online virou só complemento quando
+  a base local não acha nada.
+
 ## 1.12 — 24/12/2026
 - Tela mais limpa, a pedido do Diego: removidos os campos "Complemento
   (apto, bloco, referência)" e "Observação do cliente" da tela de
