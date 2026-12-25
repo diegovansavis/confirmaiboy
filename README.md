@@ -51,7 +51,12 @@ O ConfirmAí, Boy! nasceu no turno real do Diego para acabar com isso:
   baixa a entrega da fila sozinho, fecha o confirmador e já acompanha a
   próxima entrega.
 
-## Versão atual: 1.7
+## Versão atual: 1.8
+
+- **CEP corrige o endereço**: tendo CEP válido na comanda (ou digitado),
+  rua, bairro e cidade vêm certinhos da busca de CEP, mesmo se a leitura
+  da rua sair suja — sem apagar o número da casa nem o localizador, e o
+  km recalcula sozinho.
 
 - **CEP da comanda na tela**: a tela de conferir mostra o **CEP** que o
   app pegou da comanda, para conferir se é o mesmo. O campo é editável:
