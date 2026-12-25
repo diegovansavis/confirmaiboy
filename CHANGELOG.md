@@ -28,6 +28,11 @@ quando ele pedir.
   atualiza sozinha uma vez por dia.
 - **Tela limpa e sessão firme**: sem campos de complemento/observação,
   e atualizar o aplicativo não desloga mais.
+- **Km automático, sem botões e sem nome**: ao digitar endereço e
+  número (ou selecionar a sugestão de rua), a distância é calculada
+  sozinha e aparece no quadrado do km, com o adicional quando houver —
+  sem botão de calcular. O campo "Nome do cliente" saiu da tela; só
+  endereço e mapa.
 - **Ícone centralizado**: o texto "confirma aí boy" fica inteiro dentro
   do círculo amarelo, sem cortar o "C" e o "A" nas bordas — no ícone do
   Android e nos ícones da versão web.

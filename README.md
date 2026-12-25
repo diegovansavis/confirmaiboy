@@ -60,6 +60,9 @@ Diego — nada de criar uma versão nova a cada ajuste. O que tem nela:
   conseguir ler, avisa na tela e registra o motivo no log.
 - **Comanda sem código do iFood**: WhatsApp, escrita à mão ou outro
   sistema — lê o endereço, salva na fila, calcula km e entra na rota.
+- **Km automático**: digitou endereço e número, a distância aparece
+  sozinha no quadrado do km — sem botão de calcular e sem campo de
+  nome do cliente; só endereço e mapa.
 - **Busca de CEP**: o CEP da comanda completa rua, bairro e cidade;
   você só confere o número da casa.
 - **Sugestões de rua instantâneas**: começou a digitar, aparecem ruas
