@@ -48,14 +48,18 @@ O ConfirmAí, Boy! nasceu no turno real do Diego para acabar com isso:
   página oficial do iFood já com o localizador preenchido. Só falta o código
   do cliente.
 
-## Versão atual: 2.4
+## Versão atual: 2.5
 
-- **Automação pedida logo na abertura**: na primeira vez que o motoboy
-  abre o app, já aparece o cartão de boas-vindas pedindo para ligar a
-  automação, com botão direto para liberar e opção “depois” (lembra no
-  dia seguinte, sem travar o uso). Se mesmo assim estiver desligada, a
-  fila avisa de novo com botão de um toque para ligar. Com ela ligada, o app tenta de novo sozinho até tocar em
-  “Cheguei no local” e preencher o localizador.
+- **Automação pedida logo na abertura, pelo caminho certo**: na primeira
+  vez que o motoboy abre o app, já aparece o cartão de boas-vindas
+  pedindo para ligar a automação, com opção “depois” (lembra no dia
+  seguinte, sem travar o uso). O botão tenta abrir direto a tela do
+  ConfirmAí na acessibilidade; se o Android recusar esse atalho (comum
+  no POCO/Xiaomi), o app mostra o caminho exato — aba “Geral”, rolar até
+  o fim, “Apps baixados”, ConfirmAí — e avisa para não ativar o “Menu de
+  acessibilidade”, que é do Android. Se mesmo assim estiver desligada, a
+  fila avisa de novo. Com ela ligada, o app tenta de novo sozinho até
+  tocar em “Cheguei no local” e preencher o localizador.
 - **Sem botão de calcular km na fila**: o km calcula tudo
   automaticamente ao escanear, ao abrir a fila e ao corrigir o endereço;
   se o mapa falhar, o app tenta de novo sozinho.
@@ -96,11 +100,18 @@ O ConfirmAí, Boy! nasceu no turno real do Diego para acabar com isso:
 
 Para o app preencher o localizador sozinho na página do iFood:
 
-1. Abra **Configurações → Acessibilidade** no celular.
-2. Toque em **ConfirmAí, Boy! — preencher localizador** e **ative**.
-   (Dentro do app também tem a tela de automação com um botão que abre esse
-   caminho para você.)
-3. Na primeira abertura, aceite liberar a **bateria sem restrições** quando o
+1. No app, toque em **Ligar a automação agora**. Ele tenta abrir direto
+   a tela do ConfirmAí na acessibilidade.
+2. Se abrir a lista geral (comum no POCO/Xiaomi): fique na aba
+   **Geral**, role até o fim, toque em **Apps baixados** (pode chamar
+   **Apps instalados** ou **Serviços instalados**), depois em
+   **ConfirmAí, Boy! — preencher localizador** e **ligue a chave**.
+   ⚠️ **Não ative o “Menu de acessibilidade”** — ele é do Android, não é
+   o ConfirmAí.
+3. Se a chave estiver bloqueada/cinza: **Configurações → Apps →
+   Gerenciar apps → ConfirmAí, Boy! → ⋮ → Permitir configurações
+   restritas**; depois volte e ligue a chave.
+4. Na primeira abertura, aceite liberar a **bateria sem restrições** quando o
    app oferecer — assim o Android não fecha o acompanhamento no meio da rota.
 
 Pronto. Isso é uma vez só; depois é só trabalhar.
@@ -239,7 +250,7 @@ o Android só pede seu toque para confirmar cada atualização.
   abertura. Os dados de cada motoboy ficam no Supabase, isolados por conta.
 - **Update automático:** ao abrir, o app consulta o `version.json` na
   Cloudflare; se houver versão nova, baixa o APK e abre o instalador do
-  Android. A versão atual é a **2.4**.
+  Android. A versão atual é a **2.5**.
 - **Repositório público:** o código nativo fica aberto para consulta; o
   update do aplicativo continua vindo da Cloudflare.
 
