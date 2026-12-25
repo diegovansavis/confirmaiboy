@@ -3,6 +3,17 @@
 Toda alteração no aplicativo ganha uma versão nova (1.1, 1.2, 1.3...) e é
 descrita aqui e no GitHub, a pedido do Diego em 24/12/2026.
 
+## 1.14 — 25/12/2026
+- Base de ruas atualizada sozinha, uma vez por dia, a pedido do Diego:
+  se surgir rua nova em Maringá ou Sarandi, ela entra nas sugestões sem
+  precisar atualizar o aplicativo. Uma rotina diária confere o mapa
+  (OpenStreetMap, a mesma fonte das sugestões — o Google Maps não
+  permite baixar a base de ruas dele) e só publica base nova se houver
+  rua nova ou alterada; o aplicativo, ao abrir, verifica uma vez por
+  dia e baixa a base nova em segundo plano, sem travar a digitação.
+- A busca online continua como complemento para rua que ainda não
+  estiver na base.
+
 ## 1.13 — 25/12/2026
 - Sugestões de rua na frente: a lista agora flutua sobre a tela, colada
   embaixo do campo da rua, sem empurrar número e bairro para baixo. É só

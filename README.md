@@ -48,6 +48,15 @@ O ConfirmAí, Boy! nasceu no turno real do Diego para acabar com isso:
   página oficial do iFood já com o localizador preenchido. Só falta o código
   do cliente.
 
+## Novidades da versão 1.14
+
+- **Base de ruas sempre atualizada**: uma vez por dia, o sistema confere
+  o mapa de Maringá e Sarandi (OpenStreetMap, a mesma fonte das
+  sugestões de rua — o Google Maps não deixa baixar a base dele) e, se
+  tiver rua nova, a base é atualizada sozinha. O aplicativo baixa a
+  base nova em segundo plano ao abrir, sem travar nada. Rua que ainda
+  não estiver na base continua sendo achada pela busca online.
+
 ## Novidades da versão 1.13
 
 - **Sugestões de rua na frente e instantâneas**: ao digitar o nome da rua,
@@ -329,6 +338,7 @@ o Android só pede seu toque para confirmar cada atualização.
 
 | Versão | Data | O que mudou |
 | --- | --- | --- |
+| **1.14** | 25/12/2026 | Base de ruas atualiza sozinha uma vez por dia. |
 | **1.13** | 25/12/2026 | Sugestões de rua na frente e busca instantânea. |
 | **1.12** | 24/12/2026 | Tela mais limpa, sem complemento e observação. |
 | **1.11** | 24/12/2026 | Sugestão de rua ao digitar, número separado e sessão firme. |
