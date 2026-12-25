@@ -1,7 +1,40 @@
 # Histórico de versões — ConfirmAí, Boy!
 
-Toda alteração no aplicativo ganha uma versão nova (1.1, 1.2, 1.3...) e é
-descrita aqui e no GitHub, a pedido do Diego em 24/12/2026.
+As alterações são descritas aqui e no GitHub. Até a 1.14, cada ajuste
+ganhava uma versão nova; a partir da 2.0 (25/12/2026), a pedido do
+Diego, ajustes pequenos entram sem trocar o número da versão — só sobe
+quando ele pedir.
+
+## 2.0 — 25/12/2026
+- **Versão 2.0, tudo junto**, a pedido do Diego: em vez de criar uma
+  versão nova a cada ajuste, esta publicação reúne tudo que entrou desde
+  a 1.0. A partir daqui, ajustes pequenos entram sem trocar o número da
+  versão; só sobe quando o Diego pedir.
+- **Câmera ultrawide automática**: o aplicativo abre direto na lente
+  aberta (0.6x), que foca a comanda de perto — sem seletor de lente na
+  tela.
+- **Leitura ao vivo**: é só apontar a câmera para a comanda; quando ele
+  reconhece o endereço, vibra, fecha a câmera e preenche tudo sozinho,
+  sem tirar foto. Mostra na tela o que está lendo e registra no log o
+  motivo quando não consegue ler.
+- **Comanda sem código do iFood**: lê comandas de WhatsApp, escritas à
+  mão e de outros sistemas, sem exigir localizador — salva na fila,
+  calcula km e entra na rota do mesmo jeito.
+- **Busca de CEP**: usa o CEP da comanda para completar rua, bairro e
+  cidade; o motoboy só confere o número da casa.
+- **Sugestões de rua instantâneas**: começou a digitar o nome da rua,
+  aparecem sugestões de Maringá e Sarandi na frente, para só tocar e
+  completar; depois pula para o campo do número. A base local de ruas se
+  atualiza sozinha uma vez por dia.
+- **Tela limpa e sessão firme**: sem campos de complemento/observação,
+  e atualizar o aplicativo não desloga mais.
+- **Ícone centralizado**: o texto "confirma aí boy" fica inteiro dentro
+  do círculo amarelo, sem cortar o "C" e o "A" nas bordas — no ícone do
+  Android e nos ícones da versão web.
+- E o que já tinha: fila da saída com melhor rota no Google Maps, km e
+  adicional de distância, conta do turno, acompanhamento de chegada que
+  abre a confirmação do iFood com o localizador preenchido, conta
+  sincronizada por motoboy e atualização automática ao abrir.
 
 ## 1.14 — 25/12/2026
 - Base de ruas atualizada sozinha, uma vez por dia, a pedido do Diego:

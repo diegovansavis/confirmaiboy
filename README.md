@@ -48,6 +48,28 @@ O ConfirmAí, Boy! nasceu no turno real do Diego para acabar com isso:
   página oficial do iFood já com o localizador preenchido. Só falta o código
   do cliente.
 
+## Novidades da versão 2.0
+
+A **versão 2.0 junta tudo** que foi entrando desde a 1.0, a pedido do
+Diego — nada de criar uma versão nova a cada ajuste. O que tem nela:
+
+- **Câmera ultrawide automática**: abre direto na lente aberta (0.6x),
+  que foca a comanda de perto, sem seletor de lente na tela.
+- **Leitura ao vivo**: apontou a câmera para a comanda, ele lê o
+  endereço, vibra e preenche tudo sozinho — sem tirar foto. Se não
+  conseguir ler, avisa na tela e registra o motivo no log.
+- **Comanda sem código do iFood**: WhatsApp, escrita à mão ou outro
+  sistema — lê o endereço, salva na fila, calcula km e entra na rota.
+- **Busca de CEP**: o CEP da comanda completa rua, bairro e cidade;
+  você só confere o número da casa.
+- **Sugestões de rua instantâneas**: começou a digitar, aparecem ruas
+  de Maringá e Sarandi na frente para só tocar e completar, e já pula
+  para o número. A base de ruas se atualiza sozinha uma vez por dia.
+- **Tela limpa e sessão firme**: sem complemento/observação ocupando a
+  tela, e atualizar o aplicativo não desloga mais.
+- **Ícone centralizado**: "confirma aí boy" inteiro dentro do círculo
+  amarelo, sem letra cortada nas bordas.
+
 ## Novidades da versão 1.14
 
 - **Base de ruas sempre atualizada**: uma vez por dia, o sistema confere
@@ -338,6 +360,7 @@ o Android só pede seu toque para confirmar cada atualização.
 
 | Versão | Data | O que mudou |
 | --- | --- | --- |
+| **2.0** | 25/12/2026 | Tudo junto: leitura ao vivo, CEP, sugestões de rua e ícone centralizado. |
 | **1.14** | 25/12/2026 | Base de ruas atualiza sozinha uma vez por dia. |
 | **1.13** | 25/12/2026 | Sugestões de rua na frente e busca instantânea. |
 | **1.12** | 24/12/2026 | Tela mais limpa, sem complemento e observação. |
