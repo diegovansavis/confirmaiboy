@@ -51,7 +51,13 @@ O ConfirmAí, Boy! nasceu no turno real do Diego para acabar com isso:
   baixa a entrega da fila sozinho, fecha o confirmador e já acompanha a
   próxima entrega.
 
-## Versão atual: 1.6
+## Versão atual: 1.7
+
+- **CEP da comanda na tela**: a tela de conferir mostra o **CEP** que o
+  app pegou da comanda, para conferir se é o mesmo. O campo é editável:
+  corrigindo o CEP, rua, bairro e cidade são buscados de novo, sem
+  apagar o número da casa nem o localizador. CEP vazio não trava nada —
+  comanda manual ou do WhatsApp pode não ter CEP.
 
 - **Apagar entrega confirmada**: na aba **Turno**, cada entrega de
   **Confirmadas hoje** tem o botão **Apagar esta entrega** (com
