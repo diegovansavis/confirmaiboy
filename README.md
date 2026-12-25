@@ -48,20 +48,16 @@ O ConfirmAí, Boy! nasceu no turno real do Diego para acabar com isso:
   página oficial do iFood já com o localizador preenchido. Só falta o código
   do cliente.
 
-## Versão atual: 2.6
+## Versão atual: 2.7
 
-- **Automação em dois passos, na ordem certa**: na primeira abertura já
-  aparece o passo a passo — **1)** liberar as “configurações restritas”
-  (⋮ nas informações do app → “Permitir configurações restritas”; sem
-  isso a chave da automação fica cinza, trava do Android para app fora
-  da Play Store) e **2)** ligar a automação. O app avança sozinho ao
-  voltar de cada passo, com opção “depois” (lembra no dia seguinte, sem
-  travar o uso). No POCO/Xiaomi o caminho do passo 2 é aba “Geral”,
-  rolar até o fim, “Apps baixados”, ConfirmAí — sem ativar o “Menu de
-  acessibilidade”, que é do Android. Se mesmo assim estiver desligada, a
-  fila avisa de novo e leva ao mesmo passo a passo. Com ela ligada, o
-  app tenta de novo sozinho até tocar em “Cheguei no local” e preencher
-  o localizador.
+- **Ativação da automação bem mais fácil**: um passo por vez, botão
+  gigante e progresso claro ("Passo 1 de 2" / "Só falta ligar a
+  chave"). O app detecta se as "configurações restritas" já foram
+  liberadas e pula o passo 1; ao voltar de cada tela, avança sozinho.
+  O botão abre direto a tela certa, sem tela intermediária, e o aviso
+  da fila abre direto o próximo passo. Quem pular continua usando o
+  app colando o localizador na mão. É uma vez só: depois o app
+  preenche o localizador sozinho na porta do cliente.
 - **Sem botão de calcular km na fila**: o km calcula tudo
   automaticamente ao escanear, ao abrir a fila e ao corrigir o endereço;
   se o mapa falhar, o app tenta de novo sozinho.
@@ -100,23 +96,23 @@ O ConfirmAí, Boy! nasceu no turno real do Diego para acabar com isso:
 
 ### 2. Ativar a automação (uma vez só)
 
-Para o app preencher o localizador sozinho na página do iFood:
+Na primeira abertura o app mostra **um passo por vez**, com botão
+gigante. É só seguir:
 
-1. No app, toque em **Ligar a automação agora**. Ele tenta abrir direto
-   a tela do ConfirmAí na acessibilidade.
-2. Se abrir a lista geral (comum no POCO/Xiaomi): fique na aba
-   **Geral**, role até o fim, toque em **Apps baixados** (pode chamar
-   **Apps instalados** ou **Serviços instalados**), depois em
-   **ConfirmAí, Boy! — preencher localizador** e **ligue a chave**.
-   ⚠️ **Não ative o “Menu de acessibilidade”** — ele é do Android, não é
-   o ConfirmAí.
-3. Se a chave estiver bloqueada/cinza: **Configurações → Apps →
-   Gerenciar apps → ConfirmAí, Boy! → ⋮ → Permitir configurações
-   restritas**; depois volte e ligue a chave.
-4. Na primeira abertura, aceite liberar a **bateria sem restrições** quando o
-   app oferecer — assim o Android não fecha o acompanhamento no meio da rota.
+1. Se aparecer **"Passo 1 de 2"**: toque em **Abrir e liberar** e, na
+   tela que abrir, toque nos **⋮ → Permitir configurações restritas**.
+   Volte ao app — ele avança sozinho. (Se a trava já estiver liberada,
+   o app percebe e pula este passo.)
+2. Toque em **Ligar agora** e **ligue a chave do ConfirmAí**. Se cair
+   na lista geral (comum no POCO/Xiaomi), role até **Apps baixados →
+   ConfirmAí, Boy! — preencher localizador**. ⚠️ **Não ative o "Menu
+   de acessibilidade"** — ele é do Android, não é o ConfirmAí.
+3. Na primeira abertura, aceite liberar a **bateria sem restrições**
+   quando o app oferecer — assim o Android não fecha o acompanhamento
+   no meio da rota.
 
-Pronto. Isso é uma vez só; depois é só trabalhar.
+Pronto. Isso é uma vez só; depois é só trabalhar. Quem não quiser
+ativar continua usando o app normalmente, colando o localizador na mão.
 
 ### 3. Na saída: escanear as comandas
 
