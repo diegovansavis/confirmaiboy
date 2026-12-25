@@ -51,7 +51,11 @@ O ConfirmAí, Boy! nasceu no turno real do Diego para acabar com isso:
   baixa a entrega da fila sozinho, fecha o confirmador e já acompanha a
   próxima entrega.
 
-## Versão atual: 1.2
+## Versão atual: 1.3
+
+- **Novo visual executivo**: grafite profundo com amarelo-ouro só na
+  ação, cabeçalho escuro com fio dourado, cartões limpos e números
+  (km e turno) em destaque — cara de app sério, sem perder a agilidade.
 
 - **Arrastar para trocar de aba**: arraste para a esquerda ou para a
   direita para alternar entre **Escanear, Fila, Turno e Mais**, sem
