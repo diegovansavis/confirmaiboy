@@ -3,6 +3,15 @@
 Toda alteração no aplicativo ganha uma versão nova (1.1, 1.2, 1.3...) e é
 descrita aqui e no GitHub, a pedido do Diego em 24/12/2026.
 
+## 1.12 — 24/12/2026
+- Tela mais limpa, a pedido do Diego: removidos os campos "Complemento
+  (apto, bloco, referência)" e "Observação do cliente" da tela de
+  conferir/digitar. Ele só usa endereço e mapa; se precisar de
+  complemento ou observação, já está na comanda.
+- Nada se perde: complemento/observação lidos da comanda continuam
+  guardados junto da entrega (sem campo na tela) e entregas já salvas
+  seguem válidas na fila, na rota e no cálculo de km.
+
 ## 1.11 — 24/12/2026
 - Sugestão de rua ao digitar: para comanda escrita à mão que a leitura não
   reconhece, ao começar a digitar o nome da rua aparecem sugestões de ruas

@@ -48,6 +48,13 @@ O ConfirmAí, Boy! nasceu no turno real do Diego para acabar com isso:
   página oficial do iFood já com o localizador preenchido. Só falta o código
   do cliente.
 
+## Novidades da versão 1.12
+
+- **Tela mais limpa**: saíram os campos de complemento e observação do
+  cliente. Ficou só o que o motoboy usa: nome, rua (com sugestões),
+  número, bairro, cidade, km e os botões. Complemento/observação lidos
+  da comanda continuam guardados com a entrega, sem ocupar a tela.
+
 ## Novidades da versão 1.11
 
 - **Sugestão de rua ao digitar**: começou a escrever o nome da rua, aparecem
@@ -314,6 +321,7 @@ o Android só pede seu toque para confirmar cada atualização.
 
 | Versão | Data | O que mudou |
 | --- | --- | --- |
+| **1.12** | 24/12/2026 | Tela mais limpa, sem complemento e observação. |
 | **1.11** | 24/12/2026 | Sugestão de rua ao digitar, número separado e sessão firme. |
 | **1.10** | 24/12/2026 | Busca de CEP completa rua, bairro e cidade. |
 | **1.9** | 24/12/2026 | Reconhece rua em mais formatos de comanda e garante a lente ultrawide. |
