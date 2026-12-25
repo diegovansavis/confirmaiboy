@@ -38,8 +38,9 @@ e o cliente esperando.
 
 O ConfirmAí, Boy! nasceu no turno real do Diego para acabar com isso:
 
-- **Fotografou, leu:** o app lê a comanda e já preenche localizador, cliente,
-  endereço com número, bairro, complemento e observação do cliente.
+- **Fotografou, leu:** o app lê a comanda e já preenche localizador e
+  endereço com número e bairro. Nome do cliente, complemento e observação
+  podem ficar guardados internamente, mas não ocupam a tela.
 - **Km e adicional na hora:** calcula a distância da loja até o cliente e
   mostra a faixa do adicional, sem você fazer conta de cabeça.
 - **Rota pronta:** junta todas as entregas da saída e abre a melhor rota no
@@ -48,10 +49,17 @@ O ConfirmAí, Boy! nasceu no turno real do Diego para acabar com isso:
   página oficial do iFood já com o localizador preenchido. Só falta o código
   do cliente.
 
+## Novidades da versão 2.1
+
+- **Fila mais limpa**: o cartão de cada entrega mostra só parada,
+  localizador, endereço, km e botões. Saíram da tela o nome do cliente,
+  o tipo/complemento (ex.: “Casa”) e a observação, com seus ícones —
+  o resto já está na comanda e não precisa ocupar a tela do motoboy.
+
 ## Novidades da versão 2.0
 
 A **versão 2.0 junta tudo** que foi entrando desde a 1.0, a pedido do
-Diego — nada de criar uma versão nova a cada ajuste. O que tem nela:
+Diego. O que tem nela:
 
 - **Câmera ultrawide automática**: abre direto na lente aberta (0.6x),
   que foca a comanda de perto, sem seletor de lente na tela.
@@ -363,6 +371,7 @@ o Android só pede seu toque para confirmar cada atualização.
 
 | Versão | Data | O que mudou |
 | --- | --- | --- |
+| **2.1** | 25/12/2026 | Fila mais limpa: sem nome do cliente, tipo/complemento e observação na tela. |
 | **2.0** | 25/12/2026 | Tudo junto: leitura ao vivo, CEP, sugestões de rua e ícone centralizado. |
 | **1.14** | 25/12/2026 | Base de ruas atualiza sozinha uma vez por dia. |
 | **1.13** | 25/12/2026 | Sugestões de rua na frente e busca instantânea. |
