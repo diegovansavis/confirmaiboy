@@ -51,7 +51,13 @@ O ConfirmAí, Boy! nasceu no turno real do Diego para acabar com isso:
   baixa a entrega da fila sozinho, fecha o confirmador e já acompanha a
   próxima entrega.
 
-## Versão atual: 2.15
+## Versão atual: 2.16
+
+- **Arrastar para trocar de aba**: arraste para a esquerda ou para a
+  direita para alternar entre **Escanear, Fila, Turno e Mais**, sem
+  precisar tocar nos ícones da barra inferior — eles continuam
+  funcionando do mesmo jeito. O gesto não atrapalha a rolagem da tela,
+  os campos, a câmera nem as sugestões de rua.
 
 - **Voz mais natural e animada**: a chamada "Confirma aí, boy!" ganhou
   voz nova, menos robótica, em entonação de chamada — som próprio do
