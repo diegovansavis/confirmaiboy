@@ -33,6 +33,11 @@ quando ele pedir.
   sozinha e aparece no quadrado do km, com o adicional quando houver —
   sem botão de calcular. O campo "Nome do cliente" saiu da tela; só
   endereço e mapa.
+- **Campo acima do teclado**: ao tocar para digitar o endereço (ou
+  número, bairro, localizador), a tela sobe sozinha e o campo fica
+  visível acima do teclado, com espaço para as sugestões de rua; a
+  barra inferior de ícones some enquanto o teclado está aberto, em vez
+  de subir junto e cobrir o campo.
 - **Ícone centralizado**: o texto "confirma aí boy" fica inteiro dentro
   do círculo amarelo, sem cortar o "C" e o "A" nas bordas — no ícone do
   Android e nos ícones da versão web.
