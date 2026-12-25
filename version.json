@@ -1,1 +1,1 @@
-{"versionCode": 7, "versionName": "1.6", "apkUrl": "https://confirmaiboy.diegovansaviscabal.workers.dev/ConfirmAiBoy.apk", "notes": "Lê endereço de comanda sem código do iFood (WhatsApp e outros sistemas) e já joga na rota."}
+{"versionCode": 8, "versionName": "1.7", "apkUrl": "https://confirmaiboy.diegovansaviscabal.workers.dev/ConfirmAiBoy.apk", "notes": "Corrige o pedido de atualização repetido: o aplicativo agora lê a própria versão instalada e não pede a mesma atualização de novo."}

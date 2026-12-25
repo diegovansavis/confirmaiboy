@@ -122,7 +122,7 @@ public class SettingsActivity extends Activity {
         TextView version = new TextView(this);
         version.setTextColor(0xFFAAAAAA);
         version.setGravity(Gravity.CENTER);
-        version.setText("\nConfirmAí, Boy! versão " + Config.VERSION_NAME);
+        version.setText("\nConfirmAí, Boy! versão " + Config.installedVersionName(this));
         root.addView(version);
 
         ScrollView scroll = new ScrollView(this);

@@ -111,7 +111,7 @@ public class MainActivity extends Activity {
 
         @JavascriptInterface
         public String appVersion() {
-            return Config.VERSION_NAME;
+            return Config.installedVersionName(MainActivity.this);
         }
     }
 

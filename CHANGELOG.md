@@ -3,6 +3,13 @@
 Toda alteração no aplicativo ganha uma versão nova (1.1, 1.2, 1.3...) e é
 descrita aqui e no GitHub, a pedido do Diego em 24/12/2026.
 
+## 1.7 — 24/12/2026
+- Corrige o pedido de atualização repetido: depois de atualizar para a 1.6,
+  o app pedia a mesma atualização de novo, em loop. A causa era uma
+  constante de versão dessincronizada no código. Agora o aplicativo lê a
+  própria versão instalada de verdade (PackageManager) para decidir se há
+  atualização — nunca mais pede a mesma versão duas vezes.
+
 ## 1.6 — 24/12/2026
 - Leitura de comanda sem código do iFood: comandas de WhatsApp e outros
   sistemas, sem localizador, agora preenchem nome, endereço com número,

@@ -48,6 +48,12 @@ O ConfirmAí, Boy! nasceu no turno real do Diego para acabar com isso:
   página oficial do iFood já com o localizador preenchido. Só falta o código
   do cliente.
 
+## Novidades da versão 1.7
+
+- **Correção do pedido de atualização repetido** — depois de atualizar, o
+  app não pede a mesma atualização de novo. Ele agora lê a própria versão
+  instalada para saber se há versão nova de verdade.
+
 ## Novidades da versão 1.6
 
 - **Comanda sem código do iFood também preenche sozinha:** pedidos do
@@ -265,6 +271,7 @@ o Android só pede seu toque para confirmar cada atualização.
 
 | Versão | Data | O que mudou |
 | --- | --- | --- |
+| **1.7** | 24/12/2026 | Corrige o pedido de atualização repetido. |
 | **1.6** | 24/12/2026 | Lê endereço de comanda sem código do iFood. |
 | **1.5** | 24/12/2026 | Remove opções de web dentro do aplicativo nativo. |
 | **1.4** | 24/12/2026 | Câmera nativa com lente ultrawide automática ao escanear. |

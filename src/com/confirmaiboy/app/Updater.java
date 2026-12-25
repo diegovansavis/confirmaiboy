@@ -37,12 +37,12 @@ public final class Updater {
     public static void check(Activity activity) {
         new Thread(() -> {
             try {
-                JSONObject remote = fetchJson(Config.UPDATE_URL);
+                JSONObject remote = fetchJson(activity, Config.UPDATE_URL);
                 int remoteCode = remote.optInt("versionCode", 0);
                 String apkUrl = remote.optString("apkUrl", "");
                 String notes = remote.optString("notes", "");
                 String versionName = remote.optString("versionName", "");
-                if (remoteCode <= Config.VERSION_CODE || apkUrl.isEmpty()) return;
+                if (remoteCode <= Config.installedVersionCode(activity) || apkUrl.isEmpty()) return;
                 activity.runOnUiThread(() -> new AlertDialog.Builder(activity)
                         .setTitle("Atualização do ConfirmAí, Boy!")
                         .setMessage("Tem versão nova do aplicativo"
@@ -58,11 +58,11 @@ public final class Updater {
         }).start();
     }
 
-    private static JSONObject fetchJson(String url) throws Exception {
+    private static JSONObject fetchJson(Activity activity, String url) throws Exception {
         HttpURLConnection conn = (HttpURLConnection) new URL(url).openConnection();
         conn.setConnectTimeout(8000);
         conn.setReadTimeout(8000);
-        conn.setRequestProperty("User-Agent", "ConfirmAiBoy-Android/" + Config.VERSION_NAME);
+        conn.setRequestProperty("User-Agent", "ConfirmAiBoy-Android/" + Config.installedVersionName(activity));
         try (InputStream in = conn.getInputStream();
              BufferedReader r = new BufferedReader(new InputStreamReader(in, StandardCharsets.UTF_8))) {
             StringBuilder sb = new StringBuilder();
