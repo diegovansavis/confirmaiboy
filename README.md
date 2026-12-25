@@ -51,18 +51,21 @@ O ConfirmAí, Boy! nasceu no turno real do Diego para acabar com isso:
   baixa a entrega da fila sozinho, fecha o confirmador e já acompanha a
   próxima entrega.
 
-## Versão atual: 1.11
+## Versão atual: 1.12
 
-- **Cliente não sabe o código**: botão grande **vermelho, texto
-  branco**, na fila, na tela de chegada e na simulação. Um toque baixa
-  a entrega como **sem código do cliente** (não confirmada no iFood),
-  abre o **WhatsApp do restaurante** com aviso pronto (endereço e
-  localizador) e segue para a próxima — nada para digitar na chuva.
-  O número da loja é opcional em **Turno → Minhas regras**; sem
-  número, abre para escolher o contato. Se nem a loja conseguir o
-  código, o botão **Seguir para a próxima entrega** manda outra
-  mensagem pronta avisando que você está indo para a próxima, sem
-  travar a rota.
+- **Cliente não sabe o código**: primeiro o botão dourado **Enviar
+  para o restaurante verificar com o cliente** (na simulação, na fila
+  e na tela de chegada) abre o **WhatsApp do restaurante** com a
+  mensagem pronta pedindo para a loja verificar/conseguir o código
+  com quem fez o pedido — e a tela **fica aguardando**, sem baixar a
+  entrega. Quando a loja conseguir, você digita os 4 dígitos e
+  confirma normal. Se mesmo assim não conseguir, o botão grande
+  **vermelho, texto branco**, **Cliente não sabe o código** (de
+  baixo) fecha tudo: baixa como **sem código do cliente** (não
+  confirmada no iFood), avisa o restaurante e segue para a próxima —
+  nada para digitar na chuva. O número da loja é opcional em
+  **Turno → Minhas regras**; sem número, abre para escolher o
+  contato.
 
 - **Localizador de qualquer frame**: a leitura captura o código 4+4 com
   espaço ("Localizador: 7562 8691") e o ID junto ("ID: 75628691"),
@@ -234,9 +237,13 @@ bairro nas próximas vezes.
 3. Volte ao ConfirmAí e baixe a entrega da fila — ela entra na conta do seu
    turno automaticamente.
 4. **Cliente não sabe o código?** Peça para conferir no app de quem pediu.
-   Se não der, toque no botão vermelho **Cliente não sabe o código**:
-   a entrega baixa sem confirmar no iFood, o WhatsApp da loja abre com o
-   aviso pronto e você segue para a próxima.
+   Se não der, toque no botão dourado **Enviar para o restaurante
+   verificar com o cliente**: o WhatsApp da loja abre com a mensagem
+   pronta e a tela fica aguardando, sem baixar a entrega. Quando a loja
+   conseguir o código, digite os 4 dígitos e confirme normal. Se mesmo
+   assim não conseguir, o botão vermelho **Cliente não sabe o código**
+   fecha tudo: a entrega baixa sem confirmar no iFood, avisa o
+   restaurante e você segue para a próxima.
 
 Comanda sem localizador (WhatsApp, escrita à mão) não abre o iFood: você
 confirma no próprio app, do mesmo jeito, baixando da fila.
