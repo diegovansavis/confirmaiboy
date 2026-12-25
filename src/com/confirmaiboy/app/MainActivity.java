@@ -21,7 +21,10 @@ import android.webkit.WebView;
 import android.webkit.WebViewClient;
 import android.widget.Toast;
 
+import android.util.Base64;
+
 import java.io.File;
+import java.io.FileInputStream;
 import java.io.IOException;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
@@ -40,6 +43,7 @@ public class MainActivity extends Activity {
     private Uri cameraPhotoUri;
     private static final int REQ_FILE = 1001;
     private static final int REQ_PERMS = 1002;
+    private static final int REQ_CAMERA = 1003;
 
     /** Ponte chamada pela página web: window.ConfirmAiNative.setLocator("12345678") */
     public class NativeBridge {
@@ -58,6 +62,30 @@ public class MainActivity extends Activity {
         @JavascriptInterface
         public void openAutomationSettings() {
             runOnUiThread(() -> startActivity(new Intent(MainActivity.this, SettingsActivity.class)));
+        }
+
+        /**
+         * Abre a câmera nativa (lente ultrawide automática quando o aparelho
+         * tem — a WebView só enxerga a principal). A foto volta para a
+         * página em window.onNativePhoto(dataUrl); erro/cancelamento em
+         * window.onNativeCameraError(mensagem).
+         */
+        @JavascriptInterface
+        public void openCamera() {
+            runOnUiThread(() -> {
+                if (checkSelfPermission(Manifest.permission.CAMERA)
+                        != PackageManager.PERMISSION_GRANTED) {
+                    requestPermissions(new String[]{Manifest.permission.CAMERA}, REQ_PERMS);
+                    jsCameraError("Permissão de câmera negada. Libere a câmera e toque de novo, ou use a foto da galeria.");
+                    return;
+                }
+                try {
+                    startActivityForResult(
+                            new Intent(MainActivity.this, CameraActivity.class), REQ_CAMERA);
+                } catch (Exception e) {
+                    jsCameraError("Não consegui abrir a câmera do app. Use a foto da galeria.");
+                }
+            });
         }
 
         @JavascriptInterface
@@ -205,9 +233,51 @@ public class MainActivity extends Activity {
             requestPermissions(perms.toArray(new String[0]), REQ_PERMS);
     }
 
+    private void jsCameraError(String message) {
+        String safe = message.replace("\\", "").replace("'", "");
+        webView.evaluateJavascript(
+                "window.onNativeCameraError&&window.onNativeCameraError('" + safe + "')", null);
+    }
+
+    private void deliverNativePhoto(String path) {
+        new Thread(() -> {
+            try {
+                File f = new File(path);
+                byte[] bytes = new byte[(int) f.length()];
+                FileInputStream in = new FileInputStream(f);
+                int read = 0;
+                while (read < bytes.length) {
+                    int n = in.read(bytes, read, bytes.length - read);
+                    if (n < 0) break;
+                    read += n;
+                }
+                in.close();
+                String dataUrl = "data:image/jpeg;base64,"
+                        + Base64.encodeToString(bytes, Base64.NO_WRAP);
+                runOnUiThread(() -> webView.evaluateJavascript(
+                        "window.onNativePhoto&&window.onNativePhoto('" + dataUrl + "')", null));
+            } catch (Exception e) {
+                runOnUiThread(() -> jsCameraError(
+                        "Não consegui entregar a foto para leitura. Use a foto da galeria."));
+            }
+        }).start();
+    }
+
     @Override
     protected void onActivityResult(int requestCode, int resultCode, Intent data) {
         super.onActivityResult(requestCode, resultCode, data);
+        if (requestCode == REQ_CAMERA) {
+            if (resultCode == RESULT_OK && data != null
+                    && data.getStringExtra(CameraActivity.EXTRA_PHOTO_PATH) != null) {
+                deliverNativePhoto(data.getStringExtra(CameraActivity.EXTRA_PHOTO_PATH));
+            } else if (data != null && data.getStringExtra(CameraActivity.EXTRA_ERROR) != null) {
+                jsCameraError(data.getStringExtra(CameraActivity.EXTRA_ERROR)
+                        + " Use a foto da galeria.");
+            } else {
+                jsCameraError("Foto cancelada. Toque em abrir a câmera quando quiser escanear.");
+            }
+            return;
+        }
         if (requestCode != REQ_FILE || fileCallback == null) return;
         Uri[] result = null;
         if (resultCode == RESULT_OK) {

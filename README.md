@@ -48,7 +48,13 @@ O ConfirmAí, Boy! nasceu no turno real do Diego para acabar com isso:
   página oficial do iFood já com o localizador preenchido. Só falta o código
   do cliente.
 
-## Novidades da versão 1.3
+## Novidades da versão 1.4
+
+- **Câmera nativa com lente ultrawide automática** — ao escanear a comanda, o
+  app abre a câmera dele mesmo e escolhe sozinho a lente mais aberta do
+  aparelho (a ultrawide 0.6x, quando existe). O navegador só enxergava a
+  câmera principal; agora a foto sai na lente boa, sem seletor de lente na
+  tela: só abrir e fotografar.
 
 - **Bateria sem restrições em um toque** — na primeira abertura, o app oferece
   liberar a bateria pelo aviso oficial do Android, para o sistema não fechar
@@ -242,6 +248,7 @@ o Android só pede seu toque para confirmar cada atualização.
 
 | Versão | Data | O que mudou |
 | --- | --- | --- |
+| **1.4** | 24/12/2026 | Câmera nativa com lente ultrawide automática ao escanear. |
 | **1.3** | 24/12/2026 | Bateria sem restrições em um toque, na primeira abertura. |
 | **1.2** | 24/12/2026 | Acompanhamento de chegada: vibra e abre o iFood preenchido ao chegar. |
 | **1.1** | 24/12/2026 | Ícone bem maior na tela inicial. |

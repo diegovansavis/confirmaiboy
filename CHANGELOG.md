@@ -3,6 +3,17 @@
 Toda alteração no aplicativo ganha uma versão nova (1.1, 1.2, 1.3...) e é
 descrita aqui e no GitHub, a pedido do Diego em 24/12/2026.
 
+## 1.4 — 24/12/2026
+- Câmera nativa com lente ultrawide automática: ao escanear, o app abre a
+  câmera dele mesmo (Camera2) e escolhe sozinho a lente mais aberta do
+  aparelho (ultrawide 0.6x quando existe, incluindo câmera física de
+  conjunto multi-lente e zoom abaixo de 1x). A WebView/navegador só
+  enxergava a câmera principal — no POCO X7 do Diego ela está sem foco.
+- Sem seletor de lente na tela: só abrir a câmera e tirar a foto, com
+  flash e cancelar. A foto continua só no aparelho e segue para a leitura
+  (OCR) do mesmo jeito. Se a câmera nativa falhar, volta para a foto da
+  galeria com aviso em português.
+
 ## 1.3 — 24/12/2026
 - Bateria sem restrições em um toque: o Android não deixa ativar sozinho na
   instalação, então na primeira abertura o app oferece liberar pelo diálogo
