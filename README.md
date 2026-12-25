@@ -48,6 +48,16 @@ O ConfirmAí, Boy! nasceu no turno real do Diego para acabar com isso:
   página oficial do iFood já com o localizador preenchido. Só falta o código
   do cliente.
 
+## Novidades da versão 1.11
+
+- **Sugestão de rua ao digitar**: começou a escrever o nome da rua, aparecem
+  ruas de Maringá e Sarandi para só tocar e selecionar — preenche rua,
+  bairro e cidade e já pula para o número. Ótimo para comanda escrita à mão.
+- **Campo de número separado**: rua num campo, número da casa em outro. Na
+  rota do Google Maps e no cálculo de km vai tudo junto, como sempre.
+- **Sessão firme**: atualizar o aplicativo ou ficar sem internet por um
+  momento não desloga mais você.
+
 ## Novidades da versão 1.10
 
 - **Busca de CEP completa o endereço** — a comanda tem CEP? O aplicativo
@@ -304,6 +314,7 @@ o Android só pede seu toque para confirmar cada atualização.
 
 | Versão | Data | O que mudou |
 | --- | --- | --- |
+| **1.11** | 24/12/2026 | Sugestão de rua ao digitar, número separado e sessão firme. |
 | **1.10** | 24/12/2026 | Busca de CEP completa rua, bairro e cidade. |
 | **1.9** | 24/12/2026 | Reconhece rua em mais formatos de comanda e garante a lente ultrawide. |
 | **1.8** | 24/12/2026 | Leitura ao vivo mais rápida e com retorno na tela. |

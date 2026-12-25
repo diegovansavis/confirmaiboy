@@ -1,1 +1,1 @@
-{"versionCode": 11, "versionName": "1.10", "apkUrl": "https://confirmaiboy.diegovansaviscabal.workers.dev/ConfirmAiBoy.apk", "notes": "Busca de CEP completa rua, bairro e cidade a partir do CEP da comanda — mesmo se a leitura da rua falhar, é só conferir o número."}
+{"versionCode": 12, "versionName": "1.11", "apkUrl": "https://confirmaiboy.diegovansaviscabal.workers.dev/ConfirmAiBoy.apk", "notes": "Sugestão de rua ao digitar (Maringá e Sarandi), campo de número separado e sessão que não cai ao atualizar."}

@@ -3,6 +3,23 @@
 Toda alteração no aplicativo ganha uma versão nova (1.1, 1.2, 1.3...) e é
 descrita aqui e no GitHub, a pedido do Diego em 24/12/2026.
 
+## 1.11 — 24/12/2026
+- Sugestão de rua ao digitar: para comanda escrita à mão que a leitura não
+  reconhece, ao começar a digitar o nome da rua aparecem sugestões de ruas
+  de Maringá e Sarandi (OpenStreetMap/Nominatim, grátis e sem chave,
+  limitado à região). É só tocar na rua certa: preenche rua, bairro e
+  cidade e já pula para o campo do número. Só o trecho digitado sai do
+  aparelho nessa busca, com cache local; sem internet, digita normalmente.
+- Campo de número da casa separado do endereço. A leitura da comanda e a
+  busca de CEP já preenchem rua e número separados; ao salvar, calcular km
+  e montar a rota no Google Maps, o aplicativo junta tudo de novo
+  ("Rua X, 123 - Bairro, Cidade"), então nada muda na rota. Entregas já
+  salvas continuam valendo.
+- Sessão não cai ao atualizar: falha de internet ao renovar/carregar a
+  sessão não desloga mais (só desloga se o servidor recusar a sessão de
+  verdade), com novas tentativas automáticas e renovação periódica
+  enquanto o aplicativo está aberto.
+
 ## 1.10 — 24/12/2026
 - Busca de CEP: quase toda comanda impressa tem CEP, e agora o aplicativo
   usa o CEP lido para completar rua, bairro e cidade pela busca gratuita
