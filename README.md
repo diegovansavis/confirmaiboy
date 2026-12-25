@@ -51,7 +51,13 @@ O ConfirmAí, Boy! nasceu no turno real do Diego para acabar com isso:
   baixa a entrega da fila sozinho, fecha o confirmador e já acompanha a
   próxima entrega.
 
-## Versão atual: 1.5
+## Versão atual: 1.6
+
+- **Apagar entrega confirmada**: na aba **Turno**, cada entrega de
+  **Confirmadas hoje** tem o botão **Apagar esta entrega** (com
+  confirmação) — sai do sistema e o total do turno recalcula na hora.
+  Bom para apagar teste ou confirmação errada. Ao virar o dia, a
+  lista limpa sozinha: cada dia mostra só as confirmadas daquele dia.
 
 - **Tutorial guiado na primeira entrada**: ao entrar pela primeira vez,
   o app mostra o caminho inteiro passo a passo — automação, escanear,
