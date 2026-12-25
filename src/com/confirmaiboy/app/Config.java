@@ -20,6 +20,6 @@ public final class Config {
             "https://confirmaiboy.diegovansaviscabal.workers.dev/version.json";
 
     /** Versão instalada desta build (manter igual ao AndroidManifest). */
-    public static final int VERSION_CODE = 5;
-    public static final String VERSION_NAME = "1.4";
+    public static final int VERSION_CODE = 6;
+    public static final String VERSION_NAME = "1.5";
 }

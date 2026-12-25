@@ -48,6 +48,14 @@ O ConfirmAí, Boy! nasceu no turno real do Diego para acabar com isso:
   página oficial do iFood já com o localizador preenchido. Só falta o código
   do cliente.
 
+## Novidades da versão 1.5
+
+- **Sem opções de web dentro do aplicativo** — agora que é aplicativo
+  nativo, saíram da tela o cartão de instalar, a foto da galeria, o botão
+  de foto 0.6x e a câmera do navegador. Dentro do app, escanear é só pela
+  câmera do próprio aplicativo (lente ultrawide automática); a alternativa
+  é digitar na mão. Quem usa pelo navegador continua com tudo.
+
 ## Novidades da versão 1.4
 
 - **Câmera nativa com lente ultrawide automática** — ao escanear a comanda, o
@@ -248,6 +256,7 @@ o Android só pede seu toque para confirmar cada atualização.
 
 | Versão | Data | O que mudou |
 | --- | --- | --- |
+| **1.5** | 24/12/2026 | Remove opções de web dentro do aplicativo nativo. |
 | **1.4** | 24/12/2026 | Câmera nativa com lente ultrawide automática ao escanear. |
 | **1.3** | 24/12/2026 | Bateria sem restrições em um toque, na primeira abertura. |
 | **1.2** | 24/12/2026 | Acompanhamento de chegada: vibra e abre o iFood preenchido ao chegar. |

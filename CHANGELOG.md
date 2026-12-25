@@ -3,6 +3,16 @@
 Toda alteração no aplicativo ganha uma versão nova (1.1, 1.2, 1.3...) e é
 descrita aqui e no GitHub, a pedido do Diego em 24/12/2026.
 
+## 1.5 — 24/12/2026
+- Removidas as opções de web dentro do aplicativo nativo, a pedido do
+  Diego: agora que é aplicativo, não precisa delas. Saíram da tela do app:
+  cartão "Instalar no celular" e ajuda de instalação, botão "Escolher foto
+  0.6x da galeria", foto da galeria, "Tirar foto com a câmera do celular" e
+  a câmera do navegador com seus avisos de lente. Dentro do aplicativo,
+  escanear é só pela câmera nativa; a alternativa é digitar na mão.
+- Quem abre pelo navegador continua com tudo como antes (instalar, galeria
+  e câmera do navegador), para os boys que usam pelo link.
+
 ## 1.4 — 24/12/2026
 - Câmera nativa com lente ultrawide automática: ao escanear, o app abre a
   câmera dele mesmo (Camera2) e escolhe sozinho a lente mais aberta do
