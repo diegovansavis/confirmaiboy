@@ -48,18 +48,20 @@ O ConfirmAí, Boy! nasceu no turno real do Diego para acabar com isso:
   página oficial do iFood já com o localizador preenchido. Só falta o código
   do cliente.
 
-## Versão atual: 2.5
+## Versão atual: 2.6
 
-- **Automação pedida logo na abertura, pelo caminho certo**: na primeira
-  vez que o motoboy abre o app, já aparece o cartão de boas-vindas
-  pedindo para ligar a automação, com opção “depois” (lembra no dia
-  seguinte, sem travar o uso). O botão tenta abrir direto a tela do
-  ConfirmAí na acessibilidade; se o Android recusar esse atalho (comum
-  no POCO/Xiaomi), o app mostra o caminho exato — aba “Geral”, rolar até
-  o fim, “Apps baixados”, ConfirmAí — e avisa para não ativar o “Menu de
+- **Automação em dois passos, na ordem certa**: na primeira abertura já
+  aparece o passo a passo — **1)** liberar as “configurações restritas”
+  (⋮ nas informações do app → “Permitir configurações restritas”; sem
+  isso a chave da automação fica cinza, trava do Android para app fora
+  da Play Store) e **2)** ligar a automação. O app avança sozinho ao
+  voltar de cada passo, com opção “depois” (lembra no dia seguinte, sem
+  travar o uso). No POCO/Xiaomi o caminho do passo 2 é aba “Geral”,
+  rolar até o fim, “Apps baixados”, ConfirmAí — sem ativar o “Menu de
   acessibilidade”, que é do Android. Se mesmo assim estiver desligada, a
-  fila avisa de novo. Com ela ligada, o app tenta de novo sozinho até
-  tocar em “Cheguei no local” e preencher o localizador.
+  fila avisa de novo e leva ao mesmo passo a passo. Com ela ligada, o
+  app tenta de novo sozinho até tocar em “Cheguei no local” e preencher
+  o localizador.
 - **Sem botão de calcular km na fila**: o km calcula tudo
   automaticamente ao escanear, ao abrir a fila e ao corrigir o endereço;
   se o mapa falhar, o app tenta de novo sozinho.
@@ -250,7 +252,7 @@ o Android só pede seu toque para confirmar cada atualização.
   abertura. Os dados de cada motoboy ficam no Supabase, isolados por conta.
 - **Update automático:** ao abrir, o app consulta o `version.json` na
   Cloudflare; se houver versão nova, baixa o APK e abre o instalador do
-  Android. A versão atual é a **2.5**.
+  Android. A versão atual é a **2.6**.
 - **Repositório público:** o código nativo fica aberto para consulta; o
   update do aplicativo continua vindo da Cloudflare.
 
