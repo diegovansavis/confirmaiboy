@@ -48,11 +48,13 @@ O ConfirmAí, Boy! nasceu no turno real do Diego para acabar com isso:
   página oficial do iFood já com o localizador preenchido. Só falta o código
   do cliente.
 
-## Versão atual: 2.3
+## Versão atual: 2.4
 
-- **Automação do iFood corrigida**: se a automação estiver desligada, a
-  fila avisa com botão de um toque para ligar (antes o iFood abria e nada
-  acontecia). Com ela ligada, o app tenta de novo sozinho até tocar em
+- **Automação pedida logo na abertura**: na primeira vez que o motoboy
+  abre o app, já aparece o cartão de boas-vindas pedindo para ligar a
+  automação, com botão direto para liberar e opção “depois” (lembra no
+  dia seguinte, sem travar o uso). Se mesmo assim estiver desligada, a
+  fila avisa de novo com botão de um toque para ligar. Com ela ligada, o app tenta de novo sozinho até tocar em
   “Cheguei no local” e preencher o localizador.
 - **Sem botão de calcular km na fila**: o km calcula tudo
   automaticamente ao escanear, ao abrir a fila e ao corrigir o endereço;
@@ -237,7 +239,7 @@ o Android só pede seu toque para confirmar cada atualização.
   abertura. Os dados de cada motoboy ficam no Supabase, isolados por conta.
 - **Update automático:** ao abrir, o app consulta o `version.json` na
   Cloudflare; se houver versão nova, baixa o APK e abre o instalador do
-  Android. A versão atual é a **2.3**.
+  Android. A versão atual é a **2.4**.
 - **Repositório público:** o código nativo fica aberto para consulta; o
   update do aplicativo continua vindo da Cloudflare.
 
