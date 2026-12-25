@@ -384,8 +384,9 @@ Detalhes de cada versão no [CHANGELOG.md](CHANGELOG.md).
 
 ## Créditos
 
-Criado por **Diego Vansavis**, motoboy em Maringá – PR, a partir do trabalho
-real no turno: cada função nasceu de uma necessidade da rua — escanear a
+O ConfirmAí, Boy! foi criado pelo **Diego Vansavis**, motoboy em Maringá – PR,
+junto com a **IA Muse** (Meta AI), a partir do trabalho real no turno: cada
+função nasceu de uma necessidade da rua — escanear a
 comanda em vez de digitar, saber o km e o adicional na hora, montar a rota da
 saída e confirmar a entrega sem perder tempo na porta do cliente.
 
