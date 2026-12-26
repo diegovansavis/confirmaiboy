@@ -1,5 +1,15 @@
 # Histórico de versões — ConfirmAí, Boy!
 
+## 1.34 — 26/12/2026
+- Tutorial melhorado: cada botão LIGAR leva direto ao lugar certo de ativar,
+  sem telas intermediárias. Notificações, câmera e localização pelo popup
+  direto; bateria pelo diálogo direto; Preencher localizador primeiro abre as
+  informações do app com instrução curta para Permitir configurações
+  restritas nos três pontinhos, depois direto na página de Acessibilidade.
+  Quando a acessibilidade é ligada, o serviço reabre o tutorial sozinho com
+  o item ✅ verdinho e o próximo destacado. Nos itens em que o Android não
+  deixa voltar sozinho, ao retornar o tutorial reconhece na hora e avança.
+
 ## 1.33 — 26/12/2026
 - Tutorial de primeira abertura com 5 itens (notificações, câmera, localização,
   automação de acessibilidade, bateria sem restrição), um item por vez com ✅
