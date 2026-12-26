@@ -5,11 +5,14 @@ import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.content.pm.PackageManager;
+import android.graphics.Color;
+import android.graphics.drawable.GradientDrawable;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
 import android.os.PowerManager;
 import android.provider.Settings;
+import android.util.TypedValue;
 import android.view.Gravity;
 import android.view.ViewGroup;
 import android.widget.Button;
@@ -22,40 +25,62 @@ public class TutorialActivity extends Activity {
     private static final String KEY_DONE = "tutorial_done";
 
     private LinearLayout list;
-    private TextView title;
+    private int dp(int v) { return (int) TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, v, getResources().getDisplayMetrics()); }
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         ScrollView scroll = new ScrollView(this);
-        LinearLayout root = new LinearLayout(this);
-        root.setOrientation(LinearLayout.VERTICAL);
-        root.setPadding(40, 60, 40, 40);
-        root.setGravity(Gravity.CENTER_HORIZONTAL);
+        scroll.setBackgroundColor(Color.parseColor("#1A1A1A"));
 
-        title = new TextView(this);
+        LinearLayout outer = new LinearLayout(this);
+        outer.setOrientation(LinearLayout.VERTICAL);
+        outer.setGravity(Gravity.CENTER_HORIZONTAL);
+        outer.setPadding(dp(16), dp(32), dp(16), dp(32));
+
+        LinearLayout card = new LinearLayout(this);
+        card.setOrientation(LinearLayout.VERTICAL);
+        card.setPadding(dp(20), dp(24), dp(20), dp(24));
+        GradientDrawable bg = new GradientDrawable();
+        bg.setColor(Color.parseColor("#2A2A2A"));
+        bg.setCornerRadius(dp(16));
+        bg.setStroke(dp(1), Color.parseColor("#FFD700"));
+        card.setBackground(bg);
+        LinearLayout.LayoutParams cardLp = new LinearLayout.LayoutParams(dp(480), ViewGroup.LayoutParams.WRAP_CONTENT);
+        cardLp.gravity = Gravity.CENTER_HORIZONTAL;
+        card.setLayoutParams(cardLp);
+
+        TextView title = new TextView(this);
         title.setText("Deixe o app pronto");
-        title.setTextSize(22);
+        title.setTextSize(24);
+        title.setTextColor(Color.parseColor("#FFD700"));
         title.setGravity(Gravity.CENTER);
-        root.addView(title);
+        title.setPadding(0, 0, 0, dp(4));
+        card.addView(title);
 
         TextView sub = new TextView(this);
         sub.setText("Um item por vez. Toque em Ligar.");
-        sub.setTextSize(14);
+        sub.setTextSize(15);
+        sub.setTextColor(Color.parseColor("#CCCCCC"));
         sub.setGravity(Gravity.CENTER);
-        root.addView(sub);
+        sub.setPadding(0, 0, 0, dp(16));
+        card.addView(sub);
 
         list = new LinearLayout(this);
         list.setOrientation(LinearLayout.VERTICAL);
-        root.addView(list, new LinearLayout.LayoutParams(
-                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+        card.addView(list);
 
         Button skip = new Button(this);
         skip.setText("Pular");
+        skip.setTextSize(16);
+        skip.setTextColor(Color.parseColor("#999999"));
+        skip.setBackgroundColor(Color.TRANSPARENT);
+        skip.setPadding(0, dp(16), 0, 0);
         skip.setOnClickListener(v -> finishTutorial());
-        root.addView(skip);
+        card.addView(skip);
 
-        scroll.addView(root);
+        outer.addView(card);
+        scroll.addView(outer);
         setContentView(scroll);
         rebuild();
     }
@@ -69,35 +94,47 @@ public class TutorialActivity extends Activity {
 
     private void rebuild() {
         list.removeAllViews();
-        addItem("Notificações", notificationsOk(), () -> requestNotifications());
-        addItem("Câmera", cameraOk(), () -> requestCamera());
-        addItem("Localização", locationOk(), () -> requestLocation());
-        addItem("Preencher localizador", accessibilityOk(), () -> openAccessibility());
-        addItem("Bateria sem restrição", batteryOk(), () -> requestBattery());
+        addItem("Notificações", notificationsOk(), this::requestNotifications);
+        addItem("Câmera", cameraOk(), this::requestCamera);
+        addItem("Localização", locationOk(), this::requestLocation);
+        addItem("Preencher localizador", accessibilityOk(), this::openAccessibility);
+        addItem("Bateria sem restrição", batteryOk(), this::requestBattery);
     }
 
     private void addItem(String label, boolean ok, Runnable action) {
         LinearLayout row = new LinearLayout(this);
         row.setOrientation(LinearLayout.HORIZONTAL);
         row.setGravity(Gravity.CENTER_VERTICAL);
-        row.setPadding(0, 16, 0, 16);
+        row.setPadding(dp(8), dp(12), dp(8), dp(12));
 
         TextView status = new TextView(this);
         status.setText(ok ? "✅" : "⬜");
-        status.setTextSize(22);
-        status.setPadding(0, 0, 24, 0);
+        status.setTextSize(26);
+        status.setPadding(0, 0, dp(12), 0);
         row.addView(status);
 
         TextView txt = new TextView(this);
         txt.setText(label);
-        txt.setTextSize(16);
+        txt.setTextSize(18);
+        txt.setTextColor(Color.WHITE);
         txt.setLayoutParams(new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
         row.addView(txt);
 
         Button btn = new Button(this);
-        btn.setText(ok ? "Ligado" : "Ligar");
-        btn.setEnabled(!ok);
-        btn.setOnClickListener(v -> action.run());
+        btn.setText(ok ? "Ligado" : "LIGAR");
+        btn.setTextSize(16);
+        btn.setMinHeight(dp(56));
+        btn.setMinWidth(dp(96));
+        if (ok) {
+            btn.setTextColor(Color.parseColor("#1A1A1A"));
+            btn.setBackgroundColor(Color.parseColor("#4CAF50"));
+            btn.setEnabled(false);
+        } else {
+            btn.setTextColor(Color.parseColor("#1A1A1A"));
+            btn.setBackgroundColor(Color.parseColor("#FFD700"));
+            btn.setEnabled(true);
+            btn.setOnClickListener(v -> action.run());
+        }
         row.addView(btn);
 
         list.addView(row);
@@ -122,7 +159,6 @@ public class TutorialActivity extends Activity {
     }
 
     private boolean accessibilityOk() {
-        // Verifica se o serviço está habilitado
         String enabled = Settings.Secure.getString(getContentResolver(),
                 Settings.Secure.ENABLED_ACCESSIBILITY_SERVICES);
         return enabled != null && enabled.contains(getPackageName());
