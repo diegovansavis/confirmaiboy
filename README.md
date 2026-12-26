@@ -44,7 +44,7 @@ poucos toques, pouca leitura, botões grandes e o app guiando sozinho. Funciona
 em qualquer lugar com entrega própria: pizzaria, frango frito, marmitaria,
 lanchonete, esfirraria — de dia e de noite.
 
-## Versão atual: 2.1
+## Versão atual: 2.2
 
 A versão atual reúne tudo o que o app faz hoje:
 
