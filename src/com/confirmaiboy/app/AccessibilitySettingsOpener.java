@@ -56,8 +56,10 @@ final class AccessibilitySettingsOpener {
             int mode = appOps.checkOpNoThrow(
                     "android:access_restricted_settings",
                     Process.myUid(), context.getPackageName());
-            if (mode == AppOpsManager.MODE_ALLOWED
-                    || mode == AppOpsManager.MODE_DEFAULT) return "allowed";
+            // MODE_DEFAULT não prova liberação: em instalação por fora da
+            // loja a chave continua cinza. Só MODE_ALLOWED é certeza.
+            if (mode == AppOpsManager.MODE_ALLOWED) return "allowed";
+            if (mode == AppOpsManager.MODE_DEFAULT) return "blocked";
             if (mode == AppOpsManager.MODE_IGNORED
                     || mode == AppOpsManager.MODE_ERRORED) return "blocked";
             return "unknown";

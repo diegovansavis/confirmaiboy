@@ -1,356 +1,435 @@
 package com.confirmaiboy.app;
 
+import android.Manifest;
 import android.app.Activity;
+import android.app.NotificationManager;
 import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.content.pm.PackageManager;
 import android.graphics.Color;
+import android.graphics.Typeface;
 import android.graphics.drawable.GradientDrawable;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
-import android.os.PowerManager;
 import android.provider.Settings;
-import android.util.TypedValue;
 import android.view.Gravity;
-import android.view.ViewGroup;
+import android.view.View;
 import android.widget.Button;
 import android.widget.LinearLayout;
 import android.widget.ScrollView;
 import android.widget.TextView;
+import android.widget.Toast;
 
+/**
+ * Primeiros passos: mostra, um por vez, tudo que precisa estar ligado
+ * para o app funcionar perfeitamente. Cada item fica com ✅ verde quando
+ * o Android confirma que está liberado; ao voltar das Configurações a
+ * tela confere de novo sozinha (onResume).
+ */
 public class TutorialActivity extends Activity {
     private static final String PREFS = "confirmaiboy";
-    private static final String KEY_DONE = "tutorial_done";
+    private static final String KEY_SEEN_VERSION = "tutorial_seen_version";
+    private static final String KEY_AWAITING_AUTOMATION = "tutorial_awaiting_automation";
+    private static final String KEY_AWAITING_RESTRICTED = "tutorial_awaiting_restricted";
+    private static final String KEY_RESTRICTED_CONFIRMED = "tutorial_restricted_confirmed";
+    private static final int REQ_PERMISSION = 4101;
 
-    private LinearLayout list;
-    private TextView instrView;
-    private int dp(int v) { return (int) TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, v, getResources().getDisplayMetrics()); }
+    private LinearLayout itemsBox;
+    private TextView progress;
+    private TextView instruction;
+    private Button continueButton;
+
+    /** Deve aparecer nesta abertura? Só se falta algo e esta versão ainda não mostrou. */
+    static boolean shouldShow(Context c) {
+        SharedPreferences sp = c.getSharedPreferences(PREFS, Context.MODE_PRIVATE);
+        if (sp.getLong(KEY_SEEN_VERSION, 0) >= Config.installedVersionCode(c)) return false;
+        return !allReady(c);
+    }
+
+    static void markSeen(Context c) {
+        c.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit()
+                .putLong(KEY_SEEN_VERSION, Config.installedVersionCode(c)).apply();
+    }
+
+    static void markAwaitingAutomation(Context c) {
+        c.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit()
+                .putBoolean(KEY_AWAITING_AUTOMATION, true).apply();
+    }
+
+    static boolean consumeAwaitingAutomation(Context c) {
+        SharedPreferences sp = c.getSharedPreferences(PREFS, Context.MODE_PRIVATE);
+        boolean waiting = sp.getBoolean(KEY_AWAITING_AUTOMATION, false);
+        if (waiting) sp.edit().putBoolean(KEY_AWAITING_AUTOMATION, false).apply();
+        return waiting;
+    }
+
+    private void setAwaitingRestricted(boolean waiting) {
+        getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit()
+                .putBoolean(KEY_AWAITING_RESTRICTED, waiting).apply();
+    }
+
+    private boolean awaitingRestricted() {
+        return getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+                .getBoolean(KEY_AWAITING_RESTRICTED, false);
+    }
+
+    private boolean restrictedConfirmed() {
+        return getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+                .getBoolean(KEY_RESTRICTED_CONFIRMED, false);
+    }
+
+    private void setRestrictedConfirmed(boolean confirmed) {
+        getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit()
+                .putBoolean(KEY_RESTRICTED_CONFIRMED, confirmed).apply();
+    }
+
+    private static String manufacturer() {
+        return Build.MANUFACTURER == null ? "" : Build.MANUFACTURER.toLowerCase();
+    }
+
+    private static String restrictedPath() {
+        String m = manufacturer();
+        if (m.contains("xiaomi") || m.contains("redmi") || m.contains("poco"))
+            return "Configurações → Apps → Gerenciar apps → ConfirmAí, Boy! → ⋮ → Permitir configurações restritas";
+        if (m.contains("samsung"))
+            return "Configurações → Apps → ConfirmAí, Boy! → ⋮ → Permitir configurações restritas";
+        if (m.contains("motorola") || m.contains("lenovo"))
+            return "Configurações → Apps → Ver todos os apps → ConfirmAí, Boy! → ⋮ → Permitir configurações restritas";
+        return "Configurações → Apps → ConfirmAí, Boy! → ⋮ → Permitir configurações restritas";
+    }
+
+    private static String accessibilityPath() {
+        String m = manufacturer();
+        if (m.contains("xiaomi") || m.contains("redmi") || m.contains("poco"))
+            return "Acessibilidade → Apps baixados → ConfirmAí, Boy!";
+        if (m.contains("samsung"))
+            return "Acessibilidade → Apps instalados → ConfirmAí, Boy!";
+        if (m.contains("motorola") || m.contains("lenovo"))
+            return "Acessibilidade → Apps instalados → ConfirmAí, Boy!";
+        return "Acessibilidade → Apps baixados/instalados → ConfirmAí, Boy!";
+    }
+
+    private static boolean granted(Context c, String permission) {
+        return c.checkSelfPermission(permission) == PackageManager.PERMISSION_GRANTED;
+    }
+
+    private static boolean notificationsReady(Context c) {
+        NotificationManager nm = (NotificationManager)
+                c.getSystemService(Context.NOTIFICATION_SERVICE);
+        boolean enabled = nm != null && nm.areNotificationsEnabled();
+        if (Build.VERSION.SDK_INT >= 33) {
+            return enabled && granted(c, Manifest.permission.POST_NOTIFICATIONS);
+        }
+        return enabled;
+    }
+
+    private static boolean allReady(Context c) {
+        return notificationsReady(c)
+                && granted(c, Manifest.permission.CAMERA)
+                && granted(c, Manifest.permission.ACCESS_FINE_LOCATION)
+                && Prefs.isAutomationEnabled(c)
+                && Battery.isUnrestricted(c);
+    }
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        ScrollView scroll = new ScrollView(this);
-        scroll.setBackgroundColor(Color.parseColor("#1A1A1A"));
 
-        LinearLayout outer = new LinearLayout(this);
-        outer.setOrientation(LinearLayout.VERTICAL);
-        outer.setGravity(Gravity.CENTER_HORIZONTAL);
-        outer.setPadding(dp(16), dp(32), dp(16), dp(32));
-
-        LinearLayout card = new LinearLayout(this);
-        card.setOrientation(LinearLayout.VERTICAL);
-        card.setPadding(dp(20), dp(24), dp(20), dp(24));
-        GradientDrawable bg = new GradientDrawable();
-        bg.setColor(Color.parseColor("#2A2A2A"));
-        bg.setCornerRadius(dp(16));
-        bg.setStroke(dp(1), Color.parseColor("#FFD700"));
-        card.setBackground(bg);
-        LinearLayout.LayoutParams cardLp = new LinearLayout.LayoutParams(dp(480), ViewGroup.LayoutParams.WRAP_CONTENT);
-        cardLp.gravity = Gravity.CENTER_HORIZONTAL;
-        card.setLayoutParams(cardLp);
+        LinearLayout root = new LinearLayout(this);
+        root.setOrientation(LinearLayout.VERTICAL);
+        root.setPadding(dp(20), dp(24), dp(20), dp(24));
+        root.setBackgroundColor(0xFF08080A);
 
         TextView title = new TextView(this);
         title.setText("Deixe o app pronto");
-        title.setTextSize(24);
-        title.setTextColor(Color.parseColor("#FFD700"));
+        title.setTextColor(0xFFFFC400);
+        title.setTextSize(30);
+        title.setTypeface(Typeface.DEFAULT_BOLD);
         title.setGravity(Gravity.CENTER);
-        title.setPadding(0, 0, 0, dp(4));
-        card.addView(title);
+        root.addView(title);
 
-        TextView sub = new TextView(this);
-        sub.setText("Um item por vez. Toque em Ligar.");
-        sub.setTextSize(15);
-        sub.setTextColor(Color.parseColor("#CCCCCC"));
-        sub.setGravity(Gravity.CENTER);
-        sub.setPadding(0, 0, 0, dp(16));
-        card.addView(sub);
+        TextView subtitle = new TextView(this);
+        subtitle.setText("Um item por vez. Toque em Ligar.");
+        subtitle.setTextColor(0xFFD8D8D2);
+        subtitle.setTextSize(17);
+        subtitle.setGravity(Gravity.CENTER);
+        subtitle.setPadding(0, dp(6), 0, dp(4));
+        root.addView(subtitle);
 
-        TextView instr = new TextView(this);
-        instr.setText("");
-        instr.setTextSize(14);
-        instr.setTextColor(Color.parseColor("#FFD700"));
-        instr.setGravity(Gravity.CENTER);
-        instr.setPadding(0, 0, 0, dp(8));
-        instr.setVisibility(android.view.View.GONE);
-        card.addView(instr);
-        this.instrView = instr;
+        progress = new TextView(this);
+        progress.setTextColor(0xFF9A9A92);
+        progress.setTextSize(15);
+        progress.setGravity(Gravity.CENTER);
+        progress.setPadding(0, 0, 0, dp(14));
+        root.addView(progress);
 
-        Button skip = new Button(this);
-        skip.setText("Pular");
-        skip.setTextSize(16);
-        skip.setTextColor(Color.parseColor("#999999"));
-        skip.setBackgroundColor(Color.TRANSPARENT);
-        skip.setPadding(0, dp(16), 0, 0);
-        skip.setOnClickListener(v -> finishTutorial());
-        card.addView(skip);
+        instruction = new TextView(this);
+        instruction.setTextColor(0xFFFFC400);
+        instruction.setTextSize(16);
+        instruction.setTypeface(Typeface.DEFAULT_BOLD);
+        instruction.setGravity(Gravity.CENTER);
+        instruction.setPadding(dp(8), 0, dp(8), dp(12));
+        instruction.setVisibility(View.GONE);
+        root.addView(instruction);
 
-        outer.addView(card);
-        scroll.addView(outer);
+        itemsBox = new LinearLayout(this);
+        itemsBox.setOrientation(LinearLayout.VERTICAL);
+        root.addView(itemsBox);
+
+        continueButton = new Button(this);
+        styleButton(continueButton, true);
+        continueButton.setOnClickListener(v -> {
+            consumeAwaitingAutomation(this);
+            setAwaitingRestricted(false);
+            markSeen(this);
+            finish();
+        });
+        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT);
+        lp.setMargins(0, dp(16), 0, 0);
+        continueButton.setLayoutParams(lp);
+        root.addView(continueButton);
+
+        ScrollView scroll = new ScrollView(this);
+        scroll.setBackgroundColor(0xFF08080A);
+        scroll.addView(root);
         setContentView(scroll);
-        rebuild();
     }
 
     @Override
     protected void onResume() {
         super.onResume();
-        if (restrictedShown && !restrictedAllowed()) {
-            instrView.setText(restrictedInstruction() + " Depois toque em Já liberei.");
-            instrView.setVisibility(android.view.View.VISIBLE);
-        } else {
-            instrView.setVisibility(android.view.View.GONE);
-        }
         rebuild();
-        if (allDone()) finishTutorial();
-    }
-
-    private void rebuild() {
-        list.removeAllViews();
-        addItem("Notificações", notificationsOk(), true, this::requestNotifications);
-        addItem("Câmera", cameraOk(), true, this::requestCamera);
-        addItem("Localização", locationOk(), true, this::requestLocation);
-        if (Build.VERSION.SDK_INT >= 33) addRestrictedItem();
-        addItem("Preencher localizador", accessibilityOk(), restrictedAllowed(), this::openAccessibility);
-        addItem("Bateria sem restrição", batteryOk(), true, this::requestBattery);
-    }
-
-    private String restrictedInstruction() {
-        String m = (Build.MANUFACTURER == null ? "" : Build.MANUFACTURER.toLowerCase());
-        if (m.contains("xiaomi") || m.contains("redmi") || m.contains("poco"))
-            return "Configurações → Apps → Gerenciar apps → ConfirmAí, Boy! → ⋮ → Permitir configurações restritas.";
-        if (m.contains("samsung"))
-            return "Configurações → Apps → ConfirmAí, Boy! → ⋮ → Permitir configurações restritas.";
-        if (m.contains("motorola") || m.contains("lenovo"))
-            return "Configurações → Apps → Ver todos os apps → ConfirmAí, Boy! → ⋮ → Permitir configurações restritas.";
-        return "Configurações → Apps → ConfirmAí, Boy! → ⋮ → Permitir configurações restritas.";
-    }
-
-    private void addRestrictedItem() {
-        boolean ok = restrictedAllowed();
-        LinearLayout card = new LinearLayout(this);
-        card.setOrientation(LinearLayout.HORIZONTAL);
-        card.setGravity(Gravity.CENTER_VERTICAL);
-        card.setPadding(dp(12), dp(10), dp(12), dp(10));
-        GradientDrawable cardBg = new GradientDrawable();
-        cardBg.setColor(Color.parseColor("#333333"));
-        cardBg.setCornerRadius(dp(12));
-        card.setBackground(cardBg);
-        LinearLayout.LayoutParams cardLp = new LinearLayout.LayoutParams(
-                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-        cardLp.setMargins(0, 0, 0, dp(8));
-        card.setLayoutParams(cardLp);
-
-        TextView status = new TextView(this);
-        status.setText(ok ? "✅" : "⬜");
-        status.setTextSize(24);
-        status.setPadding(0, 0, dp(10), 0);
-        card.addView(status);
-
-        TextView txt = new TextView(this);
-        txt.setText("Liberar o aplicativo");
-        txt.setTextSize(17);
-        txt.setTextColor(Color.WHITE);
-        txt.setLayoutParams(new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
-        card.addView(txt);
-
-        Button btn = new Button(this);
-        GradientDrawable btnBg = new GradientDrawable();
-        btnBg.setCornerRadius(dp(22));
-        if (ok) {
-            btn.setText("Ligado");
-            btn.setTextColor(Color.parseColor("#1A1A1A"));
-            btnBg.setColor(Color.parseColor("#4CAF50"));
-            btn.setEnabled(false);
-        } else if (!restrictedShown) {
-            btn.setText("Ligar");
-            btn.setTextColor(Color.parseColor("#1A1A1A"));
-            btnBg.setColor(Color.parseColor("#FFD700"));
-            btn.setEnabled(true);
-            btn.setOnClickListener(v -> openAppDetails());
-        } else {
-            btn.setText("Já liberei");
-            btn.setTextColor(Color.parseColor("#1A1A1A"));
-            btnBg.setColor(Color.parseColor("#FFD700"));
-            btn.setEnabled(true);
-            btn.setOnClickListener(v -> { setRestrictedAllowed(true); instrView.setVisibility(android.view.View.GONE); rebuild(); });
-        }
-        btn.setTextSize(15);
-        btn.setMinHeight(dp(44));
-        btn.setMinWidth(dp(100));
-        btn.setBackground(btnBg);
-        card.addView(btn);
-
-        list.addView(card);
-    }
-
-    private void addItem(String label, boolean ok, boolean enabled, Runnable action) {
-        LinearLayout card = new LinearLayout(this);
-        card.setOrientation(LinearLayout.HORIZONTAL);
-        card.setGravity(Gravity.CENTER_VERTICAL);
-        card.setPadding(dp(12), dp(10), dp(12), dp(10));
-        GradientDrawable cardBg = new GradientDrawable();
-        cardBg.setColor(Color.parseColor("#333333"));
-        cardBg.setCornerRadius(dp(12));
-        card.setBackground(cardBg);
-        LinearLayout.LayoutParams cardLp = new LinearLayout.LayoutParams(
-                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-        cardLp.setMargins(0, 0, 0, dp(8));
-        card.setLayoutParams(cardLp);
-
-        TextView status = new TextView(this);
-        status.setText(ok ? "✅" : "⬜");
-        status.setTextSize(24);
-        status.setPadding(0, 0, dp(10), 0);
-        card.addView(status);
-
-        TextView txt = new TextView(this);
-        txt.setText(label);
-        txt.setTextSize(17);
-        txt.setTextColor(Color.WHITE);
-        txt.setLayoutParams(new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
-        card.addView(txt);
-
-        Button btn = new Button(this);
-        btn.setText(ok ? "Ligado" : "Ligar");
-        btn.setTextSize(15);
-        btn.setMinHeight(dp(44));
-        btn.setMinWidth(dp(88));
-        GradientDrawable btnBg = new GradientDrawable();
-        btnBg.setCornerRadius(dp(22));
-        if (ok) {
-            btn.setTextColor(Color.parseColor("#1A1A1A"));
-            btnBg.setColor(Color.parseColor("#4CAF50"));
-            btn.setEnabled(false);
-        } else if (!enabled) {
-            btn.setTextColor(Color.parseColor("#888888"));
-            btnBg.setColor(Color.parseColor("#555555"));
-            btn.setEnabled(false);
-        } else {
-            btn.setTextColor(Color.parseColor("#1A1A1A"));
-            btnBg.setColor(Color.parseColor("#FFD700"));
-            btn.setEnabled(true);
-            btn.setOnClickListener(v -> action.run());
-        }
-        btn.setBackground(btnBg);
-        card.addView(btn);
-
-        list.addView(card);
-    }
-
-    private boolean notificationsOk() {
-        if (Build.VERSION.SDK_INT >= 33) {
-            return checkSelfPermission(android.Manifest.permission.POST_NOTIFICATIONS)
-                    == PackageManager.PERMISSION_GRANTED;
-        }
-        return true;
-    }
-
-    private boolean cameraOk() {
-        return checkSelfPermission(android.Manifest.permission.CAMERA)
-                == PackageManager.PERMISSION_GRANTED;
-    }
-
-    private boolean locationOk() {
-        return checkSelfPermission(android.Manifest.permission.ACCESS_FINE_LOCATION)
-                == PackageManager.PERMISSION_GRANTED;
-    }
-
-    private boolean accessibilityOk() {
-        String enabled = Settings.Secure.getString(getContentResolver(),
-                Settings.Secure.ENABLED_ACCESSIBILITY_SERVICES);
-        return enabled != null && enabled.contains(getPackageName());
-    }
-
-    private boolean batteryOk() {
-        if (Build.VERSION.SDK_INT >= 23) {
-            PowerManager pm = (PowerManager) getSystemService(Context.POWER_SERVICE);
-            return pm != null && pm.isIgnoringBatteryOptimizations(getPackageName());
-        }
-        return true;
-    }
-
-    private boolean allDone() {
-        return notificationsOk() && cameraOk() && locationOk() && restrictedAllowed() && accessibilityOk() && batteryOk();
-    }
-
-    private void requestNotifications() {
-        if (Build.VERSION.SDK_INT >= 33
-                && checkSelfPermission(android.Manifest.permission.POST_NOTIFICATIONS)
-                != PackageManager.PERMISSION_GRANTED) {
-            requestPermissions(new String[]{android.Manifest.permission.POST_NOTIFICATIONS}, 1);
-        } else {
-            Intent i = new Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS)
-                    .putExtra(Settings.EXTRA_APP_PACKAGE, getPackageName());
-            try { startActivity(i); } catch (Exception ignored) {}
-        }
-    }
-
-    private void requestCamera() {
-        if (checkSelfPermission(android.Manifest.permission.CAMERA)
-                != PackageManager.PERMISSION_GRANTED) {
-            requestPermissions(new String[]{android.Manifest.permission.CAMERA}, 2);
-        }
-    }
-
-    private void requestLocation() {
-        if (checkSelfPermission(android.Manifest.permission.ACCESS_FINE_LOCATION)
-                != PackageManager.PERMISSION_GRANTED) {
-            requestPermissions(new String[]{android.Manifest.permission.ACCESS_FINE_LOCATION,
-                    android.Manifest.permission.ACCESS_COARSE_LOCATION}, 3);
-        }
-    }
-
-private boolean restrictedShown = false;
-
-    private boolean restrictedAllowed() {
-        if (Build.VERSION.SDK_INT < 33) return true;
-        return getSharedPreferences(PREFS, MODE_PRIVATE).getBoolean("restricted_allowed", false);
-    }
-
-    private void setRestrictedAllowed(boolean v) {
-        getSharedPreferences(PREFS, MODE_PRIVATE).edit().putBoolean("restricted_allowed", v).apply();
-    }
-
-    private void openAppDetails() {
-        try {
-            Intent i = new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS)
-                    .setData(Uri.parse("package:" + getPackageName()));
-            startActivity(i);
-        } catch (Exception ignored) {}
-        restrictedShown = true;
-    }
-
-    private void openAccessibility() {
-        try { startActivity(new Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS)); }
-        catch (Exception ignored) {}
-    }
-
-    private void requestBattery() {
-        if (Build.VERSION.SDK_INT >= 23) {
-            try {
-                Intent i = new Intent(Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS)
-                        .setData(Uri.parse("package:" + getPackageName()));
-                startActivity(i);
-            } catch (Exception ignored) {}
-        }
     }
 
     @Override
-    public void onRequestPermissionsResult(int requestCode, String[] permissions, int[] grantResults) {
+    public void onRequestPermissionsResult(int requestCode, String[] permissions,
+                                           int[] grantResults) {
         super.onRequestPermissionsResult(requestCode, permissions, grantResults);
         rebuild();
     }
 
-    private void finishTutorial() {
-        SharedPreferences sp = getSharedPreferences(PREFS, MODE_PRIVATE);
-        sp.edit().putBoolean(KEY_DONE, true).apply();
-        startActivity(new Intent(this, MainActivity.class));
-        finish();
+    private void rebuild() {
+        if (itemsBox == null) return;
+        itemsBox.removeAllViews();
+
+        boolean notifications = notificationsReady(this);
+        boolean camera = granted(this, Manifest.permission.CAMERA);
+        boolean location = granted(this, Manifest.permission.ACCESS_FINE_LOCATION);
+        boolean automation = Prefs.isAutomationEnabled(this);
+        boolean needsRestrictedStep = Build.VERSION.SDK_INT >= 33;
+        boolean released = !needsRestrictedStep || automation || restrictedConfirmed();
+        boolean battery = Battery.isUnrestricted(this);
+
+        boolean[] readyItems = needsRestrictedStep
+                ? new boolean[]{notifications, camera, location, released, automation, battery}
+                : new boolean[]{notifications, camera, location, automation, battery};
+        int next = -1;
+        for (int i = 0; i < readyItems.length; i++) {
+            if (!readyItems[i]) { next = i; break; }
+        }
+        addItem(notifications, next == 0, "🔔 Notificações",
+                "Para a chamada de chegada tocar.", v -> askNotifications());
+        addItem(camera, next == 1, "📷 Câmera",
+                "Para escanear as comandas.", v ->
+                        requestPermissions(new String[]{Manifest.permission.CAMERA},
+                                REQ_PERMISSION));
+        addItem(location, next == 2, "📍 Localização",
+                "Para km, rota e aviso ao chegar.", v ->
+                        requestPermissions(
+                                new String[]{Manifest.permission.ACCESS_FINE_LOCATION},
+                                REQ_PERMISSION));
+        if (needsRestrictedStep) {
+            boolean confirmRelease = awaitingRestricted() && !released;
+            addItem(released, next == 3, "🔓 Liberar o aplicativo",
+                    confirmRelease ? "Voltou? Toque em Já liberei."
+                            : restrictedPath() + ".",
+                    v -> {
+                        if (awaitingRestricted() && !restrictedConfirmed()) {
+                            setRestrictedConfirmed(true);
+                            setAwaitingRestricted(false);
+                            rebuild();
+                        } else {
+                            openRestrictedSettings();
+                        }
+                    }, true, confirmRelease ? "Já liberei" : null);
+        }
+        addItem(automation, next == (needsRestrictedStep ? 4 : 3), "⚡ Preencher localizador",
+                released ? "Para abrir o iFood já preenchido."
+                        : "Libere o aplicativo primeiro.",
+                v -> openAutomation(), released);
+        addItem(battery, next == (needsRestrictedStep ? 5 : 4), "🔋 Bateria sem restrição",
+                "Para o Android não fechar o acompanhamento.", v ->
+                        Battery.requestUnrestricted(this));
+
+        if (automation) {
+            consumeAwaitingAutomation(this);
+            setAwaitingRestricted(false);
+            instruction.setVisibility(View.GONE);
+        } else if (awaitingRestricted() && !released) {
+            instruction.setText("Liberou lá? Toque em Já liberei. Caminho: "
+                    + restrictedPath() + ".");
+            instruction.setVisibility(View.VISIBLE);
+        } else {
+            instruction.setVisibility(View.GONE);
+        }
+
+        int total = needsRestrictedStep ? 6 : 5;
+        int ready = (notifications ? 1 : 0) + (camera ? 1 : 0) + (location ? 1 : 0)
+                + (needsRestrictedStep && released ? 1 : 0)
+                + (automation ? 1 : 0) + (battery ? 1 : 0);
+        progress.setText(ready + " de " + total + " prontos");
+        continueButton.setText(ready == total ? "✅ Começar" : "Continuar mesmo assim");
+        if (ready == total) markSeen(this);
     }
 
-    public static boolean shouldShow(Context ctx) {
-        SharedPreferences sp = ctx.getSharedPreferences(PREFS, MODE_PRIVATE);
-        return !sp.getBoolean(KEY_DONE, false);
+    /** LIGAR de Liberar o aplicativo: direto às informações do app. */
+    private void openRestrictedSettings() {
+        setAwaitingRestricted(true);
+        instruction.setText("Na tela que abrir: ⋮ → Permitir "
+                + "configurações restritas → Permitir. Depois volte e toque em Já liberei.");
+        instruction.setVisibility(View.VISIBLE);
+        Toast.makeText(this,
+                "Agora: ⋮ > Permitir configurações restritas. Depois volte.",
+                Toast.LENGTH_LONG).show();
+        if (!AccessibilitySettingsOpener.openAppInfo(this)) {
+            Toast.makeText(this,
+                    "Abra " + restrictedPath() + ".",
+                    Toast.LENGTH_LONG).show();
+        }
+    }
+
+    /** LIGAR do localizador: só depois de liberar; direto à chave. */
+    private void openAutomation() {
+        if (Build.VERSION.SDK_INT >= 33 && "blocked".equals(
+                AccessibilitySettingsOpener.restrictedSettingsState(this))) {
+            setRestrictedConfirmed(false);
+            openRestrictedSettings();
+            return;
+        }
+        openAccessibilitySettings();
+    }
+
+    private void openAccessibilitySettings() {
+        markAwaitingAutomation(this);
+        if (AccessibilitySettingsOpener.openServiceDetails(this)) return;
+        Toast.makeText(this,
+                "Role até Apps baixados > ConfirmAí, Boy! e ligue a chave. "
+                        + "Não é o Menu de acessibilidade.",
+                Toast.LENGTH_LONG).show();
+        if (!AccessibilitySettingsOpener.openGeneralList(this)) {
+            Toast.makeText(this,
+                    "Abra Configurações > " + accessibilityPath() + ".",
+                    Toast.LENGTH_LONG).show();
+        }
+    }
+
+    private void askNotifications() {
+        if (Build.VERSION.SDK_INT >= 33
+                && !granted(this, Manifest.permission.POST_NOTIFICATIONS)) {
+            requestPermissions(new String[]{Manifest.permission.POST_NOTIFICATIONS},
+                    REQ_PERMISSION);
+            return;
+        }
+        try {
+            Intent i = new Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS)
+                    .putExtra(Settings.EXTRA_APP_PACKAGE, getPackageName());
+            startActivity(i);
+        } catch (Exception e) {
+            try {
+                startActivity(new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
+                        Uri.parse("package:" + getPackageName())));
+            } catch (Exception e2) {
+                Toast.makeText(this,
+                        "Abra Configurações > Apps > ConfirmAí, Boy! > Notificações.",
+                        Toast.LENGTH_LONG).show();
+            }
+        }
+    }
+
+    private void addItem(boolean ready, boolean next, String label, String hint,
+                         View.OnClickListener action) {
+        addItem(ready, next, label, hint, action, true);
+    }
+
+    private void addItem(boolean ready, boolean next, String label, String hint,
+                         View.OnClickListener action, boolean enabled) {
+        addItem(ready, next, label, hint, action, enabled, null);
+    }
+
+    private void addItem(boolean ready, boolean next, String label, String hint,
+                         View.OnClickListener action, boolean enabled,
+                         String buttonLabel) {
+        LinearLayout card = new LinearLayout(this);
+        card.setOrientation(LinearLayout.HORIZONTAL);
+        card.setGravity(Gravity.CENTER_VERTICAL);
+        card.setPadding(dp(16), dp(14), dp(14), dp(14));
+        GradientDrawable bg = new GradientDrawable();
+        bg.setColor(0xFF17171C);
+        bg.setCornerRadius(dp(18));
+        bg.setStroke(dp(next ? 2.2f : 1.2f),
+                ready ? 0xFF2E7D32 : (next ? 0xFFFFC400 : 0x33FFFFFF));
+        card.setBackground(bg);
+        LinearLayout.LayoutParams cardLp = new LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT);
+        cardLp.setMargins(0, dp(5), 0, dp(5));
+        card.setLayoutParams(cardLp);
+
+        TextView check = new TextView(this);
+        check.setText(ready ? "✅" : "⬜");
+        check.setTextSize(22);
+        check.setPadding(0, 0, dp(12), 0);
+        card.addView(check);
+
+        LinearLayout texts = new LinearLayout(this);
+        texts.setOrientation(LinearLayout.VERTICAL);
+        texts.setLayoutParams(new LinearLayout.LayoutParams(
+                0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f));
+
+        TextView name = new TextView(this);
+        name.setText(label);
+        name.setTextColor(Color.WHITE);
+        name.setTextSize(18);
+        name.setTypeface(Typeface.DEFAULT_BOLD);
+        texts.addView(name);
+
+        TextView sub = new TextView(this);
+        sub.setText(ready ? "Ligado" : hint);
+        sub.setTextColor(ready ? 0xFF7CFC00 : 0xFFB8B8B0);
+        sub.setTextSize(14.5f);
+        texts.addView(sub);
+        card.addView(texts);
+
+        Button button = new Button(this);
+        button.setText(ready ? "LIGADO" : (buttonLabel != null ? buttonLabel : "LIGAR"));
+        button.setEnabled(!ready && enabled);
+        styleButton(button, !ready && enabled);
+        button.setLayoutParams(new LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT));
+        if (!ready && enabled) button.setOnClickListener(action);
+        card.addView(button);
+
+        itemsBox.addView(card);
+    }
+
+    private void styleButton(Button b, boolean primary) {
+        GradientDrawable d = new GradientDrawable();
+        d.setColor(primary ? 0xFFFFC400 : 0xFF232329);
+        d.setCornerRadius(dp(28));
+        if (!primary) d.setStroke(dp(1.2f), 0x33FFFFFF);
+        b.setBackground(d);
+        b.setTextColor(primary ? Color.BLACK : 0xFF9A9A92);
+        b.setTextSize(16);
+        b.setMinHeight(dp(56));
+        b.setMinWidth(dp(96));
+        b.setTypeface(Typeface.DEFAULT_BOLD);
+        b.setAllCaps(false);
+        b.setPadding(dp(16), dp(12), dp(16), dp(12));
+    }
+
+    private int dp(float v) {
+        return Math.round(v * getResources().getDisplayMetrics().density);
     }
 }

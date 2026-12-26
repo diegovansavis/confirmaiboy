@@ -44,10 +44,18 @@ poucos toques, pouca leitura, botões grandes e o app guiando sozinho. Funciona
 em qualquer lugar com entrega própria: pizzaria, frango frito, marmitaria,
 lanchonete, esfirraria — de dia e de noite.
 
-## Versão atual: 1.35
+## Versão atual: 1.36 (versionCode 84)
 
 A versão atual reúne tudo o que o app faz hoje:
 
+- **Tutorial de primeira abertura** com 6 itens (notificações, câmera,
+  localização, liberar o aplicativo, preencher localizador e bateria sem
+  restrição), cada botão **LIGAR** levando direto ao lugar certo, guia das
+  configurações restritas com confirmação **Já liberei**, instruções por
+  marca/versão do Android (Xiaomi/HyperOS, Samsung, Motorola e genérico),
+  compatibilidade com Android 8+ e retorno sozinho ao tutorial com ✅
+  verdinho ao ligar a acessibilidade. Ícone com pin dourado e check sobre fundo
+  escuro em todos os tamanhos.
 - **Escaneia qualquer comanda** — iFood, WhatsApp, escrita à mão e outras
   impressas — por **leitura ao vivo** (só apontar a câmera) ou por foto, com
   seletor de lente **0.6 | 1x | 2** e **IA de reforço** para comanda difícil.
@@ -419,7 +427,7 @@ o Android só pede seu toque para confirmar cada atualização.
   reforço de IA de leitura roda no Worker da Cloudflare, exigindo login.
 - **Update automático:** ao abrir, o app consulta o `version.json` na
   Cloudflare; se houver versão nova, baixa o APK e abre o instalador do
-  Android. A versão atual é a **1.15**.
+  Android. A versão atual é a **1.36**.
 - **Repositório público:** o código nativo fica aberto para consulta; o update
   do aplicativo continua vindo da Cloudflare.
 
