@@ -25,15 +25,15 @@ echo "== aapt2 link =="
 
 echo "== javac =="
 find src -name '*.java' > build/sources.txt
-javac -encoding UTF-8 -source 8 -target 8 -classpath "$PLATFORM" \
+javac -g:none -encoding UTF-8 -source 8 -target 8 -classpath "$PLATFORM" \
   -d build/classes @build/sources.txt
 
 echo "== d8 =="
-"$BT/d8" --lib "$PLATFORM" --min-api 26 --output build/dex \
+"$BT/d8" --release --lib "$PLATFORM" --min-api 26 --output build/dex \
   $(find build/classes -name '*.class')
 
 echo "== empacotar classes.dex =="
-(cd build/dex && zip -q ../app-unsigned.apk classes.dex)
+(cd build/dex && zip -q -9 ../app-unsigned.apk classes.dex)
 
 echo "== zipalign =="
 "$BT/zipalign" -f 4 build/app-unsigned.apk build/app-aligned.apk
