@@ -102,42 +102,53 @@ public class TutorialActivity extends Activity {
     }
 
     private void addItem(String label, boolean ok, Runnable action) {
-        LinearLayout row = new LinearLayout(this);
-        row.setOrientation(LinearLayout.HORIZONTAL);
-        row.setGravity(Gravity.CENTER_VERTICAL);
-        row.setPadding(dp(8), dp(12), dp(8), dp(12));
+        LinearLayout card = new LinearLayout(this);
+        card.setOrientation(LinearLayout.HORIZONTAL);
+        card.setGravity(Gravity.CENTER_VERTICAL);
+        card.setPadding(dp(12), dp(10), dp(12), dp(10));
+        GradientDrawable cardBg = new GradientDrawable();
+        cardBg.setColor(Color.parseColor("#333333"));
+        cardBg.setCornerRadius(dp(12));
+        card.setBackground(cardBg);
+        LinearLayout.LayoutParams cardLp = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        cardLp.setMargins(0, 0, 0, dp(8));
+        card.setLayoutParams(cardLp);
 
         TextView status = new TextView(this);
         status.setText(ok ? "✅" : "⬜");
-        status.setTextSize(26);
-        status.setPadding(0, 0, dp(12), 0);
-        row.addView(status);
+        status.setTextSize(24);
+        status.setPadding(0, 0, dp(10), 0);
+        card.addView(status);
 
         TextView txt = new TextView(this);
         txt.setText(label);
-        txt.setTextSize(18);
+        txt.setTextSize(17);
         txt.setTextColor(Color.WHITE);
         txt.setLayoutParams(new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
-        row.addView(txt);
+        card.addView(txt);
 
         Button btn = new Button(this);
-        btn.setText(ok ? "Ligado" : "LIGAR");
-        btn.setTextSize(16);
-        btn.setMinHeight(dp(56));
-        btn.setMinWidth(dp(96));
+        btn.setText(ok ? "Ligado" : "Ligar");
+        btn.setTextSize(15);
+        btn.setMinHeight(dp(44));
+        btn.setMinWidth(dp(88));
+        GradientDrawable btnBg = new GradientDrawable();
+        btnBg.setCornerRadius(dp(22));
         if (ok) {
             btn.setTextColor(Color.parseColor("#1A1A1A"));
-            btn.setBackgroundColor(Color.parseColor("#4CAF50"));
+            btnBg.setColor(Color.parseColor("#4CAF50"));
             btn.setEnabled(false);
         } else {
             btn.setTextColor(Color.parseColor("#1A1A1A"));
-            btn.setBackgroundColor(Color.parseColor("#FFD700"));
+            btnBg.setColor(Color.parseColor("#FFD700"));
             btn.setEnabled(true);
             btn.setOnClickListener(v -> action.run());
         }
-        row.addView(btn);
+        btn.setBackground(btnBg);
+        card.addView(btn);
 
-        list.addView(row);
+        list.addView(card);
     }
 
     private boolean notificationsOk() {
