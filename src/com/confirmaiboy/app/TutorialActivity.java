@@ -25,6 +25,7 @@ public class TutorialActivity extends Activity {
     private static final String KEY_DONE = "tutorial_done";
 
     private LinearLayout list;
+    private TextView instrView;
     private int dp(int v) { return (int) TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, v, getResources().getDisplayMetrics()); }
 
     @Override
@@ -66,9 +67,15 @@ public class TutorialActivity extends Activity {
         sub.setPadding(0, 0, 0, dp(16));
         card.addView(sub);
 
-        list = new LinearLayout(this);
-        list.setOrientation(LinearLayout.VERTICAL);
-        card.addView(list);
+        TextView instr = new TextView(this);
+        instr.setText("");
+        instr.setTextSize(14);
+        instr.setTextColor(Color.parseColor("#FFD700"));
+        instr.setGravity(Gravity.CENTER);
+        instr.setPadding(0, 0, 0, dp(8));
+        instr.setVisibility(android.view.View.GONE);
+        card.addView(instr);
+        this.instrView = instr;
 
         Button skip = new Button(this);
         skip.setText("Pular");
@@ -85,9 +92,15 @@ public class TutorialActivity extends Activity {
         rebuild();
     }
 
-    @Override
+@Override
     protected void onResume() {
         super.onResume();
+        if (restrictedShown && !accessibilityOk()) {
+            instrView.setText("Nos 3 pontinhos (⋮) → Permitir configurações restritas → Permitir. Depois toque em Preencher localizador de novo.");
+            instrView.setVisibility(android.view.View.VISIBLE);
+        } else {
+            instrView.setVisibility(android.view.View.GONE);
+        }
         rebuild();
         if (allDone()) finishTutorial();
     }
@@ -214,9 +227,23 @@ public class TutorialActivity extends Activity {
         }
     }
 
+private boolean restrictedShown = false;
+
     private void openAccessibility() {
-        try { startActivity(new Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS)); }
-        catch (Exception ignored) {}
+        if (!restrictedShown) {
+            // Passo 1: informações do app, para liberar "Permitir configurações restritas"
+            // nos três pontinhos. Instrução curta na tela.
+            try {
+                Intent i = new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS)
+                        .setData(Uri.parse("package:" + getPackageName()));
+                startActivity(i);
+            } catch (Exception ignored) {}
+            restrictedShown = true;
+        } else {
+            // Passo 2: Acessibilidade → Apps baixados
+            try { startActivity(new Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS)); }
+            catch (Exception ignored) {}
+        }
     }
 
     private void requestBattery() {
