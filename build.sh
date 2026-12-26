@@ -25,15 +25,15 @@ echo "== aapt2 link =="
 
 echo "== javac =="
 find src -name '*.java' > build/sources.txt
-javac -g:none -encoding UTF-8 -source 8 -target 8 -classpath "$PLATFORM" \
+javac -encoding UTF-8 -source 8 -target 8 -classpath "$PLATFORM" \
   -d build/classes @build/sources.txt
 
 echo "== d8 =="
-"$BT/d8" --release --lib "$PLATFORM" --min-api 26 --output build/dex \
+"$BT/d8.bat" --lib "$PLATFORM" --min-api 26 --output build/dex \
   $(find build/classes -name '*.class')
 
 echo "== empacotar classes.dex =="
-(cd build/dex && zip -q -9 ../app-unsigned.apk classes.dex)
+(cd build/dex && jar uf ../app-unsigned.apk classes.dex)
 
 echo "== zipalign =="
 "$BT/zipalign" -f 4 build/app-unsigned.apk build/app-aligned.apk
@@ -48,11 +48,11 @@ if [ ! -f confirmaiboy.keystore ]; then
     -storepass "$KS_PASS" -keypass "$KS_PASS" \
     -dname "CN=ConfirmAi Boy, O=Diego, C=BR"
 fi
-"$BT/apksigner" sign --ks confirmaiboy.keystore \
+"/c/Windows/System32/cmd.exe" //c "$BT/apksigner.bat" sign --ks confirmaiboy.keystore \
   --ks-pass "pass:$KS_PASS" --key-pass "pass:$KS_PASS" \
   --out ConfirmAiBoy.apk build/app-aligned.apk
 
-"$BT/apksigner" verify --verbose ConfirmAiBoy.apk
+"/c/Windows/System32/cmd.exe" //c "$BT/apksigner.bat" verify --verbose ConfirmAiBoy.apk
 "$BT/aapt2" dump badging ConfirmAiBoy.apk | head -20
 ls -lh ConfirmAiBoy.apk
 echo "OK: ConfirmAiBoy.apk"
