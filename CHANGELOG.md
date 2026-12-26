@@ -1,5 +1,12 @@
 # Histórico de versões — ConfirmAí, Boy!
 
+## 1.33 — 26/12/2026
+- Tutorial de primeira abertura com 5 itens (notificações, câmera, localização,
+  automação de acessibilidade, bateria sem restrição), um item por vez com ✅
+  verde e avanço automático ao voltar das configurações. Visual executivo:
+  botões em formato pílula, caixinhas arredondadas, cada item num cartãozinho
+  arredondado, conteúdo centralizado. Testado no WSA.
+
 As alterações são descritas aqui e no GitHub. Até a 1.14, cada ajuste
 ganhava uma versão nova; a partir da 2.0 (25/12/2026), a pedido do
 Diego, ajustes pequenos entram sem trocar o número da versão — só sobe
