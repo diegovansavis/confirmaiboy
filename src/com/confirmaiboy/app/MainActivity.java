@@ -124,8 +124,11 @@ public class MainActivity extends Activity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        instance = this;
-        requestNeededPermissions();
+        if (TutorialActivity.shouldShow(this)) {
+            startActivity(new Intent(this, TutorialActivity.class));
+            finish();
+            return;
+        }
 
         webView = new WebView(this);
         webView.setLayoutParams(new ViewGroup.LayoutParams(
