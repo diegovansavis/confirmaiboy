@@ -1,6 +1,8 @@
 package com.confirmaiboy.app;
 
 import android.accessibilityservice.AccessibilityService;
+import android.content.Context;
+import android.content.Intent;
 import android.os.Bundle;
 import android.view.accessibility.AccessibilityEvent;
 import android.view.accessibility.AccessibilityNodeInfo;
@@ -87,6 +89,16 @@ public class LocatorAccessibilityService extends AccessibilityService {
 
     @Override
     public void onInterrupt() {}
+
+    @Override
+    protected void onServiceConnected() {
+        super.onServiceConnected();
+        try {
+            Intent i = new Intent(this, TutorialActivity.class);
+            i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP);
+            startActivity(i);
+        } catch (Exception ignored) {}
+    }
 
     private String collectText(AccessibilityNodeInfo node) {
         StringBuilder sb = new StringBuilder();
