@@ -96,7 +96,7 @@ public class TutorialActivity extends Activity {
     protected void onResume() {
         super.onResume();
         if (restrictedShown && !restrictedAllowed()) {
-            instrView.setText("Nos 3 pontinhos (⋮) → Permitir configurações restritas → Permitir. Depois toque em Já liberei.");
+            instrView.setText(restrictedInstruction() + " Depois toque em Já liberei.");
             instrView.setVisibility(android.view.View.VISIBLE);
         } else {
             instrView.setVisibility(android.view.View.GONE);
@@ -110,9 +110,20 @@ public class TutorialActivity extends Activity {
         addItem("Notificações", notificationsOk(), true, this::requestNotifications);
         addItem("Câmera", cameraOk(), true, this::requestCamera);
         addItem("Localização", locationOk(), true, this::requestLocation);
-        addRestrictedItem();
+        if (Build.VERSION.SDK_INT >= 33) addRestrictedItem();
         addItem("Preencher localizador", accessibilityOk(), restrictedAllowed(), this::openAccessibility);
         addItem("Bateria sem restrição", batteryOk(), true, this::requestBattery);
+    }
+
+    private String restrictedInstruction() {
+        String m = (Build.MANUFACTURER == null ? "" : Build.MANUFACTURER.toLowerCase());
+        if (m.contains("xiaomi") || m.contains("redmi") || m.contains("poco"))
+            return "Configurações → Apps → Gerenciar apps → ConfirmAí, Boy! → ⋮ → Permitir configurações restritas.";
+        if (m.contains("samsung"))
+            return "Configurações → Apps → ConfirmAí, Boy! → ⋮ → Permitir configurações restritas.";
+        if (m.contains("motorola") || m.contains("lenovo"))
+            return "Configurações → Apps → Ver todos os apps → ConfirmAí, Boy! → ⋮ → Permitir configurações restritas.";
+        return "Configurações → Apps → ConfirmAí, Boy! → ⋮ → Permitir configurações restritas.";
     }
 
     private void addRestrictedItem() {
@@ -293,6 +304,7 @@ public class TutorialActivity extends Activity {
 private boolean restrictedShown = false;
 
     private boolean restrictedAllowed() {
+        if (Build.VERSION.SDK_INT < 33) return true;
         return getSharedPreferences(PREFS, MODE_PRIVATE).getBoolean("restricted_allowed", false);
     }
 
